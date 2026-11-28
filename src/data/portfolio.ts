@@ -240,6 +240,6 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
 export const portfolioProjects: PortfolioProject[] = projects.map(recordToPortfolioProject)
 export const publishedProjects = portfolioProjects
 
-export const portfolioCapacity = 19
+export const portfolioCapacity = 20
 export const registeredProjectFolderCount = projects.length
 export const remainingProjectIdentities = portfolioCapacity - registeredProjectFolderCount

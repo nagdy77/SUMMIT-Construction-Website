@@ -1585,24 +1585,24 @@
     },
     "down-town-1": {
       "category": "construction",
-      "cover": "/assets/projects/portfolio/down-town-1/01-1086.webp",
-      "count": 4,
+      "cover": "/assets/projects/portfolio/down-town-1/01-1543.webp",
+      "count": 17,
       "issues": [],
       "images": [
         {
           "number": 1,
-          "sourceWidth": 1086,
-          "sourceHeight": 1448,
+          "sourceWidth": 1543,
+          "sourceHeight": 1019,
           "variants": [
             {
               "src": "/assets/projects/portfolio/down-town-1/01-720.webp",
               "width": 720,
-              "height": 960
+              "height": 475
             },
             {
-              "src": "/assets/projects/portfolio/down-town-1/01-1086.webp",
-              "width": 1086,
-              "height": 1448
+              "src": "/assets/projects/portfolio/down-town-1/01-1543.webp",
+              "width": 1543,
+              "height": 1019
             }
           ]
         },
@@ -1642,18 +1642,239 @@
         },
         {
           "number": 4,
-          "sourceWidth": 941,
-          "sourceHeight": 1672,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
           "variants": [
             {
               "src": "/assets/projects/portfolio/down-town-1/04-720.webp",
               "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/04-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 941,
+          "sourceHeight": 1672,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/05-720.webp",
+              "width": 720,
               "height": 1279
             },
             {
-              "src": "/assets/projects/portfolio/down-town-1/04-941.webp",
+              "src": "/assets/projects/portfolio/down-town-1/05-941.webp",
               "width": 941,
               "height": 1672
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/06-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/06-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/07-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/07-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/08-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/08-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/09-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/09-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/10-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/10-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "sourceWidth": 3000,
+          "sourceHeight": 4000,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/11-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/11-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/12-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/12-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "sourceWidth": 3000,
+          "sourceHeight": 4000,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/13-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/13-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "sourceWidth": 3048,
+          "sourceHeight": 4064,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/14-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/14-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "sourceWidth": 3000,
+          "sourceHeight": 4000,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/15-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/15-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "sourceWidth": 3000,
+          "sourceHeight": 4000,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/16-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/16-1600.webp",
+              "width": 1600,
+              "height": 2133
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "sourceWidth": 3000,
+          "sourceHeight": 4000,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/17-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/17-1600.webp",
+              "width": 1600,
+              "height": 2133
             }
           ]
         }
@@ -1662,7 +1883,7 @@
     "soma-bay": {
       "category": "construction",
       "cover": "/assets/projects/portfolio/soma-bay/01-1600.webp",
-      "count": 12,
+      "count": 15,
       "issues": [],
       "images": [
         {
@@ -1718,8 +1939,8 @@
         },
         {
           "number": 4,
-          "sourceWidth": 4064,
-          "sourceHeight": 3048,
+          "sourceWidth": 4000,
+          "sourceHeight": 3000,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/04-720.webp",
@@ -1752,8 +1973,8 @@
         },
         {
           "number": 6,
-          "sourceWidth": 4064,
-          "sourceHeight": 3048,
+          "sourceWidth": 4000,
+          "sourceHeight": 3000,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/06-720.webp",
@@ -1769,101 +1990,211 @@
         },
         {
           "number": 7,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 4064,
+          "sourceHeight": 3048,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/07-720.webp",
               "width": 720,
-              "height": 960
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/07-1600.webp",
               "width": 1600,
-              "height": 2133
+              "height": 1200
             }
           ]
         },
         {
           "number": 8,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 4000,
+          "sourceHeight": 3000,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/08-720.webp",
               "width": 720,
-              "height": 960
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/08-1600.webp",
               "width": 1600,
-              "height": 2133
+              "height": 1200
             }
           ]
         },
         {
           "number": 9,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 4000,
+          "sourceHeight": 3000,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/09-720.webp",
               "width": 720,
-              "height": 960
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/09-1600.webp",
               "width": 1600,
-              "height": 2133
+              "height": 1200
             }
           ]
         },
         {
           "number": 10,
-          "sourceWidth": 3000,
-          "sourceHeight": 4000,
+          "sourceWidth": 4000,
+          "sourceHeight": 3000,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/10-720.webp",
               "width": 720,
-              "height": 960
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/10-1600.webp",
               "width": 1600,
-              "height": 2133
+              "height": 1200
             }
           ]
         },
         {
           "number": 11,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 4064,
+          "sourceHeight": 3048,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/11-720.webp",
               "width": 720,
-              "height": 960
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/11-1600.webp",
               "width": 1600,
-              "height": 2133
+              "height": 1200
             }
           ]
         },
         {
           "number": 12,
-          "sourceWidth": 896,
-          "sourceHeight": 1195,
+          "sourceWidth": 1280,
+          "sourceHeight": 720,
           "variants": [
             {
               "src": "/assets/projects/portfolio/soma-bay/12-720.webp",
               "width": 720,
+              "height": 405
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/12-1280.webp",
+              "width": 1280,
+              "height": 720
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "sourceWidth": 1280,
+          "sourceHeight": 572,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/13-720.webp",
+              "width": 720,
+              "height": 322
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/13-1280.webp",
+              "width": 1280,
+              "height": 572
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "sourceWidth": 1280,
+          "sourceHeight": 720,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/14-720.webp",
+              "width": 720,
+              "height": 405
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/14-1280.webp",
+              "width": 1280,
+              "height": 720
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "sourceWidth": 1280,
+          "sourceHeight": 572,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/15-720.webp",
+              "width": 720,
+              "height": 322
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/15-1280.webp",
+              "width": 1280,
+              "height": 572
+            }
+          ]
+        }
+      ]
+    },
+    "wajha-office": {
+      "category": "retail-fit-out",
+      "cover": "/assets/projects/portfolio/wajha-office/01-784.webp",
+      "count": 3,
+      "issues": [],
+      "images": [
+        {
+          "number": 1,
+          "sourceWidth": 784,
+          "sourceHeight": 1351,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/wajha-office/01-720.webp",
+              "width": 720,
+              "height": 1241
+            },
+            {
+              "src": "/assets/projects/portfolio/wajha-office/01-784.webp",
+              "width": 784,
+              "height": 1351
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "sourceWidth": 896,
+          "sourceHeight": 1195,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/wajha-office/02-720.webp",
+              "width": 720,
               "height": 960
             },
             {
-              "src": "/assets/projects/portfolio/soma-bay/12-896.webp",
+              "src": "/assets/projects/portfolio/wajha-office/02-896.webp",
+              "width": 896,
+              "height": 1195
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "sourceWidth": 896,
+          "sourceHeight": 1195,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/wajha-office/03-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/wajha-office/03-896.webp",
               "width": 896,
               "height": 1195
             }

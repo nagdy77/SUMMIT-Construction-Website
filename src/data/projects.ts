@@ -207,10 +207,25 @@ export const projects: readonly ProjectRecord[] = [
   },
   {
     id: 'soma-bay', slug: 'soma-bay', title: { en: 'Soma Bay', ar: 'سوما باي' }, category: 'Construction',
-    inboxFolder: 'project-inbox/construction/soma-bay/', historicalBackground: null,
+    inboxFolder: 'public/assets/projects/portfolio/Somabay/Somabay/', historicalBackground: null,
     sourceOverview: '', publicOverview: null, detailsNote: pendingProjectDetails,
     specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
     contentStatus: 'awaiting-project-details', reviewNotes: ['Client, scope, project phases, location, dates and duration require client confirmation.'], pendingMedia: false, images: projectMedia['soma-bay'],
+  },
+  {
+    id: 'wajha-office', slug: 'wajha-office', title: { en: 'Wajha Office', ar: 'مكتب واجهة' }, category: 'Retail Fit-Out',
+    inboxFolder: 'public/assets/projects/portfolio/Wajha Office/', historicalBackground: null,
+    sourceOverview: '',
+    publicOverview: {
+      en: 'Wajha Office is a SUMMIT Construction project in the Retail Fit-Out portfolio.',
+      ar: 'مكتب واجهة هو أحد مشروعات سوميت للإنشاءات ضمن فئة التشطيبات التجارية.',
+    },
+    detailsNote: pendingProjectDetails,
+    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
+    contentStatus: 'source-supplied',
+    reviewNotes: ['Client, scope, location, dates and duration require client confirmation.'],
+    pendingMedia: false,
+    images: projectMedia['wajha-office'],
   },
   {
     id: 'lakeview-residence', slug: 'lakeview-residence', title: { en: 'Lakeview Residence', ar: 'ليك فيو ريزيدنس' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/lakeview-residence/', historicalBackground: null,

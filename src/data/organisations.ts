@@ -15,6 +15,7 @@ export const clientOrganisations: readonly ProfileOrganisation[] = [
   { name: 'ROWAD Modern Engineering', logo: '/assets/clients/rowad.webp', mark: 'wide', category: 'client' },
   { name: 'CSCEC', logo: '/assets/clients/CSCEC.webp', mark: 'square', category: 'client' },
   { name: 'Egyptian Heritage Rescue Foundation', logo: '/assets/clients/egyptian-heritage-rescue-foundation.webp', mark: 'square', category: 'client' },
+  { name: 'Wajha', logo: '/assets/clients/WAJHA.webp', mark: 'wide', category: 'client' },
 ]
 
 export const partnerOrganisations: readonly ProfileOrganisation[] = [
