@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-const base = (process.argv[2] ?? 'http://127.0.0.1:4173/SUMMIT-Construction-Website').replace(/\/$/, '')
+const base = (process.argv[2] ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDirectory = path.join(repositoryRoot, 'references', 'qa', 'beit-al-razzaz')
@@ -247,7 +247,9 @@ try {
     assert.deepEqual(beit.comparisonSources.filter((source) => beit.ordinarySources.includes(source)), [], 'comparison photographs must not be duplicated in ordinary galleries')
     assert.equal(beit.comparisonColumns, 2, `Beit Al-Razzaz ${locale} mobile comparison grids must use exactly two columns`)
     assert.equal(beit.hasQaitbaySection, true, 'Qaitbay Main Hall must be integrated into Beit Al-Razzaz')
-    assert.deepEqual(beit.phaseNavigation, locale === 'en' ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing', '•Qaitbay’s Seat Main Hall'] : ['01المرحلة الأولى – المنطقة الشمالية', '02المرحلة الثانية – الجناح الغربي', '•مقعد قايتباي – القاعة الرئيسية'], `Beit Al-Razzaz ${locale} navigation must retain both phases and the unphased Qaitbay section`)
+    assert.deepEqual(beit.phaseNavigation, locale === 'en'
+      ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing', '03Phase 3 – Qaitbay’s Seat Main Hall', '04Phase 4 – Carpentry Workshop']
+      : ['01المرحلة الأولى – المنطقة الشمالية', '02المرحلة الثانية – الجناح الغربي', '03المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي', '04المرحلة الرابعة – ورشة النجارة'], `Beit Al-Razzaz ${locale} navigation must expose all four confirmed restoration phases`)
     assert.doesNotMatch(beit.visibleText, /E3-|DSC_|\.jpe?g|\.png|Group\s*\d/i, 'technical media identifiers must stay out of visible content')
     assert.ok(beit.facts.some(([label, value]) => label === (locale === 'en' ? 'Funding Entity' : 'جهة التمويل') && value === (locale === 'en' ? 'British Embassy' : 'السفارة البريطانية')), `Beit Al-Razzaz ${locale} must retain the confirmed funding fact`)
     assert.ok(beit.visibleText.includes(locale === 'en' ? 'Romanian Embassy' : 'السفارة الرومانية'), `Carpentry Workshop ${locale} must show the Romanian Embassy funding attribution`)

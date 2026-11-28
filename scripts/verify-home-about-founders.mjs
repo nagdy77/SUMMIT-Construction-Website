@@ -7,7 +7,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-const base = (process.argv[2] ?? 'http://127.0.0.1:4173/SUMMIT-Construction-Website').replace(/\/$/, '')
+const base = (process.argv[2] ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const outputDirectory = path.resolve('references', 'qa', 'home-about-founders')
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 let assetAssertions = 0

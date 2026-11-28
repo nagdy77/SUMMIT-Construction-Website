@@ -22,23 +22,28 @@ Public labels:
 
 This phase contains the verified `E3-01-37-05` comparison, the two explicitly grouped Western Wing comparison pairs, and 16 additional Western Wing photographs. The possible pairs in `E3-01-37-03`, `E3-01-37-07`, and `E3-01-37-09` remain regular Phase 2 gallery photographs because their chronology is not confirmed. Western set 3 still has one displayable JPG and two NEF files without a confirmed matching display image. Set 4 duplicates the verified `E3-01-37-05` pair and is not repeated.
 
-## Carpentry Workshop
+### Phase 4 — Carpentry Workshop
 
-The Carpentry Workshop remains within the Beit Al-Razzaz case study and contains one verified comparison plus nine additional gallery photographs. Its confirmed section-level funding attribution is:
+The Carpentry Workshop remains within the Beit Al-Razzaz case study as Phase 4 and contains its existing verified comparisons and gallery photographs. Its confirmed section-level funding attribution is:
+
+Public labels:
+
+- English: `Phase 4 – Carpentry Workshop`
+- Arabic: `المرحلة الرابعة – ورشة النجارة`
 
 - English: `Funding Entity: Romanian Embassy`
 - Arabic: `جهة التمويل: السفارة الرومانية`
 
 The previously supplied British Embassy funding fact remains attached to the overall Beit Al-Razzaz project record and is not reused for the Carpentry Workshop section.
 
-## Qaitbay’s Seat Main Hall
+### Phase 3 — Qaitbay’s Seat Main Hall
 
-Qaitbay’s Seat Main Hall is a dedicated subsection within the unified Beit Al-Razzaz case study. Its 17 photographs are preserved under the public `beit-al-razzaz/qaitbay-main-hall` derivative path. The subsection is not assigned to Phase 1 or Phase 2 because no supplied documentation confirms a phase association.
+Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. Its 17 photographs are preserved under the public `beit-al-razzaz/qaitbay-main-hall` derivative path and remain separate from the Northern Side and Western Wing image groups.
 
 Public labels:
 
-- English: `Qaitbay’s Seat Main Hall`
-- Arabic: `مقعد قايتباي – القاعة الرئيسية`
+- English: `Phase 3 – Qaitbay’s Seat Main Hall`
+- Arabic: `المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي`
 
 The former standalone Qaitbay/Madinet Masr project card and route are retired. No client, location, date, duration, or scope is published for this subsection because those details are not confirmed in the current project classification.
 

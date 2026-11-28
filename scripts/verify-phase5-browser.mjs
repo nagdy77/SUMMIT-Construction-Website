@@ -7,7 +7,7 @@ import path from 'node:path'
 
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const urlArgument = process.argv.slice(2).find((argument) => !argument.startsWith('--'))
-const base = (urlArgument ?? 'http://127.0.0.1:4173/SUMMIT-Construction-Website').replace(/\/$/, '')
+const base = (urlArgument ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function walk(directory) {

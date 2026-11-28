@@ -146,18 +146,18 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   const serviceSlug = projectServiceSlugs[project.category]
   const service = copy.serviceDetails.find((item) => item.slug === serviceSlug)
   const isBeit = project.slug === 'beit-al-razzaz'
-  const beitTitle = locale === 'en' ? 'Restoration and Structural Risk Mitigation — Eastern Side of Beit Al-Razzaz' : 'ترميم ودرء الخطورة عن الجانب الشرقي من بيت الرزاز'
+  const beitTitle = locale === 'en' ? 'Structural Repair, Adaptive Reuse and Restoration' : 'الإصلاح الإنشائي وإعادة التوظيف والترميم'
   const beitDescription = locale === 'en'
-    ? 'A heritage restoration and structural risk mitigation project addressing deterioration and threats to the eastern side of Beit Al-Razzaz, within the broader context of protecting architectural heritage against the effects of climate change.'
-    : 'مشروع ترميم ودرء الخطورة عن الجانب الشرقي من بيت الرزاز، في إطار مواجهة آثار التغيرات المناخية على التراث.'
+    ? 'SUMMIT Construction carried out structural repair, adaptive reuse and renovation works for the eastern part of Beit Al-Razzaz.'
+    : 'نفذت سوميت للإنشاءات أعمال الإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من بيت الرزاز.'
   const factLabels = locale === 'en'
     ? { client: 'Client', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', bua: 'Built-up area', year: 'Year' }
     : { client: 'العميل', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', bua: 'المساحة المبنية', year: 'السنة' }
   const facts = [
-    project.client ? { label: factLabels.client, value: project.client } : null,
+    project.client ? { label: factLabels.client, value: project.client[locale] } : null,
     project.location?.[locale] ? { label: factLabels.location, value: project.location[locale] } : null,
     isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy' : 'السفارة البريطانية' } : null,
-    project.duration ? { label: factLabels.duration, value: project.duration } : null,
+    project.duration ? { label: factLabels.duration, value: project.duration[locale] } : null,
     project.bua ? { label: factLabels.bua, value: project.bua } : null,
     project.year ? { label: factLabels.year, value: project.year } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))

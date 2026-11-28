@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-const base = (process.argv[2] ?? 'http://127.0.0.1:4173/SUMMIT-Construction-Website').replace(/\/$/, '')
+const base = (process.argv[2] ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 class CdpClient {
@@ -146,7 +146,9 @@ try {
   assert.equal(new Set(Object.values(compositions)).size, 4, 'four service pages must use four distinct compositions')
 
   await navigate(`${base}/en/clients/`)
-  assert.equal(await evaluate("document.querySelectorAll('.client-logo-set:not([aria-hidden=\"true\"]) .client-logo-card').length"), 8)
+  assert.equal(await evaluate("document.querySelectorAll('.client-logo-set:not([aria-hidden=\"true\"]) .client-logo-card').length"), 7)
+  assert.equal(await evaluate("document.querySelectorAll('.partner-logo-grid .client-logo-card').length"), 2)
+  assert.equal(await evaluate("document.querySelectorAll('.client-logo-groups a').length"), 0)
   await navigate(`${base}/en/contact/`)
   await delay(1600)
   assert.equal(await evaluate("document.querySelectorAll('form').length"), 0)
@@ -160,7 +162,7 @@ try {
   await navigate(`${base}/en/about/`)
   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-reveal]')).opacity"), '1')
 
-  console.log('Verified 36 responsive EN/AR inner-page renders, four distinct service compositions, 8 profile-supplied marks, form removal, safe WhatsApp state, image loading, RTL and reduced motion in Edge.')
+  console.log('Verified 36 responsive EN/AR inner-page renders, four distinct service compositions, seven carousel clients, two static partners, display-only logos, form removal, safe WhatsApp state, image loading, RTL and reduced motion in Edge.')
 } finally {
   browser.kill()
   await delay(250)

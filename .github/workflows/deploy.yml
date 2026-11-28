@@ -31,7 +31,7 @@ jobs:
       - name: Build website
         run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: https://summit-constructions.com
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           VITE_ENQUIRY_FORM_ENDPOINT: ${{ vars.ENQUIRY_FORM_ENDPOINT }}
           VITE_FORM_DELIVERY_VERIFIED: ${{ vars.FORM_DELIVERY_VERIFIED }}

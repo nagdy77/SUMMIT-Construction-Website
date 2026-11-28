@@ -3,7 +3,7 @@ import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const dist = path.resolve('dist')
-const siteUrl = (process.env.SITE_URL?.trim() || 'https://nagdy77.github.io/SUMMIT-Construction-Website').replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL?.trim() || 'https://summit-constructions.com').replace(/\/$/, '')
 const site = new URL(siteUrl)
 const siteBasePath = site.pathname.replace(/\/$/, '')
 

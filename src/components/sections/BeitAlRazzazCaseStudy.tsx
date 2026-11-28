@@ -138,13 +138,14 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
     <figure className="beit-hero-photo"><ResponsiveImage image={northern[0]} eager locale={locale} sizes="100vw" /><figcaption>{isArabic ? 'المرحلة الأولى – المنطقة الشمالية · الفناء التاريخي لبيت الرزاز' : 'Phase 1 – Northern Side · The historic courtyard at Beit Al-Razzaz'}</figcaption></figure>
     <section className="beit-story" aria-labelledby="beit-story-heading">
       <div><p className="eyebrow">{isArabic ? 'قصة الترميم' : 'The restoration story'}</p><h2 id="beit-story-heading">{isArabic ? 'تثبيت المبنى وصون طابعه التاريخي' : 'Stabilising the structure. Preserving its character.'}</h2></div>
-      <p>{isArabic ? 'عالج المشروع المخاطر الإنشائية في الجانب الشرقي من بيت الرزاز، مع الحفاظ على طابعه المعماري التاريخي. شملت الأعمال إعادة بناء الجزء الشمالي الشرقي المتضرر، ومعالجة الأسقف غير الآمنة، وتدعيم العناصر الإنشائية للحفاظ على استقرار المبنى.' : 'The work addressed structural risks on the eastern side of Beit Al-Razzaz while safeguarding its historic architectural character. It included faithful reconstruction of a severely deteriorated northeast section, attention to unsafe roofs and ceilings, and structural reinforcement to support the building’s stability.'}</p>
+      <p>{isArabic ? 'بيت الرزاز منزل تاريخي في الدرب الأحمر بالقاهرة، شُيّد على مرحلتين رئيسيتين: جزء شرقي يرجع إلى القرن الخامس عشر وعهد السلطان المملوكي قايتباي، وجزء غربي أضافه أحمد كتخدا الرزاز في القرن الثامن عشر وربطه بالمبنى القائم. نفذت سوميت أعمال الإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من البيت.' : 'Beit Al-Razzaz is a historic mansion in Darb Al Ahmar, Cairo, built in two principal stages: an eastern part dating to the fifteenth century and the reign of the Mamluk Sultan Qaitbay, and a western part added by Ahmed Katkhuda Al-Razzaz in the eighteenth century and connected to the existing house. SUMMIT carried out structural repair, adaptive reuse and renovation works for the eastern part.'}</p>
     </section>
 
     <nav className="beit-phase-navigation" aria-label={isArabic ? 'أقسام مشروع بيت الرزاز' : 'Beit Al-Razzaz project sections'}>
       <a href="#beit-phase-1"><span>01</span><strong>{isArabic ? 'المرحلة الأولى – المنطقة الشمالية' : 'Phase 1 – Northern Side'}</strong></a>
       <a href="#beit-phase-2"><span>02</span><strong>{isArabic ? 'المرحلة الثانية – الجناح الغربي' : 'Phase 2 – Western Wing'}</strong></a>
-      <a href="#beit-qaitbay"><span aria-hidden="true">•</span><strong>{isArabic ? 'مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall'}</strong></a>
+      <a href="#beit-qaitbay"><span>03</span><strong>{isArabic ? 'المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي' : 'Phase 3 – Qaitbay’s Seat Main Hall'}</strong></a>
+      <a href="#beit-carpentry"><span>04</span><strong>{isArabic ? 'المرحلة الرابعة – ورشة النجارة' : 'Phase 4 – Carpentry Workshop'}</strong></a>
     </nav>
 
     <section id="beit-phase-1" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-1-heading">
@@ -162,13 +163,13 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
     </section>
 
     <section id="beit-qaitbay" className="beit-gallery-section" aria-labelledby="beit-qaitbay-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'بيت الرزاز' : 'Beit Al-Razzaz'}</p><h2 id="beit-qaitbay-heading">{isArabic ? 'مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall'}</h2><p>{isArabic ? 'صور ترميم القاعة الرئيسية ضمن دراسة حالة بيت الرزاز.' : 'Main Hall restoration photographs within the Beit Al-Razzaz case study.'}</p></header>
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثالثة' : 'Phase 3'}</p><h2 id="beit-qaitbay-heading">{isArabic ? 'المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي' : 'Phase 3 – Qaitbay’s Seat Main Hall'}</h2><p>{isArabic ? 'مقارنات موثقة وصور ترميم القاعة الرئيسية.' : 'Verified comparisons and restoration photographs from the Main Hall.'}</p></header>
       <div className="beit-pair-grid">{qaitbayComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <PhotoGallery images={qaitbayGallery} locale={locale} label={isArabic ? 'معرض صور مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall gallery'} />
     </section>
 
-    <section className="beit-gallery-section" aria-labelledby="beit-carpentry-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'بيت الرزاز' : 'Beit Al-Razzaz'}</p><h2 id="beit-carpentry-heading">{isArabic ? 'ورشة النجارة' : 'Carpentry Workshop'}</h2></header>
+    <section id="beit-carpentry" className="beit-gallery-section" aria-labelledby="beit-carpentry-heading">
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الرابعة' : 'Phase 4'}</p><h2 id="beit-carpentry-heading">{isArabic ? 'المرحلة الرابعة – ورشة النجارة' : 'Phase 4 – Carpentry Workshop'}</h2></header>
       <dl className="beit-section-funding"><div><dt>{isArabic ? 'جهة التمويل' : 'Funding Entity'}</dt><dd>{isArabic ? 'السفارة الرومانية' : 'Romanian Embassy'}</dd></div></dl>
       <div className="beit-pair-grid">{carpentryComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <PhotoGallery images={carpentryGallery} locale={locale} label={isArabic ? 'معرض صور ورشة النجارة' : 'Carpentry Workshop gallery'} />

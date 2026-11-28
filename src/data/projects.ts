@@ -16,12 +16,13 @@ export type ProjectCategory = 'Heritage Restoration' | 'Construction' | 'Residen
 export type ProjectContentStatus = 'source-supplied' | 'source-contains-speculative-language' | 'awaiting-client-correction' | 'awaiting-conflict-resolution' | 'awaiting-project-details'
 export type ProjectCategoryStatus = 'confirmed' | 'tentative'
 export type LocalizedProjectCopy = { en: string; ar: string }
+export type LocalizedProjectValue = string | LocalizedProjectCopy
 
 export type ProjectSpecifications = {
-  client: string | null
-  scope: string | null
-  location: string | null
-  projectDuration: string | null
+  client: LocalizedProjectValue | null
+  scope: LocalizedProjectValue | null
+  location: LocalizedProjectValue | null
+  projectDuration: LocalizedProjectValue | null
   bua?: string | null
   year?: string | null
 }
@@ -33,7 +34,7 @@ export type ProjectRecord = {
   category: ProjectCategory
   categoryStatus?: ProjectCategoryStatus
   inboxFolder: string
-  historicalBackground: string | null
+  historicalBackground: LocalizedProjectValue | null
   sourceOverview: string
   publicOverview: string | LocalizedProjectCopy | null
   shortOverview?: LocalizedProjectCopy | null
@@ -56,7 +57,10 @@ export const projects: readonly ProjectRecord[] = [
   {
     id: 'mohamed-ali-palace', slug: 'mohamed-ali-palace', title: { en: 'Mohamed Ali Palace', ar: 'قصر محمد علي' }, category: 'Heritage Restoration',
     inboxFolder: 'project-inbox/heritage-restoration/mohamed-ali-palace/',
-    historicalBackground: 'Qasr al Fusqiya in Shubra is a significant landmark built in 1808 and a symbol of Muhammad Ali pasha era and represents a key chapter in modern Egyptian history.',
+    historicalBackground: {
+      en: 'Qasr Al-Fasqiya in Shubra was built in 1808. The palace is an important landmark of the Muhammad Ali Pasha era and represents a significant chapter in Egypt’s modern history.',
+      ar: 'شُيّد قصر الفسقية في شبرا عام 1808، ويُعد معلمًا مهمًا من عصر محمد علي باشا وفصلًا بارزًا من تاريخ مصر الحديث.',
+    },
     sourceOverview: 'Summit Construction company, along with its distinguished partner The Stone shop company was assigned to restore all the marble works in Al-Fasqiya Palace in Shubra Al-Khaimah with total area about 4000 M2 of Italian Carrara. The project was delivered within the specified time frame and with the highest possible quality.',
     publicOverview: {
       en: "Four thousand square meters of Italian Carrara marble, restored piece by piece. At Al-Fasqiya Palace in Shubra El-Kheima, SUMMIT and partner The Stone Shop brought the palace's marble back to life and handed it over on time.",
@@ -66,63 +70,131 @@ export const projects: readonly ProjectRecord[] = [
       en: 'Restoration of all marble works at Al-Fasqiya Palace in Shubra El-Kheima: about 4,000 m² of Italian Carrara marble. Carried out with our partner The Stone Shop and delivered on schedule to a high standard of craftsmanship.',
       ar: 'ترميم كامل لأعمال الرخام في قصر الفسقية بشبرا الخيمة، بمساحة نحو 4000 م² من رخام كرارا الإيطالي. نُفّذ المشروع بالشراكة مع شركة The Stone Shop، وسُلّم في موعده المحدد بأعلى مستوى من الجودة.',
     },
-    specifications: { client: 'Rowad Modern Engineering', scope: 'Renovation of all marble works in AL-Fasqiah Palace', location: 'Mohamed Ali palace', projectDuration: '12 months', bua: '4,000 m²' },
+    specifications: {
+      client: { en: 'Rowad Modern Engineering', ar: 'رواد الهندسة الحديثة' },
+      scope: { en: 'Restoration of all marble works at Al-Fasqiya Palace', ar: 'ترميم جميع أعمال الرخام بقصر الفسقية' },
+      location: { en: 'Mohamed Ali Palace, Shubra El-Kheima', ar: 'قصر محمد علي، شبرا الخيمة' },
+      projectDuration: { en: '12 months', ar: '12 شهرًا' },
+      bua: '4,000 m²',
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['mohamed-ali-palace'],
   },
   {
-    id: 'beit-al-razzaz', slug: 'beit-al-razzaz', title: { en: 'Beit Al Razzaz', ar: 'بيت الرزاز' }, category: 'Heritage Restoration',
+    id: 'beit-al-razzaz', slug: 'beit-al-razzaz', title: { en: 'Beit Al-Razzaz', ar: 'بيت الرزاز' }, category: 'Heritage Restoration',
     inboxFolder: 'project-inbox/heritage-restoration/beit-al-razzaz/',
-    historicalBackground: "Bayt Al-Razzaz is a magnificent historical mansion located in the heart of Cairo's district, Darb Al Ahmar, the mansion was built on two stages.\n\nMamluk origins: the eastern part of the complex dates back to the 15th century, constructed during reign of the mamluk sultan Qaitbay. This section showcases the grandeur and intricate details characteristic of mamluk architecture.\n\nOttoman Expansion: in 18th century, the western part was added by Ahmed Katkhuda AL-Razzaz, a wealthy rice merchant. This expansion connected the two parts, creating a vast and impressive complex.",
+    historicalBackground: {
+      en: 'Beit Al-Razzaz is a historic mansion in Darb Al Ahmar, Cairo, built in two principal stages.\n\nThe eastern part dates to the fifteenth century and was constructed during the reign of the Mamluk Sultan Qaitbay.\n\nIn the eighteenth century, Ahmed Katkhuda Al-Razzaz, a wealthy rice merchant, added the western part and connected the two sections into one complex.',
+      ar: 'بيت الرزاز منزل تاريخي في الدرب الأحمر بالقاهرة، شُيّد على مرحلتين رئيسيتين.\n\nيرجع الجزء الشرقي إلى القرن الخامس عشر، وقد أُنشئ في عهد السلطان المملوكي قايتباي.\n\nوفي القرن الثامن عشر أضاف أحمد كتخدا الرزاز، أحد كبار تجار الأرز، الجزء الغربي وربط الجزأين ليشكّلا مجمعًا واحدًا.',
+    },
     sourceOverview: 'Summit construction was responsible for the structural repair, adaptive reuse and renovation of eastern part of Bayt Al Razzaz.',
-    publicOverview: 'Summit construction was responsible for the structural repair, adaptive reuse and renovation of eastern part of Bayt Al Razzaz.',
-    specifications: { client: 'Ministry of Antiquities and Tourism', scope: 'Restoration and rehabilitation for the north eastern corner house', location: 'Al Darb Al Ahmar', projectDuration: '10 months' },
+    publicOverview: {
+      en: 'SUMMIT Construction carried out structural repair, adaptive reuse and renovation works for the eastern part of Beit Al-Razzaz.',
+      ar: 'نفذت سوميت للإنشاءات أعمال الإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من بيت الرزاز.',
+    },
+    specifications: {
+      client: { en: 'Ministry of Tourism and Antiquities', ar: 'وزارة السياحة والآثار' },
+      scope: { en: 'Restoration and rehabilitation of the house at the northeastern corner', ar: 'ترميم وتأهيل المنزل الواقع بالركن الشمالي الشرقي' },
+      location: { en: 'Al Darb Al Ahmar, Cairo', ar: 'الدرب الأحمر، القاهرة' },
+      projectDuration: { en: '10 months', ar: '10 أشهر' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['beit-al-razzaz'],
   },
   {
-    id: 'safi-al-din-gowhar', slug: 'safi-al-din-gowhar', title: { en: 'Safi Al Din Gowhar', ar: 'صفي الدين جوهر' }, category: 'Heritage Restoration',
+    id: 'safi-al-din-gowhar', slug: 'safi-al-din-gowhar', title: { en: 'Safi Al-Din Jawhar', ar: 'صفي الدين جوهر' }, category: 'Heritage Restoration',
     inboxFolder: 'project-inbox/heritage-restoration/safi-al-din-gowhar/',
-    historicalBackground: 'It was established by Safi al-Din Jawhar al-Nasiri al-Maliki, also known sometimes as Sidi Muqaddam of the Sultanate Mamluks during the days of the Bahri Mamluk Sultan Baybars al-Jashankir, in the year 714 AH/1314 AD. It is located on Rukibiya Street, branching from Sulaibiyah Street in the Khalifa neighborhood in the city of Cairo. It consists of an irregular rectangular space divided into a dirka (entrance hall) followed by the main entrance. This dirka leads to an open courtyard and the burial dome, which is preceded by a prayer area on its southeastern side.',
+    historicalBackground: {
+      en: 'The monument was established by Safi Al-Din Jawhar Al-Nasiri Al-Maliki, also known as Sidi Muqaddam, during the reign of the Bahri Mamluk Sultan Baybars Al-Jashankir in 714 AH / 1314 AD. Located on Rukibiya Street off Al-Saliba Street in Cairo’s Al-Khalifa district, it occupies an irregular rectangular plan. An entrance hall leads to an open courtyard and to the burial dome, which is preceded on its southeastern side by a prayer area.',
+      ar: 'أنشأ الأثر صفي الدين جوهر الناصري المالكي، المعروف أيضًا بسيدي مقدّم، في عهد السلطان المملوكي البحري بيبرس الجاشنكير سنة 714هـ / 1314م. يقع الأثر في شارع الركبية المتفرع من شارع الصليبة بحي الخليفة في القاهرة، ويشغل مساحة مستطيلة غير منتظمة. يؤدي الدهليز إلى فناء مكشوف وإلى قبة الدفن التي تسبقها من الجهة الجنوبية الشرقية مساحة للصلاة.',
+    },
     sourceOverview: 'Summit Construction Company was assigned as a company specializing in restoration works and everything related to restoration. The company was assigned to implement dewatering system to Safi al-Din Dome.',
-    publicOverview: 'Summit Construction Company was assigned as a company specializing in restoration works and everything related to restoration. The company was assigned to implement dewatering system to Safi al-Din Dome.',
-    specifications: { client: 'Megawra Office (Dr. Mai El Abrashi)', scope: 'Dewatering System', location: 'Al Saleeba Street', projectDuration: '5 months' },
+    publicOverview: {
+      en: 'SUMMIT Construction was appointed as the specialist restoration contractor to implement a dewatering system for the Safi Al-Din Jawhar dome.',
+      ar: 'أُسند إلى سوميت للإنشاءات، بصفتها مقاولًا متخصصًا في أعمال الترميم، تنفيذ نظام خفض منسوب المياه لقبة صفي الدين جوهر.',
+    },
+    specifications: {
+      client: { en: 'Megawra Office (Dr. Mai El Abrashi)', ar: 'مكتب مجاورة (د. مي الإبراشي)' },
+      scope: { en: 'Dewatering system', ar: 'تنفيذ نظام خفض منسوب المياه' },
+      location: { en: 'Al-Saliba Street, Cairo', ar: 'شارع الصليبة، القاهرة' },
+      projectDuration: { en: '5 months', ar: '5 أشهر' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['safi-al-din-gowhar'],
   },
   {
-    id: 'st-andrews-church', slug: 'st-andrews-church', title: { en: 'St Andrews Church', ar: 'كنيسة سانت أندروز' }, category: 'Heritage Restoration',
+    id: 'st-andrews-church', slug: 'st-andrews-church', title: { en: 'St. Andrews Church', ar: 'كنيسة سانت أندروز' }, category: 'Heritage Restoration',
     inboxFolder: 'project-inbox/heritage-restoration/st-andrews-church/', historicalBackground: null,
     sourceOverview: 'summit Construction company was selected as a specialized company in restoration works to carry out structural restoration works for the floor of the main prayer hall.',
-    publicOverview: 'summit Construction company was selected as a specialized company in restoration works to carry out structural restoration works for the floor of the main prayer hall.',
-    specifications: { client: 'Megawra Office (Dr. Mai El Abrashi)', scope: 'Restoration and Structural Reinforcement works for the Floor of the main hall', location: 'Emad al din street, Cairo', projectDuration: '3 Months' },
+    publicOverview: {
+      en: 'SUMMIT Construction was selected as the specialist restoration contractor to carry out structural restoration and reinforcement of the floor in the church’s main prayer hall.',
+      ar: 'اختيرت سوميت للإنشاءات بصفتها مقاولًا متخصصًا في الترميم لتنفيذ أعمال الترميم والتدعيم الإنشائي لأرضية قاعة الصلاة الرئيسية بالكنيسة.',
+    },
+    specifications: {
+      client: { en: 'Megawra Office (Dr. Mai El Abrashi)', ar: 'مكتب مجاورة (د. مي الإبراشي)' },
+      scope: { en: 'Structural restoration and reinforcement of the main hall floor', ar: 'الترميم والتدعيم الإنشائي لأرضية القاعة الرئيسية' },
+      location: { en: 'Emad Al-Din Street, Cairo', ar: 'شارع عماد الدين، القاهرة' },
+      projectDuration: { en: '3 months', ar: '3 أشهر' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['st-andrews-church'],
   },
   {
-    id: 'new-capital-administrations-district', slug: 'new-capital-administrations-district', title: { en: 'New Capital Administrations District', ar: 'حي الوزارات بالعاصمة الإدارية الجديدة' }, category: 'Construction',
+    id: 'new-capital-administrations-district', slug: 'new-capital-administrations-district', title: { en: 'Transportation Ministry', ar: 'وزارة النقل' }, category: 'Construction',
     inboxFolder: 'project-inbox/construction/new-capital-administrations-district/', historicalBackground: null,
     sourceOverview: "Summit Construction has been assigned to execute the mechanical marble works for the Transportation Ministry in collaboration with Gama Construction at the New Administrative District. This prestigious project not only highlights Summit Construction's expertise in high-quality marble installation and precision craftsmanship but also adds significant value to the company's portfolio. The partnership with Gama Construction underscores Summit's capability to deliver exceptional results in large-scale, high-profile developments, further solidifying its reputation as a leader in the construction industry.",
-    publicOverview: "Summit Construction has been assigned to execute the mechanical marble works for the Transportation Ministry in collaboration with Gama Construction at the New Administrative District. This prestigious project not only highlights Summit Construction's expertise in high-quality marble installation and precision craftsmanship but also adds significant value to the company's portfolio. The partnership with Gama Construction underscores Summit's capability to deliver exceptional results in large-scale, high-profile developments, further solidifying its reputation as a leader in the construction industry.",
-    specifications: { client: 'Gama Construction', scope: 'Installation of mechanical marble works in the elevation for the transportation ministry', location: 'The ministries district in the new Administrative Capital', projectDuration: '10 months' },
+    publicOverview: {
+      en: 'SUMMIT Construction was appointed by GAMA Construction to execute the mechanical marble installation for the Transportation Ministry elevations in the Ministries District of the New Administrative Capital.',
+      ar: 'أُسند إلى سوميت للإنشاءات من قِبل شركة جاما للإنشاءات تنفيذ أعمال التركيب الميكانيكي للرخام بواجهات وزارة النقل في حي الوزارات بالعاصمة الإدارية الجديدة.',
+    },
+    specifications: {
+      client: { en: 'GAMA Construction', ar: 'جاما للإنشاءات' },
+      scope: { en: 'Mechanical marble installation for the Transportation Ministry elevations', ar: 'التركيب الميكانيكي للرخام بواجهات وزارة النقل' },
+      location: { en: 'Ministries District, New Administrative Capital', ar: 'حي الوزارات، العاصمة الإدارية الجديدة' },
+      projectDuration: { en: '10 months', ar: '10 أشهر' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['new-capital-administrations-district'],
   },
   {
     id: 'stream-3', slug: 'stream-3', title: { en: 'Stream 3', ar: 'ستريم 3' }, category: 'Construction', inboxFolder: 'project-inbox/construction/stream-3/', historicalBackground: null,
     sourceOverview: 'Summit Construction Company was selected as the specialized contractor for finishing works in the Stream Live 3 project. The company successfully executed and delivered the project within the agreed-upon timeline while meeting all quality standards. This project has significantly contributed to Summit portfolio, showcasing their expertise and commitment to excellence in the field of finishing works.',
-    publicOverview: 'Summit Construction Company was selected as the specialized contractor for finishing works in the Stream Live 3 project. The company successfully executed and delivered the project within the agreed-upon timeline while meeting all quality standards. This project has significantly contributed to Summit portfolio, showcasing their expertise and commitment to excellence in the field of finishing works.',
-    specifications: { client: 'Gama Construction', scope: 'Fully Finishing for 1 Building', location: 'Cairo Festival City', projectDuration: '2 years' },
+    publicOverview: {
+      en: 'SUMMIT Construction was selected as the specialist finishing contractor for Stream 3 and completed the full finishing works for one building within the agreed programme and quality requirements.',
+      ar: 'اختيرت سوميت للإنشاءات مقاولًا متخصصًا في أعمال التشطيبات بمشروع ستريم 3، ونفذت أعمال التشطيب الكامل لمبنى واحد وفق البرنامج الزمني ومتطلبات الجودة المتفق عليها.',
+    },
+    specifications: {
+      client: { en: 'GAMA Construction', ar: 'جاما للإنشاءات' },
+      scope: { en: 'Full finishing works for one building', ar: 'أعمال التشطيب الكامل لمبنى واحد' },
+      location: { en: 'Cairo Festival City', ar: 'كايرو فيستيفال سيتي' },
+      projectDuration: { en: '2 years', ar: 'سنتان' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['stream-3'],
   },
   {
-    id: 'oriana-cairo-festival-city', slug: 'oriana-cairo-festival-city', title: { en: 'Oriana Cairo Festival City', ar: 'أوريانا – كايرو فيستيفال سيتي' }, category: 'Construction', inboxFolder: 'project-inbox/construction/oriana-cairo-festival-city/', historicalBackground: null,
+    id: 'oriana-cairo-festival-city', slug: 'oriana-cairo-festival-city', title: { en: 'Oriana Villas', ar: 'فلل أوريانا' }, category: 'Construction', inboxFolder: 'project-inbox/construction/oriana-cairo-festival-city/', historicalBackground: null,
     sourceOverview: "Summit Construction was entrusted to implement the finishing works for 12 villas at Oriana Villas 3 CFC, delivering exceptional quality standards within the agreed project schedule. The team ensured precision in execution, meticulous attention to detail, and adherence to the highest standards of craftsmanship, resulting in luxurious and refined living spaces that met the client's expectations and project timelines.",
-    publicOverview: "Summit Construction was entrusted to implement the finishing works for 12 villas at Oriana Villas 3 CFC, delivering exceptional quality standards within the agreed project schedule. The team ensured precision in execution, meticulous attention to detail, and adherence to the highest standards of craftsmanship, resulting in luxurious and refined living spaces that met the client's expectations and project timelines.",
-    specifications: { client: 'Gama Construction', scope: 'External Finishing for 12 Villas (Block works – Plaster – Painting – Marble)', location: 'Cairo Festival City', projectDuration: '15 months' },
+    publicOverview: {
+      en: 'SUMMIT Construction delivered external finishing works for 12 villas at Oriana Villas 3 in Cairo Festival City, including blockwork, plastering, painting and marble works, within the agreed project programme.',
+      ar: 'نفذت سوميت للإنشاءات أعمال التشطيبات الخارجية لعدد 12 فيلا في أوريانا فيلاز 3 بكايرو فيستيفال سيتي، وشملت أعمال المباني والمحارة والدهانات والرخام، وفق البرنامج الزمني المتفق عليه.',
+    },
+    specifications: {
+      client: { en: 'GAMA Construction', ar: 'جاما للإنشاءات' },
+      scope: { en: 'External finishing for 12 villas: blockwork, plastering, painting and marble', ar: 'التشطيبات الخارجية لعدد 12 فيلا: أعمال المباني والمحارة والدهانات والرخام' },
+      location: { en: 'Cairo Festival City', ar: 'كايرو فيستيفال سيتي' },
+      projectDuration: { en: '15 months', ar: '15 شهرًا' },
+    },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['oriana-cairo-festival-city'],
   },
   {
-    id: 'alto', slug: 'alto', title: { en: 'Alto', ar: 'ألتو' }, category: 'Construction', inboxFolder: 'project-inbox/construction/alto/', historicalBackground: null,
+    id: 'alto', slug: 'alto', title: { en: 'Uptown Cairo – Alto', ar: 'أب تاون كايرو – ألتو' }, category: 'Construction', inboxFolder: 'project-inbox/construction/alto/', historicalBackground: null,
     sourceOverview: 'Summit construction was committed to deliver two buildings in up town Cairo. With a commitment to excellence, we deliver this project with top-tier quality and efficiency.',
-    publicOverview: 'Summit construction was committed to deliver two buildings in up town Cairo. With a commitment to excellence, we deliver this project with top-tier quality and efficiency.',
-    specifications: { client: 'ACC', scope: 'External Finishing (Painting – Marble)', location: 'uptown Cairo', projectDuration: '15 months' },
-    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['alto'],
+    publicOverview: {
+      en: 'SUMMIT Construction delivered finishing works for two buildings in the Alto development at Uptown Cairo for ACC.',
+      ar: 'نفذت سوميت للإنشاءات أعمال التشطيبات لمبنيين في مشروع ألتو بأب تاون كايرو لصالح شركة ACC.',
+    },
+    specifications: {
+      client: 'ACC',
+      scope: { en: 'External finishing: painting and marble works', ar: 'التشطيبات الخارجية: أعمال الدهانات والرخام' },
+      location: { en: 'Uptown Cairo', ar: 'أب تاون كايرو' },
+      projectDuration: { en: '15 months', ar: '15 شهرًا' },
+    },
+    contentStatus: 'source-supplied', reviewNotes: ['Client confirmation is required because a separate requirement refers to interior finishing, while the supplied project specifications state external painting and marble works.'], pendingMedia: false, images: projectMedia['alto'],
   },
   {
     id: 'down-town-1', slug: 'down-town-1', title: { en: 'Down Town 1', ar: 'داون تاون 1' }, category: 'Construction',
@@ -141,15 +213,31 @@ export const projects: readonly ProjectRecord[] = [
   {
     id: 'lakeview-residence', slug: 'lakeview-residence', title: { en: 'Lakeview Residence', ar: 'ليك فيو ريزيدنس' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/lakeview-residence/', historicalBackground: null,
     sourceOverview: "Summit Construction was entrusted to carry out finishing works for one of the unique and simply luxurious fit-out projects at Lakeview. This project likely involved high-end interior finishes, attention to detail, and a focus on creating a luxurious yet understated aesthetic. Summit Construction's role would have included coordinating with designers, managing subcontractors, and ensuring the highest quality of craftsmanship to meet the client's expectations for a premium fit-out.",
-    publicOverview: null,
-    specifications: { client: null, scope: 'Finishing Turn Key', location: '5th Settlement', projectDuration: '6 Months' },
+    publicOverview: {
+      en: 'SUMMIT Construction carried out turnkey finishing works for a residential fit-out project at Lakeview Residence in the Fifth Settlement.',
+      ar: 'نفذت سوميت للإنشاءات أعمال التشطيبات المتكاملة لمشروع سكني في ليك فيو ريزيدنس بالتجمع الخامس.',
+    },
+    specifications: {
+      client: null,
+      scope: { en: 'Turnkey finishing works', ar: 'أعمال تشطيبات متكاملة بنظام تسليم المفتاح' },
+      location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
+      projectDuration: { en: '6 months', ar: '6 أشهر' },
+    },
     contentStatus: 'source-contains-speculative-language', reviewNotes: ["The source uses 'likely' and 'would have'; do not publish those statements as confirmed achievements.", 'Client is not specified in the supplied source.'], pendingMedia: false, images: projectMedia['lakeview-residence'],
   },
   {
     id: 'marvel', slug: 'marvel', title: { en: 'Marvel', ar: 'مارفل' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/marvel/', historicalBackground: null,
     sourceOverview: "Summit Construction was commissioned by the client to execute the finishing works for an exceptional and elegantly understated fit-out project at the Marvel Compound. This apartment project embodies a blend of sophistication and simplicity, showcasing luxurious design elements tailored to modern living. Summit Construction's expertise ensured meticulous attention to detail, seamless coordination with designers, and the delivery of a high-quality, refined living space that aligns with the client's vision of contemporary luxury.",
-    publicOverview: "Summit Construction was commissioned by the client to execute the finishing works for an exceptional and elegantly understated fit-out project at the Marvel Compound. This apartment project embodies a blend of sophistication and simplicity, showcasing luxurious design elements tailored to modern living. Summit Construction's expertise ensured meticulous attention to detail, seamless coordination with designers, and the delivery of a high-quality, refined living space that aligns with the client's vision of contemporary luxury.",
-    specifications: { client: null, scope: 'Finishing Turn Key', location: '5th Settlement', projectDuration: '5 Months' },
+    publicOverview: {
+      en: 'SUMMIT Construction executed turnkey finishing works for an apartment at Marvel Compound in the Fifth Settlement, coordinating the fit-out to deliver the approved residential design.',
+      ar: 'نفذت سوميت للإنشاءات أعمال التشطيبات المتكاملة لشقة سكنية في كمبوند مارفل بالتجمع الخامس، مع تنسيق أعمال التجهيز الداخلي لتنفيذ التصميم السكني المعتمد.',
+    },
+    specifications: {
+      client: null,
+      scope: { en: 'Turnkey finishing works', ar: 'أعمال تشطيبات متكاملة بنظام تسليم المفتاح' },
+      location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
+      projectDuration: { en: '5 months', ar: '5 أشهر' },
+    },
     contentStatus: 'source-supplied', reviewNotes: ['Client is not specified in the supplied source.'], pendingMedia: false, images: projectMedia['marvel'],
   },
   {

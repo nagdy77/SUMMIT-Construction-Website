@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-const base = (process.argv[2] ?? 'http://127.0.0.1:4173/SUMMIT-Construction-Website').replace(/\/$/, '')
+const base = (process.argv[2] ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const officialNumber = '201009666337'
 const displayNumber = '+20 100 966 6337'
 const quoteMessages = {

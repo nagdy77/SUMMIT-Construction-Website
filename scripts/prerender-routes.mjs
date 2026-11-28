@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputRoot = path.join(root, 'dist')
-const defaultSiteUrl = 'https://nagdy77.github.io/SUMMIT-Construction-Website'
+const defaultSiteUrl = 'https://summit-constructions.com'
 const siteUrl = (process.env.SITE_URL?.trim() || defaultSiteUrl).replace(/\/$/, '')
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
 const server = await createServer({ configFile: path.join(root, 'vite.config.ts'), root, appType: 'custom', server: { middlewareMode: true } })

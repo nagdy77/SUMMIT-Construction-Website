@@ -12,6 +12,8 @@ import { NotFoundPage } from './NotFoundPage'
 import { COMPANY_EMAIL, WHATSAPP_DISPLAY_NUMBER } from '../config/contact'
 import { WhatsAppAction } from '../components/contact/WhatsAppAction'
 import { portfolioProjects, type ProjectCategory } from '../data/portfolio'
+import { clientOrganisations, partnerOrganisations } from '../data/organisations'
+import { OrganisationCarousel, OrganisationGrid } from '../components/ui/OrganisationCarousel'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -85,74 +87,6 @@ const images = {
     alt: { en: 'SUMMIT project team working on site', ar: 'فريق مشروع سوميت أثناء العمل في الموقع' },
   },
 } satisfies Record<string, EditorialImage>
-
-type ProfileOrganisation = {
-  name: string
-  logo: string
-  website?: string
-  mark: 'wide' | 'square' | 'compact'
-}
-
-const clientOrganisations: ProfileOrganisation[] = [
-  { name: 'Arabian Construction Co. (ACC)', logo: '/assets/clients/acc.webp', website: 'https://accgroup.com/', mark: 'wide' },
-  { name: 'GAMA Construction', logo: '/assets/clients/gama.webp', website: 'https://gama.com.eg/', mark: 'wide' },
-  { name: 'Hampikian', logo: '/assets/clients/hampikian.webp', mark: 'compact' },
-  { name: 'Megawera', logo: '/assets/clients/Megawera.webp', website: 'https://megawra.com/', mark: 'square' },
-  { name: 'ROWAD Modern Engineering', logo: '/assets/clients/rowad.webp', website: 'https://rowad-rme.com/', mark: 'wide' },
-  { name: 'CSCEC', logo: '/assets/clients/CSCEC.webp', website: 'https://en.cscec.com/', mark: 'square' },
-  { name: 'Egyptian Heritage Rescue Foundation', logo: '/assets/clients/egyptian-heritage-rescue-foundation.webp', website: 'http://www.ehrf-egypt.com/', mark: 'square' },
-]
-
-const partnerOrganisations: ProfileOrganisation[] = [
-  { name: 'ABT', logo: '/assets/clients/abt.webp', website: 'https://www.abt.eu/', mark: 'compact' },
-  { name: 'The Stone Shop', logo: '/assets/clients/the-stone-shop.webp', website: 'https://thestoneshop-eg.com/', mark: 'wide' },
-]
-
-function ClientLogoTrackSet({ organisations, locale, duplicate = false }: { organisations: ProfileOrganisation[]; locale: Locale; duplicate?: boolean }) {
-  return <div className="client-logo-set" aria-hidden={duplicate || undefined}>
-    {organisations.map((organisation) => {
-      const content = <>
-        <div className={`client-logo-image client-logo-image--${organisation.mark}`}>
-          <img
-            src={sitePath(organisation.logo)}
-            alt={duplicate ? '' : `${organisation.name} logo`}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="client-logo-meta">
-          <strong>{organisation.name}</strong>
-          {organisation.website ? <span>{locale === 'en' ? 'Official website' : 'الموقع الرسمي'}</span> : null}
-        </div>
-      </>
-
-      return organisation.website
-        ? <a
-          className="client-logo-card"
-          href={organisation.website}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={duplicate ? -1 : undefined}
-          aria-label={duplicate ? undefined : locale === 'en' ? `Visit the official ${organisation.name} website (opens in a new tab)` : `زيارة الموقع الرسمي لـ ${organisation.name} (يفتح في علامة تبويب جديدة)`}
-          key={`${duplicate ? 'duplicate-' : ''}${organisation.name}`}
-        >{content}</a>
-        : <article className="client-logo-card client-logo-card--unlinked" key={`${duplicate ? 'duplicate-' : ''}${organisation.name}`}>{content}</article>
-    })}
-  </div>
-}
-
-function OrganisationCarousel({ organisations, locale, category }: { organisations: ProfileOrganisation[]; locale: Locale; category: 'clients' | 'partners' }) {
-  const label = locale === 'en'
-    ? `SUMMIT ${category} logos`
-    : category === 'clients' ? 'شعارات عملاء سوميت' : 'شعارات شركاء سوميت'
-
-  return <div className={`client-logo-carousel client-logo-carousel--${category}`} role="region" aria-label={label}>
-    <div className="client-logo-track">
-      <ClientLogoTrackSet organisations={organisations} locale={locale} />
-      <ClientLogoTrackSet organisations={organisations} locale={locale} duplicate />
-    </div>
-  </div>
-}
 
 const serviceVisuals: Record<string, { primary: EditorialImage; secondary: EditorialImage; number: string }> = {
   restoration: { primary: images.restoration, secondary: images.restorationWide, number: '01' },
@@ -414,7 +348,12 @@ export function ClientsPage() {
           <h2 id="clients-category-heading">{locale === 'en' ? 'Clients' : 'العملاء'}</h2>
           <p>{locale === 'en' ? 'Confirmed client organisations.' : 'الجهات المصنفة كعملاء.'}</p>
         </header>
-        <OrganisationCarousel organisations={clientOrganisations} locale={locale} category="clients" />
+        <OrganisationCarousel
+          organisations={clientOrganisations}
+          locale={locale}
+          label={locale === 'en' ? 'SUMMIT client logos' : 'شعارات عملاء سوميت'}
+          variant="clients"
+        />
       </section>
       <section className="client-logo-group" aria-labelledby="partners-category-heading" data-reveal>
         <header className="client-logo-group-heading">
@@ -422,7 +361,7 @@ export function ClientsPage() {
           <h2 id="partners-category-heading">{locale === 'en' ? 'Partners' : 'الشركاء'}</h2>
           <p>{locale === 'en' ? 'Confirmed partner organisations.' : 'الجهات المصنفة كشركاء.'}</p>
         </header>
-        <OrganisationCarousel organisations={partnerOrganisations} locale={locale} category="partners" />
+        <OrganisationGrid organisations={partnerOrganisations} locale={locale} />
       </section>
     </div>
     <InnerCta title={locale === 'en' ? 'Explore selected SUMMIT projects.' : 'استكشف مشروعات مختارة لسوميت.'} href={routePath(locale, 'projects')} label={copy.nav.projects} />

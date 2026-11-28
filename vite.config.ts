@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { webAssetsOnly } from './scripts/vite-web-assets.mjs'
 
 export default defineConfig({
-  base: '/SUMMIT-Construction-Website/',
+  base: '/',
   plugins: [react(), tailwindcss(), webAssetsOnly()],
   build: { copyPublicDir: false },
 })

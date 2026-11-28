@@ -1,7 +1,9 @@
 import { AboutPreview } from '../components/sections/AboutPreview'
+import { CompanyStatistics } from '../components/sections/CompanyStatistics'
 import { ContactCTA } from '../components/sections/ContactCTA'
 import { FeaturedProjects } from '../components/sections/FeaturedProjects'
 import { Hero } from '../components/sections/Hero'
+import { HomeOrganisations } from '../components/sections/HomeOrganisations'
 import { ParallaxStory } from '../components/sections/ParallaxStory'
 import { MaterialStudy } from '../components/sections/MaterialStudy'
 import { Services } from '../components/sections/Services'
@@ -23,6 +25,8 @@ export default function Home({ entranceReady = true }: { entranceReady?: boolean
         <Header />
         <main id="main-content" className="w-full flex-1">
           <Hero entranceReady={entranceReady} />
+          <CompanyStatistics />
+          <HomeOrganisations />
           <AboutPreview />
           <Services />
           <ParallaxStory />
