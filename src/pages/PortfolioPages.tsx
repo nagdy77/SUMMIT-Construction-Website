@@ -146,24 +146,22 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   const serviceSlug = projectServiceSlugs[project.category]
   const service = copy.serviceDetails.find((item) => item.slug === serviceSlug)
   const isBeit = project.slug === 'beit-al-razzaz'
-  const beitTitle = locale === 'en' ? 'Structural Repair, Adaptive Reuse and Restoration' : 'الإصلاح الإنشائي وإعادة التوظيف والترميم'
-  const beitDescription = locale === 'en'
-    ? 'SUMMIT Construction carried out structural repair, adaptive reuse and renovation works for the eastern part of Beit Al-Razzaz.'
-    : 'نفذت سوميت للإنشاءات أعمال الإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من بيت الرزاز.'
+  const overviewLabel = locale === 'en' ? 'Project Overview' : 'نظرة عامة على المشروع'
   const factLabels = locale === 'en'
-    ? { client: 'Client', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', bua: 'Built-up area', year: 'Year' }
-    : { client: 'العميل', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', bua: 'المساحة المبنية', year: 'السنة' }
+    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', bua: 'Built-up area', area: 'Area', year: 'Year' }
+    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة' }
   const facts = [
     project.client ? { label: factLabels.client, value: project.client[locale] } : null,
+    project.partner ? { label: factLabels.partner, value: project.partner[locale] } : null,
     project.location?.[locale] ? { label: factLabels.location, value: project.location[locale] } : null,
     isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy' : 'السفارة البريطانية' } : null,
     project.duration ? { label: factLabels.duration, value: project.duration[locale] } : null,
-    project.bua ? { label: factLabels.bua, value: project.bua } : null,
+    project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' ? factLabels.area : factLabels.bua, value: project.bua } : null,
     project.year ? { label: factLabels.year, value: project.year } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>
     <Breadcrumbs items={[{ label: copy.nav.home, href: routePath(locale) }, { label: copy.nav.projects, href: routePath(locale, 'projects') }, { label: project.title[locale] }]} />
-    <header className="detail-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{projectStatusLabel(project, locale)}</p><h1>{project.title[locale]}</h1>{project.location ? <p className="detail-location">{project.location[locale]}</p> : null}{isBeit ? <><h2 className="beit-detail-title">{beitTitle}</h2><p>{beitDescription}</p></> : project.detailsNote ? null : <p>{description}</p>}</header>
+    <header className="detail-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{projectStatusLabel(project, locale)}</p><h1>{project.title[locale]}</h1>{project.location ? <p className="detail-location">{project.location[locale]}</p> : null}{project.detailsNote ? null : <div className="detail-overview"><p className="eyebrow">{overviewLabel}</p><div className="detail-overview-copy">{description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>}</header>
     {isBeit ? <BeitAlRazzazCaseStudy locale={locale} /> : <ProjectGallery project={project} locale={locale} />}
     {project.detailsNote ? <section className="detail-project-note brand-pattern-field brand-pattern-field--metadata" aria-labelledby={`project-details-${project.id}`}><p id={`project-details-${project.id}`} className="eyebrow">{locale === 'en' ? 'Project details' : 'تفاصيل المشروع'}</p><p>{project.detailsNote[locale]}</p></section> : null}
     {project.state === 'awaiting-client-correction' && project.contentStatus !== 'awaiting-project-details' ? <aside className="project-review-status" role="note"><strong>{locale === 'en' ? 'Source record under review' : 'سجل المصدر قيد المراجعة'}</strong><p>{locale === 'en' ? 'Some supplied project information is awaiting client confirmation. Unverified statements are withheld and this page remains excluded from search indexing.' : 'بعض معلومات المشروع المقدمة بانتظار تأكيد العميل. تم حجب البيانات غير المؤكدة وتظل هذه الصفحة مستبعدة من فهرسة البحث.'}</p></aside> : null}

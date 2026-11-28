@@ -137,8 +137,16 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
   return <div className={`beit-case-study${isArabic ? ' is-arabic' : ''}`} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <figure className="beit-hero-photo"><ResponsiveImage image={northern[0]} eager locale={locale} sizes="100vw" /><figcaption>{isArabic ? 'المرحلة الأولى – المنطقة الشمالية · الفناء التاريخي لبيت الرزاز' : 'Phase 1 – Northern Side · The historic courtyard at Beit Al-Razzaz'}</figcaption></figure>
     <section className="beit-story" aria-labelledby="beit-story-heading">
-      <div><p className="eyebrow">{isArabic ? 'قصة الترميم' : 'The restoration story'}</p><h2 id="beit-story-heading">{isArabic ? 'تثبيت المبنى وصون طابعه التاريخي' : 'Stabilising the structure. Preserving its character.'}</h2></div>
-      <p>{isArabic ? 'بيت الرزاز منزل تاريخي في الدرب الأحمر بالقاهرة، شُيّد على مرحلتين رئيسيتين: جزء شرقي يرجع إلى القرن الخامس عشر وعهد السلطان المملوكي قايتباي، وجزء غربي أضافه أحمد كتخدا الرزاز في القرن الثامن عشر وربطه بالمبنى القائم. نفذت سوميت أعمال الإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من البيت.' : 'Beit Al-Razzaz is a historic mansion in Darb Al Ahmar, Cairo, built in two principal stages: an eastern part dating to the fifteenth century and the reign of the Mamluk Sultan Qaitbay, and a western part added by Ahmed Katkhuda Al-Razzaz in the eighteenth century and connected to the existing house. SUMMIT carried out structural repair, adaptive reuse and renovation works for the eastern part.'}</p>
+      <div><p className="eyebrow">{isArabic ? 'الخلفية التاريخية' : 'Historical Background'}</p><h2 id="beit-story-heading">{isArabic ? 'بيت الرزاز عبر العصرين المملوكي والعثماني' : 'A Mamluk mansion expanded in the Ottoman era'}</h2></div>
+      <div className="beit-story-copy">{(isArabic ? [
+        'بيت الرزاز منزل تاريخي مهيب يقع في قلب حي الدرب الأحمر بالقاهرة، وقد شُيّد المجمع على مرحلتين تاريخيتين.',
+        'الأصول المملوكية: يرجع الجزء الشرقي من المجمع إلى القرن الخامس عشر، وقد أُنشئ في عهد السلطان المملوكي قايتباي. ويجسد هذا الجزء عظمة العمارة المملوكية وما تتميز به من تفاصيل معمارية دقيقة.',
+        'التوسعة العثمانية: خلال القرن الثامن عشر أضاف أحمد كتخدا الرزاز، وهو أحد كبار تجار الأرز، الجزء الغربي. وربطت هذه التوسعة بين الجزأين لتنشئ مجمعًا معماريًا واسعًا ومهيبًا.',
+      ] : [
+        'Beit Al-Razzaz is a magnificent historic mansion located in the heart of Cairo’s Darb Al-Ahmar district. The complex was built in two historical stages.',
+        'Mamluk Origins: The eastern part of the complex dates back to the fifteenth century and was built during the reign of the Mamluk Sultan Qaitbay. This section showcases the grandeur and intricate architectural details characteristic of the Mamluk era.',
+        'Ottoman Expansion: During the eighteenth century, the western part was added by Ahmed Katkhuda Al-Razzaz, a wealthy rice merchant. This expansion connected the two sections, creating a vast and impressive architectural complex.',
+      ]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </section>
 
     <nav className="beit-phase-navigation" aria-label={isArabic ? 'أقسام مشروع بيت الرزاز' : 'Beit Al-Razzaz project sections'}>

@@ -24,6 +24,7 @@ export type PortfolioProject = {
   categoryStatus: 'confirmed' | 'tentative'
   location: Record<Locale, string> | null
   client: Record<Locale, string> | null
+  partner: Record<Locale, string> | null
   description: Record<Locale, string> | null
   summary: Record<Locale, string> | null
   detailsNote: Record<Locale, string> | null
@@ -51,8 +52,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'ترميم رخام قصر محمد علي | سوميت للإنشاءات',
     },
     description: {
-      en: 'SUMMIT restored about 4,000 m² of Italian Carrara marble at Al-Fasqiya Palace in Shubra El-Kheima with partner The Stone Shop.',
-      ar: 'رممت سوميت نحو 4000 م² من رخام كرارا الإيطالي في قصر الفسقية بشبرا الخيمة، بالتعاون مع The Stone Shop.',
+      en: 'SUMMIT and The Stone Shop restored approximately 4,000 m² of Italian Carrara marble at Al-Fusqiya Palace in Shubra.',
+      ar: 'رممت سوميت بالتعاون مع The Stone Shop نحو 4,000 م² من رخام كرارا الإيطالي في قصر الفسقية بقصر محمد علي في شبرا.',
     },
   },
   'beit-al-razzaz': {
@@ -61,8 +62,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'ترميم بيت الرزاز | سوميت للإنشاءات',
     },
     description: {
-      en: 'Explore SUMMIT’s structural repair, adaptive reuse and restoration work on the eastern side of Beit Al-Razzaz in Al Darb Al Ahmar, Cairo.',
-      ar: 'تعرف على أعمال سوميت للإصلاح الإنشائي وإعادة التوظيف والترميم في الجزء الشرقي من بيت الرزاز بالدرب الأحمر في القاهرة.',
+      en: 'Explore SUMMIT’s four-phase structural restoration, architectural rehabilitation and conservation work at Beit Al-Razzaz in Darb Al-Ahmar, Cairo.',
+      ar: 'تعرف على أعمال سوميت لترميم بيت الرزاز وتأهيله معماريًا وصونه عبر أربع مراحل متتالية في الدرب الأحمر بالقاهرة.',
     },
   },
   'safi-al-din-gowhar': {
@@ -77,11 +78,11 @@ const projectSeoOverrides: Partial<Record<string, {
   },
   'st-andrews-church': {
     title: {
-      en: 'St. Andrews Church Structural Restoration | SUMMIT',
+      en: 'St. Andrew’s Church Structural Restoration | SUMMIT',
       ar: 'الترميم الإنشائي لكنيسة سانت أندروز | سوميت',
     },
     description: {
-      en: 'SUMMIT carried out structural restoration and reinforcement works for the floor of the main prayer hall at St. Andrews Church in Cairo.',
+      en: 'SUMMIT carried out structural restoration and reinforcement works for the floor of the main prayer hall at St. Andrew’s Church in Cairo.',
       ar: 'نفذت سوميت أعمال الترميم والتدعيم الإنشائي لأرضية قاعة الصلاة الرئيسية بكنيسة سانت أندروز في القاهرة.',
     },
   },
@@ -101,8 +102,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'أعمال تشطيبات ستريم 3 | سوميت للإنشاءات',
     },
     description: {
-      en: 'SUMMIT completed full finishing works for one Stream 3 building in Cairo Festival City for GAMA Construction.',
-      ar: 'نفذت سوميت أعمال التشطيب الكامل لمبنى واحد في مشروع ستريم 3 بكايرو فيستيفال سيتي لصالح جاما للإنشاءات.',
+      en: 'SUMMIT completed the full interior finishing of one Stream Live 3 building in Cairo Festival City for GAMA Construction.',
+      ar: 'نفذت سوميت أعمال التشطيبات الداخلية الكاملة لمبنى واحد في مشروع ستريم لايف 3 بكايرو فيستيفال سيتي لصالح جاما للإنشاءات.',
     },
   },
   'oriana-cairo-festival-city': {
@@ -141,8 +142,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'تشطيبات سكنية في كمبوند مارفل | سوميت',
     },
     description: {
-      en: 'Explore SUMMIT’s turnkey residential finishing work for an apartment at Marvel Compound in the Fifth Settlement.',
-      ar: 'تعرف على أعمال سوميت للتشطيبات السكنية المتكاملة لشقة في كمبوند مارفل بالتجمع الخامس.',
+      en: 'Explore SUMMIT’s design and turnkey interior finishing work for a residential fit-out project at Marvel Compound in the Fifth Settlement.',
+      ar: 'تعرف على أعمال سوميت لتصميم وتنفيذ التشطيبات الداخلية بنظام تسليم المفتاح لمشروع سكني في كمبوند مارفل بالتجمع الخامس.',
     },
   },
   bcbg: {
@@ -170,7 +171,10 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
   const localizedDescription = typeof publicDescription === 'string'
     ? { en: publicDescription, ar: publicDescription }
     : publicDescription
-  const localizedSummary = project.shortOverview ?? localizedDescription
+  const localizedSummary = project.shortOverview ?? (localizedDescription ? {
+    en: localizedDescription.en.split('\n\n')[0],
+    ar: localizedDescription.ar.split('\n\n')[0],
+  } : null)
   const correctionPending = project.contentStatus !== 'source-supplied' && !localizedDescription
   const pendingDescription = 'Project information is awaiting client correction before publication.'
   const descriptionEn = localizedSummary?.en ?? project.detailsNote?.en ?? pendingDescription
@@ -196,6 +200,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     categoryStatus: project.categoryStatus ?? 'confirmed',
     location: localizedValue(project.specifications.location),
     client: localizedValue(project.specifications.client),
+    partner: localizedValue(project.specifications.partner ?? null),
     description: localizedDescription ?? null,
     summary: localizedSummary ?? null,
     detailsNote: project.detailsNote ?? null,
