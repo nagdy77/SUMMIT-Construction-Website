@@ -37,6 +37,7 @@ export type PortfolioProject = {
   gallery: PortfolioImage[]
   pendingMedia: boolean
   contentStatus: ProjectContentStatus
+  mediaOnly: boolean
   hasApprovedArabic: boolean
   seo: { title: Record<Locale, string>; description: Record<Locale, string> }
   approvalNeeds: string[]
@@ -136,6 +137,16 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'نفذت سوميت أعمال التشطيبات المتكاملة لمشروع سكني في ليك فيو ريزيدنس بالتجمع الخامس في القاهرة الجديدة.',
     },
   },
+  'la-vista-villa': {
+    title: {
+      en: 'La Vista Villa Residential Fit-Out | SUMMIT Construction',
+      ar: 'فيلا لا فيستا | التشطيبات السكنية | سوميت',
+    },
+    description: {
+      en: 'Explore the La Vista Villa gallery in SUMMIT Construction’s Residential Fit-Out portfolio.',
+      ar: 'استكشف معرض فيلا لا فيستا ضمن مشروعات التشطيبات السكنية لدى سوميت للإنشاءات.',
+    },
+  },
   marvel: {
     title: {
       en: 'Marvel Residential Fit-Out | SUMMIT Construction',
@@ -175,7 +186,8 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     en: localizedDescription.en.split('\n\n')[0],
     ar: localizedDescription.ar.split('\n\n')[0],
   } : null)
-  const correctionPending = project.contentStatus !== 'source-supplied' && !localizedDescription
+  const mediaOnly = Boolean(project.publishWithMediaOnly && project.images.length)
+  const correctionPending = project.contentStatus !== 'source-supplied' && !localizedDescription && !mediaOnly
   const pendingDescription = 'Project information is awaiting client correction before publication.'
   const descriptionEn = localizedSummary?.en ?? project.detailsNote?.en ?? pendingDescription
   const gallery = project.images.map((image) => ({
@@ -216,9 +228,10 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     gallery,
     pendingMedia: project.pendingMedia,
     contentStatus: project.contentStatus,
+    mediaOnly,
     // Only records with supplied bilingual narrative copy are approved for
     // Arabic project-description metadata.
-    hasApprovedArabic: (publicDescription !== null && typeof publicDescription === 'object') || Boolean(project.shortOverview),
+    hasApprovedArabic: mediaOnly || (publicDescription !== null && typeof publicDescription === 'object') || Boolean(project.shortOverview),
     seo: {
       title: {
         en: seoOverride?.title.en ?? `${project.title.en} | SUMMIT Construction`,
@@ -240,6 +253,6 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
 export const portfolioProjects: PortfolioProject[] = projects.map(recordToPortfolioProject)
 export const publishedProjects = portfolioProjects
 
-export const portfolioCapacity = 20
+export const portfolioCapacity = 21
 export const registeredProjectFolderCount = projects.length
 export const remainingProjectIdentities = portfolioCapacity - registeredProjectFolderCount

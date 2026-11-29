@@ -186,6 +186,23 @@ const projectDefinitions = [
     ],
   },
   {
+    category: 'residential-fit-out',
+    slug: 'la-vista-villa',
+    title: 'La Vista Villa',
+    sourceFolder: 'La Vista Villa',
+    responsiveWidths: [480, 720, 1600],
+    ignoreUnconfiguredFiles: true,
+    files: [
+      { filename: 'IMG-20260210-WA0004.jpg', alt: 'Open-plan living and dining interior at La Vista Villa', altAr: 'التصميم الداخلي المفتوح لمنطقتي المعيشة وتناول الطعام في فيلا لا فيستا' },
+      { filename: 'IMG-20260216-WA0045.jpg', alt: 'Illuminated entrance console and dining area at La Vista Villa', altAr: 'وحدة مدخل مضاءة ومنطقة تناول الطعام في فيلا لا فيستا' },
+      { filename: 'IMG-20260210-WA0000.jpg', alt: 'Marble staircase and timber wall details at La Vista Villa', altAr: 'تفاصيل الدرج الرخامي والكسوات الخشبية في فيلا لا فيستا' },
+      { filename: 'IMG-20260210-WA0006.jpg', alt: 'Contemporary kitchen with a marble island at La Vista Villa', altAr: 'مطبخ معاصر بجزيرة رخامية في فيلا لا فيستا' },
+      { filename: 'IMG-20260302-WA0033(1).jpg', alt: 'Contemporary bedroom interior at La Vista Villa', altAr: 'التصميم الداخلي المعاصر لغرفة نوم في فيلا لا فيستا' },
+      { filename: 'IMG-20260306-WA0019.jpg', alt: 'Bedroom dressing area and timber flooring at La Vista Villa', altAr: 'منطقة تبديل الملابس والأرضيات الخشبية في غرفة نوم بفيلا لا فيستا' },
+      { filename: 'IMG-20260306-WA0021.jpg', alt: 'Walk-in wardrobe adjoining a bedroom at La Vista Villa', altAr: 'غرفة ملابس متصلة بغرفة نوم في فيلا لا فيستا' },
+    ],
+  },
+  {
     category: 'retail-fit-out',
     slug: 'wajha-office',
     title: 'Wajha Office',

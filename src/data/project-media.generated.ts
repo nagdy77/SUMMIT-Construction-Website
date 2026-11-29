@@ -1153,6 +1153,85 @@ export const projectMedia = {
       "height": 572
     }
   ],
+  "la-vista-villa": [
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/01-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/01-480.webp 480w, /assets/projects/portfolio/la-vista-villa/01-720.webp 720w, /assets/projects/portfolio/la-vista-villa/01-1151.webp 1151w",
+      "alt": "Open-plan living and dining interior at La Vista Villa",
+      "altAr": "التصميم الداخلي المفتوح لمنطقتي المعيشة وتناول الطعام في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 1",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/02-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/02-480.webp 480w, /assets/projects/portfolio/la-vista-villa/02-720.webp 720w, /assets/projects/portfolio/la-vista-villa/02-1151.webp 1151w",
+      "alt": "Illuminated entrance console and dining area at La Vista Villa",
+      "altAr": "وحدة مدخل مضاءة ومنطقة تناول الطعام في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 2",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/03-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/03-480.webp 480w, /assets/projects/portfolio/la-vista-villa/03-720.webp 720w, /assets/projects/portfolio/la-vista-villa/03-1151.webp 1151w",
+      "alt": "Marble staircase and timber wall details at La Vista Villa",
+      "altAr": "تفاصيل الدرج الرخامي والكسوات الخشبية في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 3",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/04-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/04-480.webp 480w, /assets/projects/portfolio/la-vista-villa/04-720.webp 720w, /assets/projects/portfolio/la-vista-villa/04-1151.webp 1151w",
+      "alt": "Contemporary kitchen with a marble island at La Vista Villa",
+      "altAr": "مطبخ معاصر بجزيرة رخامية في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 4",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/05-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/05-480.webp 480w, /assets/projects/portfolio/la-vista-villa/05-720.webp 720w, /assets/projects/portfolio/la-vista-villa/05-1151.webp 1151w",
+      "alt": "Contemporary bedroom interior at La Vista Villa",
+      "altAr": "التصميم الداخلي المعاصر لغرفة نوم في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 5",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/06-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/06-480.webp 480w, /assets/projects/portfolio/la-vista-villa/06-720.webp 720w, /assets/projects/portfolio/la-vista-villa/06-1151.webp 1151w",
+      "alt": "Bedroom dressing area and timber flooring at La Vista Villa",
+      "altAr": "منطقة تبديل الملابس والأرضيات الخشبية في غرفة نوم بفيلا لا فيستا",
+      "label": "La Vista Villa — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    },
+    {
+      "src": "/assets/projects/portfolio/la-vista-villa/07-1151.webp",
+      "srcSet": "/assets/projects/portfolio/la-vista-villa/07-480.webp 480w, /assets/projects/portfolio/la-vista-villa/07-720.webp 720w, /assets/projects/portfolio/la-vista-villa/07-1151.webp 1151w",
+      "alt": "Walk-in wardrobe adjoining a bedroom at La Vista Villa",
+      "altAr": "غرفة ملابس متصلة بغرفة نوم في فيلا لا فيستا",
+      "label": "La Vista Villa — photograph 7",
+      "fit": "cover",
+      "position": "center",
+      "width": 1151,
+      "height": 1280
+    }
+  ],
   "wajha-office": [
     {
       "src": "/assets/projects/portfolio/wajha-office/01-784.webp",

@@ -52,6 +52,7 @@ function projectStatusLabel(project: PortfolioProject, locale: 'en' | 'ar') {
 }
 
 function projectWorkingDescription(project: PortfolioProject, locale: 'en' | 'ar', brief = false) {
+  if (project.mediaOnly) return ''
   if (brief && project.summary) return project.summary[locale]
   if (project.description) return project.description[locale]
   if (project.detailsNote) return project.detailsNote[locale]
@@ -86,7 +87,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
       {project.cover ? <div className="portfolio-card-image"><img src={sitePath(project.cover.src)} srcSet={project.cover.srcSet?.split(', ').map((item) => `${sitePath(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ')} sizes="(max-width: 800px) 50vw, (max-width: 1100px) 50vw, 33vw" alt={project.cover.alt[locale]} width={project.cover.width ?? 1200} height={project.cover.height ?? 800} loading="lazy" fetchPriority="low" decoding="async" style={{ objectFit: project.cover.fit ?? 'cover', objectPosition: project.cover.position ?? 'center' }} /><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div> : <div className="portfolio-card-image portfolio-card-placeholder"><div className="portfolio-card-placeholder-copy"><strong>{project.title[locale]}</strong><span>{pendingMediaLabel(project, locale)}</span></div><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div>}
       <div className="portfolio-card-meta"><span>{projectStatusLabel(project, locale)}</span><span aria-hidden="true">↗</span></div>
       <h2>{project.title[locale]}</h2>
-      <p>{description}</p>
+      {description ? <p>{description}</p> : null}
     </a>
   </article>
 }
@@ -161,7 +162,7 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>
     <Breadcrumbs items={[{ label: copy.nav.home, href: routePath(locale) }, { label: copy.nav.projects, href: routePath(locale, 'projects') }, { label: project.title[locale] }]} />
-    <header className="detail-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{projectStatusLabel(project, locale)}</p><h1>{project.title[locale]}</h1>{project.location ? <p className="detail-location">{project.location[locale]}</p> : null}{project.detailsNote ? null : <div className="detail-overview"><p className="eyebrow">{overviewLabel}</p><div className="detail-overview-copy">{description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>}</header>
+    <header className="detail-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{projectStatusLabel(project, locale)}</p><h1>{project.title[locale]}</h1>{project.location ? <p className="detail-location">{project.location[locale]}</p> : null}{!project.detailsNote && description ? <div className="detail-overview"><p className="eyebrow">{overviewLabel}</p><div className="detail-overview-copy">{description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div> : null}</header>
     {isBeit ? <BeitAlRazzazCaseStudy locale={locale} /> : <ProjectGallery project={project} locale={locale} />}
     {project.detailsNote ? <section className="detail-project-note brand-pattern-field brand-pattern-field--metadata" aria-labelledby={`project-details-${project.id}`}><p id={`project-details-${project.id}`} className="eyebrow">{locale === 'en' ? 'Project details' : 'تفاصيل المشروع'}</p><p>{project.detailsNote[locale]}</p></section> : null}
     {project.state === 'awaiting-client-correction' && project.contentStatus !== 'awaiting-project-details' ? <aside className="project-review-status" role="note"><strong>{locale === 'en' ? 'Source record under review' : 'سجل المصدر قيد المراجعة'}</strong><p>{locale === 'en' ? 'Some supplied project information is awaiting client confirmation. Unverified statements are withheld and this page remains excluded from search indexing.' : 'بعض معلومات المشروع المقدمة بانتظار تأكيد العميل. تم حجب البيانات غير المؤكدة وتظل هذه الصفحة مستبعدة من فهرسة البحث.'}</p></aside> : null}

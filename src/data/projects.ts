@@ -40,6 +40,7 @@ export type ProjectRecord = {
   publicOverview: string | LocalizedProjectCopy | null
   shortOverview?: LocalizedProjectCopy | null
   detailsNote?: { en: string; ar: string } | null
+  publishWithMediaOnly?: boolean
   specifications: ProjectSpecifications
   contentStatus: ProjectContentStatus
   reviewNotes: readonly string[]
@@ -226,6 +227,13 @@ export const projects: readonly ProjectRecord[] = [
     reviewNotes: ['Client, scope, location, dates and duration require client confirmation.'],
     pendingMedia: false,
     images: projectMedia['wajha-office'],
+  },
+  {
+    id: 'la-vista-villa', slug: 'la-vista-villa', title: { en: 'La Vista Villa', ar: 'فيلا لا فيستا' }, category: 'Residential Fit-Out',
+    inboxFolder: 'public/assets/projects/portfolio/La Vista Villa/', historicalBackground: null,
+    sourceOverview: '', publicOverview: null, detailsNote: null, publishWithMediaOnly: true,
+    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
+    contentStatus: 'awaiting-project-details', reviewNotes: ['Description, client, scope, location, dates and duration require client confirmation.'], pendingMedia: false, images: projectMedia['la-vista-villa'],
   },
   {
     id: 'lakeview-residence', slug: 'lakeview-residence', title: { en: 'Lakeview Residence', ar: 'ليك فيو ريزيدنس' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/lakeview-residence/', historicalBackground: null,

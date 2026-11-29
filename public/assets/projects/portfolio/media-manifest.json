@@ -2143,6 +2143,168 @@
         }
       ]
     },
+    "la-vista-villa": {
+      "category": "residential-fit-out",
+      "cover": "/assets/projects/portfolio/la-vista-villa/01-1151.webp",
+      "count": 7,
+      "issues": [],
+      "images": [
+        {
+          "number": 1,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/01-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/01-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/01-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/02-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/02-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/02-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/03-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/03-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/03-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/04-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/04-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/04-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/05-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/05-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/05-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/06-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/06-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/06-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 1151,
+          "sourceHeight": 1280,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/07-480.webp",
+              "width": 480,
+              "height": 534
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/07-720.webp",
+              "width": 720,
+              "height": 801
+            },
+            {
+              "src": "/assets/projects/portfolio/la-vista-villa/07-1151.webp",
+              "width": 1151,
+              "height": 1280
+            }
+          ]
+        }
+      ]
+    },
     "wajha-office": {
       "category": "retail-fit-out",
       "cover": "/assets/projects/portfolio/wajha-office/01-784.webp",
