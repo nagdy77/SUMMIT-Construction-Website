@@ -188,6 +188,15 @@ function ProjectGallery({ project, locale }: { project: PortfolioProject; locale
     if (active === null && node.open) node.close()
   }, [active])
   useEffect(() => {
+    const dismissTransientGallery = () => setActive(null)
+    window.addEventListener('pagehide', dismissTransientGallery)
+    window.addEventListener('pageshow', dismissTransientGallery)
+    return () => {
+      window.removeEventListener('pagehide', dismissTransientGallery)
+      window.removeEventListener('pageshow', dismissTransientGallery)
+    }
+  }, [])
+  useEffect(() => {
     const image = dialog.current?.querySelector('figure img')
     if (active === null || !image) return
     const motion = gsap.matchMedia()

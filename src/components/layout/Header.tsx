@@ -5,6 +5,7 @@ import { ThemeToggle } from './ThemeProvider'
 import { assetUrl } from '../../lib/assets'
 import { useCopy, useCurrentPath, useLocale } from '../../content/site'
 import { resolveRoute, routePath } from '../../lib/routes'
+import { acquireScrollLock } from '../../lib/scrollLock'
 import { WhatsAppAction } from '../contact/WhatsAppAction'
 
 export function Header() {
@@ -108,8 +109,7 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const releaseScrollLock = acquireScrollLock()
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -136,9 +136,19 @@ export function Header() {
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
+      releaseScrollLock()
     }
   }, [menuOpen])
+
+  useEffect(() => {
+    const dismissTransientNavigation = () => setMenuOpen(false)
+    window.addEventListener('pagehide', dismissTransientNavigation)
+    window.addEventListener('pageshow', dismissTransientNavigation)
+    return () => {
+      window.removeEventListener('pagehide', dismissTransientNavigation)
+      window.removeEventListener('pageshow', dismissTransientNavigation)
+    }
+  }, [])
 
   return (
     <header ref={headerRef} data-scrolled={scrolled ? 'true' : 'false'} data-menu-open={menuOpen ? 'true' : 'false'} className="site-header sticky top-0 z-50 border-b border-[var(--color-border)]">

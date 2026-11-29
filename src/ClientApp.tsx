@@ -2,8 +2,9 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type
 import { LocaleProvider } from './content/site'
 import { trackPageView } from './lib/analytics'
 import { assetUrl } from './lib/assets'
-import { shouldPlayEntrance } from './lib/entrance'
+import { isHistoryNavigation, shouldPlayEntrance } from './lib/entrance'
 import { resolveRoute, type RouteInfo } from './lib/routes'
+import { acquireScrollLock, resetScrollLocks } from './lib/scrollLock'
 import { useMagneticControls } from './hooks/useMagneticControls'
 
 type ClientPage = ComponentType<{ slug?: string; entranceReady?: boolean }>
@@ -59,14 +60,7 @@ export function ClientApp({ path, Page }: { path: string; Page: ClientPage }) {
 
   useLayoutEffect(() => {
     if (!introActive) return
-    const previousBodyOverflow = document.body.style.overflow
-    const previousHtmlOverflow = document.documentElement.style.overflow
-    document.body.style.overflow = 'hidden'
-    document.documentElement.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousBodyOverflow
-      document.documentElement.style.overflow = previousHtmlOverflow
-    }
+    return acquireScrollLock()
   }, [introActive])
 
   useEffect(() => {
@@ -77,12 +71,51 @@ export function ClientApp({ path, Page }: { path: string; Page: ClientPage }) {
 
   useEffect(() => {
     startEntrance()
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) startEntrance()
-    }
-    window.addEventListener('pageshow', handlePageShow)
-    return () => window.removeEventListener('pageshow', handlePageShow)
   }, [path, startEntrance])
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration
+    let firstFrame = 0
+    let secondFrame = 0
+    let active = true
+
+    window.history.scrollRestoration = 'auto'
+
+    const handlePageHide = () => {
+      resetScrollLocks()
+    }
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted && !isHistoryNavigation()) return
+
+      // A bfcache restore keeps component state and effects alive. Dismiss any
+      // transient entrance state, preserve the browser-restored scroll offset,
+      // and refresh viewport-driven animations after layout has settled.
+      resetScrollLocks()
+      setIntroActive(false)
+      setEntranceReady(true)
+      firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(() => {
+          window.dispatchEvent(new Event('scroll'))
+          void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+            if (active) ScrollTrigger.refresh(true)
+          })
+        })
+      })
+    }
+
+    window.addEventListener('pagehide', handlePageHide)
+    window.addEventListener('pageshow', handlePageShow)
+    return () => {
+      active = false
+      window.cancelAnimationFrame(firstFrame)
+      window.cancelAnimationFrame(secondFrame)
+      window.removeEventListener('pagehide', handlePageHide)
+      window.removeEventListener('pageshow', handlePageShow)
+      window.history.scrollRestoration = previousScrollRestoration
+      resetScrollLocks()
+    }
+  }, [])
 
   return (
     <>

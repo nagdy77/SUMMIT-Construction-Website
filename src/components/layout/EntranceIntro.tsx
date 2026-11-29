@@ -42,7 +42,6 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
   const logoRef = useRef<HTMLImageElement>(null)
   const revealedRef = useRef(false)
   const completedRef = useRef(false)
-  const restoreOverflowRef = useRef<() => void>(() => undefined)
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -53,20 +52,10 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
     }
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const previousBodyOverflow = document.body.style.overflow
-    const previousHtmlOverflow = document.documentElement.style.overflow
     let minimumElapsed = false
     let assetsSettled = false
     let exitStarted = false
     let disposed = false
-
-    document.body.style.overflow = 'hidden'
-    document.documentElement.style.overflow = 'hidden'
-
-    restoreOverflowRef.current = () => {
-      document.body.style.overflow = previousBodyOverflow
-      document.documentElement.style.overflow = previousHtmlOverflow
-    }
 
     const revealHero = () => {
       if (revealedRef.current) return
@@ -77,7 +66,6 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
     const complete = () => {
       if (completedRef.current) return
       completedRef.current = true
-      restoreOverflowRef.current()
       onComplete()
     }
 
@@ -162,7 +150,6 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
       motionQuery.removeEventListener('change', handleMotionChange)
       context.revert()
       gsap.killTweensOf(root)
-      restoreOverflowRef.current()
     }
   }, [onComplete, onRevealHero])
 
