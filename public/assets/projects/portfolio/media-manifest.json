@@ -2305,6 +2305,234 @@
         }
       ]
     },
+    "modern-business-innovator": {
+      "category": "retail-fit-out",
+      "cover": "/assets/projects/portfolio/modern-business-innovator/01-1448.webp",
+      "count": 10,
+      "issues": [],
+      "images": [
+        {
+          "number": 1,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/01-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/01-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/01-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/02-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/02-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/02-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/03-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/03-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/03-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/04-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/04-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/04-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/05-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/05-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/05-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/06-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/06-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/06-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/07-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/07-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/07-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/08-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/08-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/08-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/09-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/09-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/09-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/10-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/10-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/10-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        }
+      ]
+    },
     "wajha-office": {
       "category": "retail-fit-out",
       "cover": "/assets/projects/portfolio/wajha-office/01-784.webp",

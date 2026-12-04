@@ -149,15 +149,15 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   const isBeit = project.slug === 'beit-al-razzaz'
   const overviewLabel = locale === 'en' ? 'Project Overview' : 'نظرة عامة على المشروع'
   const factLabels = locale === 'en'
-    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', bua: 'Built-up area', area: 'Area', year: 'Year' }
-    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة' }
+    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', executionDuration: 'Duration', bua: 'Built-up area', area: 'Area', year: 'Year' }
+    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', executionDuration: 'مدة التنفيذ', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة' }
   const facts = [
     project.client ? { label: factLabels.client, value: project.client[locale] } : null,
     project.partner ? { label: factLabels.partner, value: project.partner[locale] } : null,
     project.location?.[locale] ? { label: factLabels.location, value: project.location[locale] } : null,
     isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy' : 'السفارة البريطانية' } : null,
-    project.duration ? { label: factLabels.duration, value: project.duration[locale] } : null,
-    project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' ? factLabels.area : factLabels.bua, value: project.bua } : null,
+    project.duration ? { label: project.slug === 'modern-business-innovator' ? factLabels.executionDuration : factLabels.duration, value: project.duration[locale] } : null,
+    project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' || project.slug === 'modern-business-innovator' ? factLabels.area : factLabels.bua, value: project.bua[locale] } : null,
     project.year ? { label: factLabels.year, value: project.year } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>

@@ -24,7 +24,7 @@ export type ProjectSpecifications = {
   scope: LocalizedProjectValue | null
   location: LocalizedProjectValue | null
   projectDuration: LocalizedProjectValue | null
-  bua?: string | null
+  bua?: LocalizedProjectValue | null
   year?: string | null
 }
 
@@ -227,6 +227,35 @@ export const projects: readonly ProjectRecord[] = [
     reviewNotes: ['Client, scope, location, dates and duration require client confirmation.'],
     pendingMedia: false,
     images: projectMedia['wajha-office'],
+  },
+  {
+    id: 'modern-business-innovator', slug: 'modern-business-innovator', title: { en: 'Modern Business Innovator', ar: 'مودرن بيزنس إنوفيتور' }, category: 'Retail Fit-Out',
+    inboxFolder: 'public/assets/projects/portfolio/Modern Business Innovator/', historicalBackground: null,
+    sourceOverview: '', publicOverview: null, detailsNote: null, publishWithMediaOnly: true,
+    specifications: {
+      client: null,
+      scope: null,
+      location: null,
+      projectDuration: { en: '6 weeks (1.5 months)', ar: '٦ أسابيع' },
+      bua: { en: '350 m²', ar: '٣٥٠ متر مربع' },
+      year: null,
+    },
+    contentStatus: 'awaiting-project-details',
+    reviewNotes: ['Description, client, scope, location and dates require client confirmation.'],
+    sourceNamingReferences: [
+      'cover.jpeg',
+      'IMG_2881.JPG.jpeg',
+      'IMG_7185.JPG.jpeg',
+      'IMG_3672.JPG.jpeg',
+      'IMG_3662.JPG.jpeg',
+      'IMG_3663.JPG.jpeg',
+      'IMG_3667.JPG.jpeg',
+      'IMG_6500.JPG.jpeg',
+      'IMG_6499.JPG.jpeg',
+      'IMG_3660.JPG.jpeg',
+    ],
+    pendingMedia: false,
+    images: projectMedia['modern-business-innovator'],
   },
   {
     id: 'la-vista-villa', slug: 'la-vista-villa', title: { en: 'La Vista Villa', ar: 'فيلا لا فيستا' }, category: 'Residential Fit-Out',

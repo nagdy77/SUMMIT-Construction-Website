@@ -1232,6 +1232,118 @@ export const projectMedia = {
       "height": 1280
     }
   ],
+  "modern-business-innovator": [
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/01-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/01-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/01-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/01-1448.webp 1448w",
+      "alt": "Reception area with an illuminated Modern Business Innovator logo",
+      "altAr": "منطقة الاستقبال وشعار مودرن بيزنس إنوفيتور المضاء",
+      "label": "Modern Business Innovator — photograph 1",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/02-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/02-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/02-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/02-1448.webp 1448w",
+      "alt": "Illuminated Modern Business Innovator logo on a black slatted feature wall",
+      "altAr": "شعار مودرن بيزنس إنوفيتور المضاء على جدار مميز بكسوة سوداء طولية",
+      "label": "Modern Business Innovator — photograph 2",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/03-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/03-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/03-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/03-1448.webp 1448w",
+      "alt": "Illuminated timber joinery and concealed door inside the Modern Business Innovator office",
+      "altAr": "أعمال نجارة خشبية مضاءة وباب مخفي داخل مكتب مودرن بيزنس إنوفيتور",
+      "label": "Modern Business Innovator — photograph 3",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/04-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/04-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/04-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/04-1448.webp 1448w",
+      "alt": "Open-plan workspace with coordinated desks and architectural lighting",
+      "altAr": "مساحة عمل مفتوحة بمكاتب متناسقة وإضاءة معمارية",
+      "label": "Modern Business Innovator — photograph 4",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/05-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/05-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/05-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/05-1448.webp 1448w",
+      "alt": "Meeting room with a timber conference table and integrated display",
+      "altAr": "غرفة اجتماعات بطاولة خشبية وشاشة مدمجة",
+      "label": "Modern Business Innovator — photograph 5",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/06-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/06-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/06-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/06-1448.webp 1448w",
+      "alt": "Team office with custom desks and workplace values graphics",
+      "altAr": "مكتب فريق بمكاتب مصممة خصيصًا ورسومات لقيم بيئة العمل",
+      "label": "Modern Business Innovator — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/07-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/07-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/07-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/07-1448.webp 1448w",
+      "alt": "Shared office with timber workstations and a focus wall graphic",
+      "altAr": "مكتب مشترك بمحطات عمل خشبية وتصميم جداري تحفيزي",
+      "label": "Modern Business Innovator — photograph 7",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/08-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/08-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/08-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/08-1448.webp 1448w",
+      "alt": "Executive office with custom timber furniture and visitor seating",
+      "altAr": "مكتب تنفيذي بأثاث خشبي مصمم خصيصًا ومقاعد للزوار",
+      "label": "Modern Business Innovator — photograph 8",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/09-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/09-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/09-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/09-1448.webp 1448w",
+      "alt": "Executive office lounge with timber storage and motivational typography",
+      "altAr": "ركن جلوس في المكتب التنفيذي مع وحدات تخزين خشبية وعبارات تحفيزية",
+      "label": "Modern Business Innovator — photograph 9",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/modern-business-innovator/10-1448.webp",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/10-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/10-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/10-1448.webp 1448w",
+      "alt": "Built-in service cabinetry inside the Modern Business Innovator office",
+      "altAr": "وحدات خدمة مدمجة داخل مكتب مودرن بيزنس إنوفيتور",
+      "label": "Modern Business Innovator — photograph 10",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    }
+  ],
   "wajha-office": [
     {
       "src": "/assets/projects/portfolio/wajha-office/01-784.webp",

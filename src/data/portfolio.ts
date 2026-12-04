@@ -31,7 +31,7 @@ export type PortfolioProject = {
   historicalBackground: Record<Locale, string> | null
   scope: Record<Locale, string[]>
   duration: Record<Locale, string> | null
-  bua: string | null
+  bua: Record<Locale, string> | null
   year: string | null
   cover: PortfolioImage | null
   gallery: PortfolioImage[]
@@ -147,6 +147,16 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'استكشف معرض فيلا لا فيستا ضمن مشروعات التشطيبات السكنية لدى سوميت للإنشاءات.',
     },
   },
+  'modern-business-innovator': {
+    title: {
+      en: 'Modern Business Innovator | SUMMIT Construction',
+      ar: 'مودرن بيزنس إنوفيتور | سوميت للإنشاءات',
+    },
+    description: {
+      en: 'Explore the 350 m² Modern Business Innovator project in SUMMIT Construction’s portfolio, with an execution duration of six weeks.',
+      ar: 'تعرّف على مشروع مودرن بيزنس إنوفيتور بمساحة ٣٥٠ مترًا مربعًا ضمن محفظة مشروعات سوميت للإنشاءات، ومدة تنفيذ ٦ أسابيع.',
+    },
+  },
   marvel: {
     title: {
       en: 'Marvel Residential Fit-Out | SUMMIT Construction',
@@ -186,7 +196,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     en: localizedDescription.en.split('\n\n')[0],
     ar: localizedDescription.ar.split('\n\n')[0],
   } : null)
-  const mediaOnly = Boolean(project.publishWithMediaOnly && project.images.length)
+  const mediaOnly = Boolean(project.publishWithMediaOnly && (project.images.length || project.pendingMedia))
   const correctionPending = project.contentStatus !== 'source-supplied' && !localizedDescription && !mediaOnly
   const pendingDescription = 'Project information is awaiting client correction before publication.'
   const descriptionEn = localizedSummary?.en ?? project.detailsNote?.en ?? pendingDescription
@@ -207,7 +217,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     slug: project.slug,
     title: { en: project.title.en, ar: titleAr },
     sourceFolder: project.inboxFolder,
-    state: project.pendingMedia ? 'pending-media' : correctionPending ? 'awaiting-client-correction' : 'published',
+    state: project.pendingMedia && !mediaOnly ? 'pending-media' : correctionPending ? 'awaiting-client-correction' : 'published',
     category: project.category,
     categoryStatus: project.categoryStatus ?? 'confirmed',
     location: localizedValue(project.specifications.location),
@@ -222,7 +232,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
       return scope ? { en: [scope.en], ar: [scope.ar] } : { en: [], ar: [] }
     })(),
     duration: disputedSpecifications ? null : localizedValue(project.specifications.projectDuration),
-    bua: disputedSpecifications ? null : project.specifications.bua ?? null,
+    bua: disputedSpecifications ? null : localizedValue(project.specifications.bua ?? null),
     year: disputedSpecifications ? null : project.specifications.year ?? null,
     cover: gallery[0] ?? null,
     gallery,
@@ -253,6 +263,6 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
 export const portfolioProjects: PortfolioProject[] = projects.map(recordToPortfolioProject)
 export const publishedProjects = portfolioProjects
 
-export const portfolioCapacity = 21
+export const portfolioCapacity = 22
 export const registeredProjectFolderCount = projects.length
 export const remainingProjectIdentities = portfolioCapacity - registeredProjectFolderCount
