@@ -22,7 +22,6 @@ const projectDefinitions = [
   ['heritage-restoration', 'mohamed-ali-palace', 'Mohamed Ali Palace'],
   ['heritage-restoration', 'st-andrews-church', 'St Andrews Church'],
   ['construction', 'new-capital-administrations-district', 'New Capital Administrations District'],
-  ['construction', 'stream-3', 'Stream 3'],
   ['construction', 'oriana-cairo-festival-city', 'Oriana Cairo Festival City'],
   ['construction', 'alto', 'Alto'],
   ['residential-fit-out', 'lakeview-residence', 'Lakeview Residence'],
@@ -39,6 +38,91 @@ const projectDefinitions = [
   title,
   responsiveWidths: compactVariantProjects.has(slug) ? [480, 720, 1600] : [720, 1600],
 })).concat([
+  {
+    category: 'construction',
+    slug: 'stream-3',
+    title: 'Stream 3',
+    sourceFolder: 'stream-3',
+    responsiveWidths: [480, 720, 1600],
+    preserveTargetDirectory: true,
+    ignoreUnconfiguredFiles: true,
+    files: [
+      {
+        filename: '1.png',
+        sourcePath: 'project-inbox/construction/stream-3/1.png',
+        alt: 'Architectural visualization of the Stream 3 residential buildings and landscaped courtyard',
+        altAr: 'تصور معماري لمباني ستريم 3 السكنية والفناء المنسق',
+      },
+      {
+        filename: 'FB_IMG_1602646775750.jpg',
+        alt: 'Reinforcement and concrete works with the project team at Stream 3',
+        altAr: 'أعمال التسليح والخرسانة بمشاركة فريق المشروع في ستريم 3',
+      },
+      {
+        filename: 'WhatsApp Image 2023-07-23 at 01.18.15.jpg',
+        alt: 'Aerial view of the Stream 3 buildings during structural construction',
+        altAr: 'منظر جوي لمباني ستريم 3 خلال أعمال الإنشاءات الهيكلية',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.14_443a6769.jpg',
+        alt: 'Wide view of the Stream 3 residential buildings during facade finishing works',
+        altAr: 'منظر واسع لمباني ستريم 3 السكنية خلال أعمال تشطيب الواجهات',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.08_72fff8ce.jpg',
+        alt: 'Stream 3 residential buildings with completed facades and ongoing site works',
+        altAr: 'مباني ستريم 3 السكنية بواجهات مكتملة وأعمال موقع جارية',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.13_8abe5df3.jpg',
+        alt: 'Panoramic view of Stream 3 balconies and facade finishing works',
+        altAr: 'منظر بانورامي لشرفات ستريم 3 وأعمال تشطيب الواجهات',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.10_4393258b.jpg',
+        alt: 'Low-angle view of completed balconies across the Stream 3 facades',
+        altAr: 'منظر من زاوية منخفضة للشرفات المكتملة بواجهات ستريم 3',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.14_77cf52fa.jpg',
+        alt: 'Stream 3 residential facade viewed from the corner during final works',
+        altAr: 'واجهة مبنى سكني في ستريم 3 من زاوية جانبية خلال الأعمال النهائية',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.09_8fb55053.jpg',
+        alt: 'Stream 3 facade with scaffolding during exterior finishing',
+        altAr: 'واجهة ستريم 3 والسقالات أثناء أعمال التشطيبات الخارجية',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.08_3c7052fe.jpg',
+        alt: 'Upward view of Stream 3 balconies and pergola details',
+        altAr: 'منظر علوي لشرفات ستريم 3 وتفاصيل البرجولات',
+      },
+      {
+        filename: 'WhatsApp Image 2024-04-16 at 12.05.14_bc7b54c4.jpg',
+        alt: 'Vertical view highlighting Stream 3 balcony geometry and roof pergolas',
+        altAr: 'منظر رأسي يبرز التكوين الهندسي لشرفات ستريم 3 وبرجولات السطح',
+      },
+      {
+        filename: '2.png',
+        sourcePath: 'project-inbox/construction/stream-3/2.png',
+        alt: 'Completed Stream 3 apartment interior with glazed balcony doors and polished stone flooring',
+        altAr: 'تصميم داخلي مكتمل لإحدى وحدات ستريم 3 بأبواب زجاجية للشرفة وأرضيات حجرية مصقولة',
+      },
+      {
+        filename: '3.png',
+        sourcePath: 'project-inbox/construction/stream-3/3.png',
+        alt: 'Stream 3 elevator lobby with stone cladding and timber ceiling detail',
+        altAr: 'ردهة المصاعد في ستريم 3 بكسوة حجرية وتفاصيل سقف خشبي',
+      },
+      {
+        filename: '4.png',
+        sourcePath: 'project-inbox/construction/stream-3/4.png',
+        alt: 'Stream 3 residential lobby with a timber apartment door and textured stone feature wall',
+        altAr: 'ردهة سكنية في ستريم 3 بباب خشبي وجدار حجري بارز',
+      },
+    ],
+  },
   {
     category: 'heritage-restoration',
     slug: 'safi-al-din-gowhar',

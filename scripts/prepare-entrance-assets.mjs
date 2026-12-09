@@ -43,11 +43,11 @@ for (const [index, file] of heroFiles.entries()) {
 }
 
 const logoOutputs = []
-for (const width of [160, 320, 480]) {
+for (const width of [96, 128, 160, 320, 480]) {
   const output = path.join(brandDirectory, `summit-logo-gold-${width}.webp`)
   await sharp(path.join(brandDirectory, 'summit-logo-gold.png'))
     .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 82, alphaQuality: 100, effort: 6, smartSubsample: true })
+    .webp({ quality: 70, alphaQuality: 100, effort: 6, smartSubsample: true })
     .toFile(output)
   logoOutputs.push(output)
 }

@@ -16,7 +16,7 @@ const mediaManifest = JSON.parse(await readFile(path.join(repositoryRoot, 'publi
 const projects = Object.fromEntries(Object.entries(mediaManifest.projects).map(([slug, project]) => [slug, project.count]))
 const genericProjects = Object.fromEntries(Object.entries(projects).filter(([slug]) => slug !== 'beit-al-razzaz'))
 const expectedPhotoCount = Object.values(projects).reduce((total, count) => total + count, 0)
-const categoryCounts = [4, 6, 2, 6]
+const categoryCounts = [4, 6, 3, 8]
 
 class CdpClient {
   constructor(socket) {
@@ -150,11 +150,11 @@ try {
     console.log(`Checking listing at ${width}px`)
     await client.send('Emulation.setDeviceMetricsOverride', { width, height: width < 600 ? 844 : 960, deviceScaleFactor: 1, mobile: width < 600 })
     await navigate(`${base}/en/projects/`)
-    await waitFor("document.querySelectorAll('.portfolio-card').length === 18 && document.querySelectorAll('.portfolio-category-card').length === 4")
+    await waitFor("document.querySelectorAll('.portfolio-card').length === 21 && document.querySelectorAll('.portfolio-category-card').length === 4")
     const metrics = await evaluate(`({ viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, cards: document.querySelectorAll('.portfolio-card').length, categories: document.querySelectorAll('.portfolio-category-card').length })`)
     assert.equal(metrics.viewport, width, `${width}px viewport must be emulated exactly`)
     assert.ok(metrics.documentWidth <= width, `${width}px project listing must not overflow horizontally`)
-    assert.equal(metrics.cards, 18, `${width}px listing must show all projects before filtering`)
+    assert.equal(metrics.cards, 21, `${width}px listing must show all projects before filtering`)
     assert.equal(metrics.categories, 4, `${width}px listing must show four illustrated category cards`)
     if (width === 320) {
       const loading = await evaluate(`(() => { const images = [...document.querySelectorAll('.portfolio-category-card img, .portfolio-card img')]; return { total: images.length, lazy: images.filter((image) => image.loading === 'lazy').length, loaded: images.filter((image) => image.complete && image.naturalWidth > 0).length }; })()`)
@@ -168,7 +168,7 @@ try {
     console.log(`Checking ${theme} theme`)
     await navigate(`${base}/en/projects/`)
     await evaluate(`localStorage.setItem('summit-theme', '${theme}'); location.reload(); true`)
-    await waitFor(`document.documentElement.dataset.theme === '${theme}' && document.querySelectorAll('.portfolio-card').length === 18`)
+    await waitFor(`document.documentElement.dataset.theme === '${theme}' && document.querySelectorAll('.portfolio-card').length === 21`)
     assert.ok((await waitForImages('.portfolio-category-card img, .portfolio-card img')).every(Boolean), `${theme} project listing images must decode`)
   }
 
@@ -184,7 +184,7 @@ try {
 
   await navigate(`${base}/en/projects/`)
   await evaluate("document.querySelectorAll('.portfolio-filters button')[0].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length === 18")
+  await waitFor("document.querySelectorAll('.portfolio-card').length === 21")
 
   await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   for (const [slug, expectedImages] of Object.entries(genericProjects)) {
@@ -428,7 +428,7 @@ try {
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await navigate(`${base}/en/projects/`)
   const reducedMotion = await evaluate(`({ categoryTransition: getComputedStyle(document.querySelector('.portfolio-category-card')).transitionDuration, cardCount: document.querySelectorAll('.portfolio-card').length })`)
-  assert.equal(reducedMotion.cardCount, 18, 'reduced-motion mode must retain all projects')
+  assert.equal(reducedMotion.cardCount, 21, 'reduced-motion mode must retain all projects')
   const transitionSeconds = reducedMotion.categoryTransition.split(',').map((duration) => duration.trim().endsWith('ms') ? Number.parseFloat(duration) / 1000 : Number.parseFloat(duration))
   assert.ok(transitionSeconds.every((duration) => duration <= 0.0001), `reduced-motion mode must suppress category-card motion (${reducedMotion.categoryTransition})`)
   await client.send('Emulation.setEmulatedMedia', { features: [] })

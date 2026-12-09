@@ -14,6 +14,7 @@ import { WhatsAppAction } from '../components/contact/WhatsAppAction'
 import { portfolioProjects, type ProjectCategory } from '../data/portfolio'
 import { clientOrganisations, partnerOrganisations } from '../data/organisations'
 import { OrganisationCarousel, OrganisationGrid } from '../components/ui/OrganisationCarousel'
+import { SpecialPartnerFeature } from '../components/sections/SpecialPartnerFeature'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -239,7 +240,7 @@ export function AboutPage() {
         <figure className="founders-image" data-founders-image>
           <img
             src={sitePath('/assets/about/founders/founders-1448.webp')}
-            srcSet={`${sitePath('/assets/about/founders/founders-480.webp')} 480w, ${sitePath('/assets/about/founders/founders-960.webp')} 960w, ${sitePath('/assets/about/founders/founders-1448.webp')} 1448w`}
+            srcSet={`${sitePath('/assets/about/founders/founders-480.webp')} 480w, ${sitePath('/assets/about/founders/founders-720.webp')} 720w, ${sitePath('/assets/about/founders/founders-960.webp')} 960w, ${sitePath('/assets/about/founders/founders-1448.webp')} 1448w`}
             sizes="(max-width: 1100px) calc(100vw - (2 * var(--page-gutter))), 48vw"
             alt={founders.portraitAlt}
             width="1448"
@@ -341,6 +342,7 @@ export function ClientsPage() {
   return <PageFrame><section ref={root} className="inner-page clients-editorial"><Container>
     <header className="clients-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{copy.pages.clients.eyebrow}</p><h1>{copy.pages.clients.title}</h1><p>{copy.pages.clients.body}</p></header>
     <p className="profile-source-note" data-reveal>{locale === 'en' ? 'Confirmed organisations, presented with the latest logo files supplied by SUMMIT.' : 'الجهات المؤكدة معروضة باستخدام أحدث ملفات الشعارات المقدمة من سوميت.'}</p>
+    <SpecialPartnerFeature locale={locale} placement="page" />
     <div className="client-logo-groups">
       <section className="client-logo-group" aria-labelledby="clients-category-heading" data-reveal>
         <header className="client-logo-group-heading">

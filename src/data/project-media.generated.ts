@@ -149,48 +149,6 @@ export const projectMedia = {
       "height": 1005
     }
   ],
-  "stream-3": [
-    {
-      "src": "/assets/projects/portfolio/stream-3/01-1205.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/01-720.webp 720w, /assets/projects/portfolio/stream-3/01-1205.webp 1205w",
-      "alt": "Stream 3 — project photograph 1",
-      "label": "Stream 3 — photograph 1",
-      "fit": "cover",
-      "position": "center",
-      "width": 1205,
-      "height": 1306
-    },
-    {
-      "src": "/assets/projects/portfolio/stream-3/02-1572.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/02-720.webp 720w, /assets/projects/portfolio/stream-3/02-1572.webp 1572w",
-      "alt": "Stream 3 — project photograph 2",
-      "label": "Stream 3 — photograph 2",
-      "fit": "cover",
-      "position": "center",
-      "width": 1572,
-      "height": 1001
-    },
-    {
-      "src": "/assets/projects/portfolio/stream-3/03-1570.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/03-720.webp 720w, /assets/projects/portfolio/stream-3/03-1570.webp 1570w",
-      "alt": "Stream 3 — project photograph 3",
-      "label": "Stream 3 — photograph 3",
-      "fit": "cover",
-      "position": "center",
-      "width": 1570,
-      "height": 1001
-    },
-    {
-      "src": "/assets/projects/portfolio/stream-3/04-1099.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/04-720.webp 720w, /assets/projects/portfolio/stream-3/04-1099.webp 1099w",
-      "alt": "Stream 3 — project photograph 4",
-      "label": "Stream 3 — photograph 4",
-      "fit": "contain",
-      "position": "center",
-      "width": 1099,
-      "height": 1431
-    }
-  ],
   "oriana-cairo-festival-city": [
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp",
@@ -609,6 +567,162 @@ export const projectMedia = {
       "position": "center",
       "width": 1105,
       "height": 1423
+    }
+  ],
+  "stream-3": [
+    {
+      "src": "/assets/projects/portfolio/stream-3/01-1205.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/01-480.webp 480w, /assets/projects/portfolio/stream-3/01-720.webp 720w, /assets/projects/portfolio/stream-3/01-1205.webp 1205w",
+      "alt": "Architectural visualization of the Stream 3 residential buildings and landscaped courtyard",
+      "altAr": "تصور معماري لمباني ستريم 3 السكنية والفناء المنسق",
+      "label": "Stream 3 — photograph 1",
+      "fit": "cover",
+      "position": "center",
+      "width": 1205,
+      "height": 1306
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/02-1448.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/02-480.webp 480w, /assets/projects/portfolio/stream-3/02-720.webp 720w, /assets/projects/portfolio/stream-3/02-1448.webp 1448w",
+      "alt": "Reinforcement and concrete works with the project team at Stream 3",
+      "altAr": "أعمال التسليح والخرسانة بمشاركة فريق المشروع في ستريم 3",
+      "label": "Stream 3 — photograph 2",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/03-1086.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/03-480.webp 480w, /assets/projects/portfolio/stream-3/03-720.webp 720w, /assets/projects/portfolio/stream-3/03-1086.webp 1086w",
+      "alt": "Aerial view of the Stream 3 buildings during structural construction",
+      "altAr": "منظر جوي لمباني ستريم 3 خلال أعمال الإنشاءات الهيكلية",
+      "label": "Stream 3 — photograph 3",
+      "fit": "contain",
+      "position": "center",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/04-1600.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/04-480.webp 480w, /assets/projects/portfolio/stream-3/04-720.webp 720w, /assets/projects/portfolio/stream-3/04-1600.webp 1600w",
+      "alt": "Wide view of the Stream 3 residential buildings during facade finishing works",
+      "altAr": "منظر واسع لمباني ستريم 3 السكنية خلال أعمال تشطيب الواجهات",
+      "label": "Stream 3 — photograph 4",
+      "fit": "cover",
+      "position": "center",
+      "width": 1600,
+      "height": 817
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/05-1448.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/05-480.webp 480w, /assets/projects/portfolio/stream-3/05-720.webp 720w, /assets/projects/portfolio/stream-3/05-1448.webp 1448w",
+      "alt": "Stream 3 residential buildings with completed facades and ongoing site works",
+      "altAr": "مباني ستريم 3 السكنية بواجهات مكتملة وأعمال موقع جارية",
+      "label": "Stream 3 — photograph 5",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/06-1600.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/06-480.webp 480w, /assets/projects/portfolio/stream-3/06-720.webp 720w, /assets/projects/portfolio/stream-3/06-1600.webp 1600w",
+      "alt": "Panoramic view of Stream 3 balconies and facade finishing works",
+      "altAr": "منظر بانورامي لشرفات ستريم 3 وأعمال تشطيب الواجهات",
+      "label": "Stream 3 — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1600,
+      "height": 791
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/07-1448.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/07-480.webp 480w, /assets/projects/portfolio/stream-3/07-720.webp 720w, /assets/projects/portfolio/stream-3/07-1448.webp 1448w",
+      "alt": "Low-angle view of completed balconies across the Stream 3 facades",
+      "altAr": "منظر من زاوية منخفضة للشرفات المكتملة بواجهات ستريم 3",
+      "label": "Stream 3 — photograph 7",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/08-1448.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/08-480.webp 480w, /assets/projects/portfolio/stream-3/08-720.webp 720w, /assets/projects/portfolio/stream-3/08-1448.webp 1448w",
+      "alt": "Stream 3 residential facade viewed from the corner during final works",
+      "altAr": "واجهة مبنى سكني في ستريم 3 من زاوية جانبية خلال الأعمال النهائية",
+      "label": "Stream 3 — photograph 8",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/09-1448.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/09-480.webp 480w, /assets/projects/portfolio/stream-3/09-720.webp 720w, /assets/projects/portfolio/stream-3/09-1448.webp 1448w",
+      "alt": "Stream 3 facade with scaffolding during exterior finishing",
+      "altAr": "واجهة ستريم 3 والسقالات أثناء أعمال التشطيبات الخارجية",
+      "label": "Stream 3 — photograph 9",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/10-1086.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/10-480.webp 480w, /assets/projects/portfolio/stream-3/10-720.webp 720w, /assets/projects/portfolio/stream-3/10-1086.webp 1086w",
+      "alt": "Upward view of Stream 3 balconies and pergola details",
+      "altAr": "منظر علوي لشرفات ستريم 3 وتفاصيل البرجولات",
+      "label": "Stream 3 — photograph 10",
+      "fit": "contain",
+      "position": "center",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/11-1086.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/11-480.webp 480w, /assets/projects/portfolio/stream-3/11-720.webp 720w, /assets/projects/portfolio/stream-3/11-1086.webp 1086w",
+      "alt": "Vertical view highlighting Stream 3 balcony geometry and roof pergolas",
+      "altAr": "منظر رأسي يبرز التكوين الهندسي لشرفات ستريم 3 وبرجولات السطح",
+      "label": "Stream 3 — photograph 11",
+      "fit": "contain",
+      "position": "center",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/12-1572.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/12-480.webp 480w, /assets/projects/portfolio/stream-3/12-720.webp 720w, /assets/projects/portfolio/stream-3/12-1572.webp 1572w",
+      "alt": "Completed Stream 3 apartment interior with glazed balcony doors and polished stone flooring",
+      "altAr": "تصميم داخلي مكتمل لإحدى وحدات ستريم 3 بأبواب زجاجية للشرفة وأرضيات حجرية مصقولة",
+      "label": "Stream 3 — photograph 12",
+      "fit": "cover",
+      "position": "center",
+      "width": 1572,
+      "height": 1001
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/13-1570.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/13-480.webp 480w, /assets/projects/portfolio/stream-3/13-720.webp 720w, /assets/projects/portfolio/stream-3/13-1570.webp 1570w",
+      "alt": "Stream 3 elevator lobby with stone cladding and timber ceiling detail",
+      "altAr": "ردهة المصاعد في ستريم 3 بكسوة حجرية وتفاصيل سقف خشبي",
+      "label": "Stream 3 — photograph 13",
+      "fit": "cover",
+      "position": "center",
+      "width": 1570,
+      "height": 1001
+    },
+    {
+      "src": "/assets/projects/portfolio/stream-3/14-1099.webp",
+      "srcSet": "/assets/projects/portfolio/stream-3/14-480.webp 480w, /assets/projects/portfolio/stream-3/14-720.webp 720w, /assets/projects/portfolio/stream-3/14-1099.webp 1099w",
+      "alt": "Stream 3 residential lobby with a timber apartment door and textured stone feature wall",
+      "altAr": "ردهة سكنية في ستريم 3 بباب خشبي وجدار حجري بارز",
+      "label": "Stream 3 — photograph 14",
+      "fit": "contain",
+      "position": "center",
+      "width": 1099,
+      "height": 1431
     }
   ],
   "safi-al-din-gowhar": [

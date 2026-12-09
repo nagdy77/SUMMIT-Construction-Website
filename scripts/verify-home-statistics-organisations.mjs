@@ -123,11 +123,14 @@ try {
     const mobile = width < 768
     await navigate(`/${locale}/`, width, height, mobile)
     await setTheme('dark')
+    await evaluate("document.querySelector('.home-special-partner').scrollIntoView({ block: 'center' }); true")
+    await waitFor("document.querySelector('.home-special-partner img').complete && document.querySelector('.home-special-partner img').naturalWidth > 0")
     const page = await evaluate(`(() => {
       const main = document.querySelector('main')
       const hero = main.querySelector('.cinematic-hero')
       const statistics = main.querySelector('.company-statistics')
       const organisations = main.querySelector('.home-organisations')
+      const specialPartner = main.querySelector('.home-special-partner')
       const founders = main.querySelector('.about-section')
       const originalCards = organisations.querySelectorAll('.client-logo-set:not([aria-hidden="true"]) .client-logo-card')
       const pattern = getComputedStyle(statistics, '::after')
@@ -136,7 +139,10 @@ try {
         dir: document.documentElement.dir,
         ordered: hero.compareDocumentPosition(statistics) & Node.DOCUMENT_POSITION_FOLLOWING
           && statistics.compareDocumentPosition(organisations) & Node.DOCUMENT_POSITION_FOLLOWING
-          && organisations.compareDocumentPosition(founders) & Node.DOCUMENT_POSITION_FOLLOWING,
+          && organisations.compareDocumentPosition(specialPartner) & Node.DOCUMENT_POSITION_FOLLOWING
+          && specialPartner.compareDocumentPosition(founders) & Node.DOCUMENT_POSITION_FOLLOWING,
+        specialPartnerLabel: specialPartner.querySelector('.special-partner-feature__copy p')?.textContent.trim(),
+        specialPartnerLogoReady: specialPartner.querySelector('img')?.complete && specialPartner.querySelector('img')?.naturalWidth > 0,
         originalCards: originalCards.length,
         duplicateCards: organisations.querySelectorAll('.client-logo-set[aria-hidden="true"] .client-logo-card').length,
         links: organisations.querySelectorAll('a').length,
@@ -151,15 +157,17 @@ try {
     assert.equal(page.lang, locale)
     assert.equal(page.dir, locale === 'ar' ? 'rtl' : 'ltr')
     assert.ok(page.ordered)
-    assert.equal(page.originalCards, 9)
-    assert.equal(page.duplicateCards, 9)
+    assert.equal(page.originalCards, 10)
+    assert.equal(page.duplicateCards, 10)
+    assert.equal(page.specialPartnerLabel, locale === 'en' ? 'Special Partner' : 'شريك خاص')
+    assert.equal(page.specialPartnerLogoReady, true)
     assert.equal(page.links, 0)
     assert.equal(page.controls, 2)
     assert.equal(page.failedImages, 0)
     assert.ok(page.logoStyles.every((style) => style.background === 'rgb(255, 255, 255)' && style.fit === 'contain'))
     assert.match(page.patternMask, /summit-reference-pattern-mask\.png/)
     assert.ok(page.pageWidth <= page.viewport)
-    assertions += 11
+    assertions += 13
 
     await evaluate("document.querySelector('.company-statistics').scrollIntoView({ block: 'center' }); true")
     await waitFor("document.querySelector('.company-statistics').dataset.entered === 'true'")
@@ -219,7 +227,7 @@ try {
     pageWidth: document.documentElement.scrollWidth,
     viewport: innerWidth,
   }))()`)
-  assert.deepEqual(clientsPage, { clients: 7, clientDuplicates: 7, partners: 2, partnerCarousel: 0, links: 0, controls: 2, pageWidth: 1440, viewport: 1440 })
+  assert.deepEqual(clientsPage, { clients: 8, clientDuplicates: 8, partners: 2, partnerCarousel: 0, links: 0, controls: 2, pageWidth: 1440, viewport: 1440 })
   assertions += 7
 
   await navigate('/ar/', 390, 844, true)

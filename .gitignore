@@ -48,6 +48,7 @@ public/assets/projects/categories/*
 # Local backups and confidential source documents.
 backups/
 backup/
+/source-assets/
 *.bak
 *.backup
 *.orig

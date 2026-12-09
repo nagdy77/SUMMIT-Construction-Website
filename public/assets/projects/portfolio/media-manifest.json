@@ -312,82 +312,6 @@
         }
       ]
     },
-    "stream-3": {
-      "category": "construction",
-      "cover": "/assets/projects/portfolio/stream-3/01-1205.webp",
-      "count": 4,
-      "issues": [],
-      "images": [
-        {
-          "number": 1,
-          "sourceWidth": 1205,
-          "sourceHeight": 1306,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/stream-3/01-720.webp",
-              "width": 720,
-              "height": 780
-            },
-            {
-              "src": "/assets/projects/portfolio/stream-3/01-1205.webp",
-              "width": 1205,
-              "height": 1306
-            }
-          ]
-        },
-        {
-          "number": 2,
-          "sourceWidth": 1572,
-          "sourceHeight": 1001,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/stream-3/02-720.webp",
-              "width": 720,
-              "height": 458
-            },
-            {
-              "src": "/assets/projects/portfolio/stream-3/02-1572.webp",
-              "width": 1572,
-              "height": 1001
-            }
-          ]
-        },
-        {
-          "number": 3,
-          "sourceWidth": 1570,
-          "sourceHeight": 1001,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/stream-3/03-720.webp",
-              "width": 720,
-              "height": 459
-            },
-            {
-              "src": "/assets/projects/portfolio/stream-3/03-1570.webp",
-              "width": 1570,
-              "height": 1001
-            }
-          ]
-        },
-        {
-          "number": 4,
-          "sourceWidth": 1099,
-          "sourceHeight": 1431,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/stream-3/04-720.webp",
-              "width": 720,
-              "height": 938
-            },
-            {
-              "src": "/assets/projects/portfolio/stream-3/04-1099.webp",
-              "width": 1099,
-              "height": 1431
-            }
-          ]
-        }
-      ]
-    },
     "oriana-cairo-festival-city": {
       "category": "construction",
       "cover": "/assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp",
@@ -1208,6 +1132,322 @@
               "src": "/assets/projects/portfolio/voda/03-1105.webp",
               "width": 1105,
               "height": 1423
+            }
+          ]
+        }
+      ]
+    },
+    "stream-3": {
+      "category": "construction",
+      "cover": "/assets/projects/portfolio/stream-3/01-1205.webp",
+      "count": 14,
+      "issues": [],
+      "images": [
+        {
+          "number": 1,
+          "sourceWidth": 1205,
+          "sourceHeight": 1306,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/01-480.webp",
+              "width": 480,
+              "height": 520
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/01-720.webp",
+              "width": 720,
+              "height": 780
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/01-1205.webp",
+              "width": 1205,
+              "height": 1306
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/02-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/02-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/02-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/03-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/03-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/03-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "sourceWidth": 1755,
+          "sourceHeight": 896,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/04-480.webp",
+              "width": 480,
+              "height": 245
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/04-720.webp",
+              "width": 720,
+              "height": 368
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/04-1600.webp",
+              "width": 1600,
+              "height": 817
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/05-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/05-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/05-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1783,
+          "sourceHeight": 882,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/06-480.webp",
+              "width": 480,
+              "height": 237
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/06-720.webp",
+              "width": 720,
+              "height": 356
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/06-1600.webp",
+              "width": 1600,
+              "height": 791
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/07-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/07-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/07-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/08-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/08-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/08-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/09-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/09-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/09-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/10-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/10-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/10-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/11-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/11-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/11-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "sourceWidth": 1572,
+          "sourceHeight": 1001,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/12-480.webp",
+              "width": 480,
+              "height": 306
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/12-720.webp",
+              "width": 720,
+              "height": 458
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/12-1572.webp",
+              "width": 1572,
+              "height": 1001
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "sourceWidth": 1570,
+          "sourceHeight": 1001,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/13-480.webp",
+              "width": 480,
+              "height": 306
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/13-720.webp",
+              "width": 720,
+              "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/13-1570.webp",
+              "width": 1570,
+              "height": 1001
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "sourceWidth": 1099,
+          "sourceHeight": 1431,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/stream-3/14-480.webp",
+              "width": 480,
+              "height": 625
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/14-720.webp",
+              "width": 720,
+              "height": 938
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/14-1099.webp",
+              "width": 1099,
+              "height": 1431
             }
           ]
         }

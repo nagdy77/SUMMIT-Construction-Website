@@ -17,7 +17,7 @@ for (const [source, outputStem] of selections) {
   for (const width of [480, 640]) {
     await sharp(path.join(root, source))
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: width === 480 ? 68 : 70, effort: 6, smartSubsample: true })
+      .webp({ quality: width === 480 ? 62 : 64, effort: 6, smartSubsample: true })
       .toFile(path.join(outputDirectory, `${outputStem}-${width}.webp`))
   }
 }

@@ -40,7 +40,7 @@ if (!inputIsAlreadyPreserved) {
   }
 }
 
-const targetWidths = [...new Set([480, 960, inputMetadata.width])].sort((a, b) => a - b)
+const targetWidths = [...new Set([480, 720, 960, inputMetadata.width])].sort((a, b) => a - b)
 const expectedDerivativeNames = new Set(targetWidths.map((width) => `founders-${width}.webp`))
 const existingDerivatives = await readdir(publicDirectory, { withFileTypes: true })
 await Promise.all(existingDerivatives
@@ -52,7 +52,7 @@ for (const width of targetWidths) {
   const output = path.join(publicDirectory, `founders-${width}.webp`)
   await sharp(input)
     .resize({ width, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 84, effort: 6, smartSubsample: true })
+    .webp({ quality: width <= 720 ? 80 : 82, effort: 6, smartSubsample: true })
     .toFile(output)
   const metadata = await sharp(output).metadata()
   derivatives.push({

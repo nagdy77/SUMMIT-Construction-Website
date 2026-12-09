@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import type { Locale } from '../../data/portfolio'
 import type { ProfileOrganisation } from '../../data/organisations'
-import { assetUrl } from '../../lib/assets'
+import { assetSrcSet, assetUrl } from '../../lib/assets'
 
 type CarouselProps = {
   organisations: readonly ProfileOrganisation[]
@@ -31,7 +31,11 @@ function OrganisationCard({ organisation, locale, duplicate = false, staticCard 
     <div className={`client-logo-image client-logo-image--${organisation.mark}`}>
       <img
         src={assetUrl(organisation.logo)}
+        srcSet={organisation.srcSet ? assetSrcSet(organisation.srcSet) : undefined}
+        sizes={organisation.sizes}
         alt={duplicate ? '' : locale === 'en' ? `${organisation.name} logo` : `شعار ${organisation.name}`}
+        width={organisation.width ?? 640}
+        height={organisation.height ?? 360}
         loading="lazy"
         decoding="async"
         draggable="false"
@@ -67,6 +71,8 @@ export function OrganisationCarousel({ organisations, locale, label, variant = '
   const trackRef = useRef<HTMLDivElement>(null)
   const offsetRef = useRef(0)
   const cycleWidthRef = useRef(0)
+  const cardWidthRef = useRef(0)
+  const renderedOffsetRef = useRef<number | null>(null)
   const dragRef = useRef<DragState | null>(null)
   const manualMotionRef = useRef<ManualMotion | null>(null)
   const hoveredRef = useRef(false)
@@ -77,12 +83,14 @@ export function OrganisationCarousel({ organisations, locale, label, variant = '
 
   const renderOffset = useCallback(() => {
     if (!trackRef.current) return
-    trackRef.current.style.transform = `translate3d(${-normaliseOffset(offsetRef.current, cycleWidthRef.current)}px, 0, 0)`
+    const renderedOffset = normaliseOffset(offsetRef.current, cycleWidthRef.current)
+    if (renderedOffsetRef.current === renderedOffset) return
+    renderedOffsetRef.current = renderedOffset
+    trackRef.current.style.transform = `translate3d(${-renderedOffset}px, 0, 0)`
   }, [])
 
   const moveBy = useCallback((direction: -1 | 1) => {
-    const firstCard = trackRef.current?.querySelector<HTMLElement>('.client-logo-card')
-    const distance = firstCard?.getBoundingClientRect().width ?? Math.min(window.innerWidth * .72, 288)
+    const distance = cardWidthRef.current || Math.min(window.innerWidth * .72, 288)
     const now = performance.now()
     manualMotionRef.current = reducedMotionRef.current
       ? null
@@ -105,10 +113,19 @@ export function OrganisationCarousel({ organisations, locale, label, variant = '
     updateMotionPreference()
     reducedMotion.addEventListener('change', updateMotionPreference)
 
+    let measureFrame = 0
     const measure = () => {
-      cycleWidthRef.current = firstSet.getBoundingClientRect().width
-      offsetRef.current = normaliseOffset(offsetRef.current, cycleWidthRef.current)
-      renderOffset()
+      const cycleWidth = firstSet.getBoundingClientRect().width
+      const firstCard = firstSet.querySelector<HTMLElement>('.client-logo-card')
+      const cardWidth = firstCard?.getBoundingClientRect().width ?? 0
+      cancelAnimationFrame(measureFrame)
+      measureFrame = requestAnimationFrame(() => {
+        cycleWidthRef.current = cycleWidth
+        cardWidthRef.current = cardWidth
+        offsetRef.current = normaliseOffset(offsetRef.current, cycleWidth)
+        renderedOffsetRef.current = null
+        renderOffset()
+      })
     }
     const resizeObserver = new ResizeObserver(measure)
     resizeObserver.observe(firstSet)
@@ -126,10 +143,12 @@ export function OrganisationCarousel({ organisations, locale, label, variant = '
       const delta = Math.min(64, now - previousTime)
       previousTime = now
       const manual = manualMotionRef.current
+      let changed = false
 
       if (manual) {
         const progress = Math.min(1, (now - manual.startedAt) / manual.duration)
         offsetRef.current = manual.from + ((manual.to - manual.from) * easeOutQuart(progress))
+        changed = true
         if (progress >= 1) {
           manualMotionRef.current = null
           resumeAtRef.current = now + 900
@@ -144,15 +163,17 @@ export function OrganisationCarousel({ organisations, locale, label, variant = '
         && now >= resumeAtRef.current
       ) {
         offsetRef.current += speed * delta / 1000
+        changed = true
       }
 
-      renderOffset()
+      if (changed) renderOffset()
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(measureFrame)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
       reducedMotion.removeEventListener('change', updateMotionPreference)
