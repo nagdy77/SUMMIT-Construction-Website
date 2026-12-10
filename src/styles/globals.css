@@ -157,6 +157,9 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
+  /* clip never creates a scroll container, so the sticky header stays bound to
+     the viewport even while the root is scroll-locked (see lib/scrollLock.ts). */
+  overflow-x: clip;
   background: var(--color-page);
 }
 
@@ -224,6 +227,9 @@ button:disabled { cursor: default; }
 .site-header { position: sticky; z-index: 100; top: 0; overflow: visible; border-color: #d5b452; background-color: rgb(40 43 42 / 96%); box-shadow: inset 0 -1px #d5b452; transition: background-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease; }
 .site-header[data-scrolled="true"] { background-color: rgb(35 38 37 / 92%); box-shadow: inset 0 -1px #d5b452, 0 12px 32px rgb(9 10 10 / 24%); backdrop-filter: blur(14px) saturate(.9); }
 .site-header[data-scrolled="true"]::before { opacity: .84; }
+/* backdrop-filter makes the header the containing block for fixed children;
+   drop it while the menu is open so the dimming backdrop covers the viewport. */
+.site-header[data-menu-open="true"] { backdrop-filter: none; }
 .site-footer { position: relative; overflow: clip; border-color: rgb(213 180 82 / 72%); box-shadow: inset 0 1px rgb(213 180 82 / 38%); }
 .site-header::before, .site-footer::before {
   content: '';
@@ -741,7 +747,7 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
 .inner-page { overflow: clip; padding-block: clamp(1.5rem, 4vw, 4rem) var(--spacing-page); }
 .inner-page h1, .inner-page h2, .inner-page p { text-wrap: pretty; }
 .inner-hero { display: grid; min-height: min(48rem, calc(100svh - 5.25rem)); grid-template-columns: minmax(0, .84fr) minmax(26rem, 1.16fr); align-items: center; gap: clamp(2.5rem, 7vw, 8rem); padding-block: var(--spacing-page); }
-.inner-hero-copy h1, .services-index-heading h1, .clients-heading h1, .contact-layout h1 { max-width: 12ch; margin: 1rem 0 0; font: 500 clamp(3.3rem, 8vw, 8rem)/.94 var(--font-display); letter-spacing: -.055em; }
+.inner-hero-copy :is(h1, h2), .services-index-heading h1, .clients-heading h1, .contact-layout h1 { max-width: 12ch; margin: 1rem 0 0; font: 500 clamp(3.3rem, 8vw, 8rem)/.94 var(--font-display); letter-spacing: -.055em; }
 .inner-hero-copy > p:last-child, .services-index-heading > p:last-child, .clients-heading > p:last-child, .contact-layout header > p { max-width: 39rem; margin: 1.7rem 0 0; color: var(--color-muted); font: 400 clamp(.95rem, 1.25vw, 1.08rem)/1.85 var(--font-body); }
 .inner-hero-media { height: min(67svh, 48rem); overflow: hidden; margin: 0; border-radius: var(--radius-media); background: var(--color-elevated); }
 .inner-hero-media img, .service-index-row figure img, .service-detail figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -759,6 +765,11 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
 .editorial-photo-strip figcaption, .editorial-panorama figcaption, .contact-photo-band figcaption { position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; gap: .75rem; padding: 1rem; color: #f5f2e9; background: linear-gradient(transparent, rgb(10 11 10 / 78%)); font: 700 .58rem/1.5 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
 .editorial-photo-strip figcaption span, .editorial-panorama figcaption span, .contact-photo-band figcaption span { color: var(--color-photo-accent); }
 .founders-story { padding-block: var(--spacing-page); border-block: 1px solid var(--color-border); }
+/* About page order: founders open the page, the organisation chart follows,
+   then the original introductory photograph section. */
+.about-editorial .founders-story { border-block-start: 0; padding-block-start: clamp(2rem, 5vw, 4.5rem); }
+.about-editorial .founders-story + .org-structure { border-block-start: 0; }
+.about-editorial .about-hero { min-height: 0; border-block-start: 1px solid var(--color-border); }
 .founders-heading { display: grid; justify-items: center; max-width: 56rem; margin: 0 auto clamp(2.4rem, 4.5vw, 4.75rem); text-align: center; }
 .founders-editorial-heading { direction: ltr; display: grid; justify-items: center; gap: .7rem; margin-top: .85rem; text-align: center; }
 .founders-editorial-heading__line { display: block; width: clamp(2.5rem, 5vw, 4.75rem); height: 1px; background: var(--color-accent); transform-origin: center; }
@@ -778,14 +789,14 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
 .founder-quote--mohamed .founder-quotation-mark { inset-inline-start: auto; left: auto; right: 0; }
 .founder-accent-line { display: block; width: 3.25rem; height: 1px; margin-bottom: 1rem; background: var(--color-accent); transform-origin: left center; }
 .founder-quote--mohamed .founder-accent-line { margin-left: auto; transform-origin: right center; }
-.founder-quote h3 { margin: 0; color: var(--color-ink); font: 700 clamp(.82rem, 1.2vw, 1.02rem)/1.35 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.founder-quote :is(h2, h3) { margin: 0; color: var(--color-ink); font: 700 clamp(.82rem, 1.2vw, 1.02rem)/1.35 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
 .founder-quote blockquote { margin: 1.15rem 0 0; }
 .founder-quote blockquote p { margin: 0; color: var(--color-muted); font: 400 clamp(.9rem, 1.05vw, 1rem)/1.85 var(--font-body); white-space: pre-line; }
 [dir="rtl"] .founders-editorial-heading { direction: rtl; }
 [dir="rtl"] .founders-editorial-heading__lead { font-family: var(--font-arabic); letter-spacing: .04em; }
 [dir="rtl"] .founders-editorial-heading__emphasis { font-family: var(--font-arabic); font-style: normal; line-height: 1.05; letter-spacing: 0; }
 [dir="rtl"] .founder-quote { direction: rtl; text-align: right; }
-[dir="rtl"] .founder-quote h3 { letter-spacing: .025em; }
+[dir="rtl"] .founder-quote :is(h2, h3) { letter-spacing: .025em; }
 [dir="rtl"] .founder-quote blockquote p, [dir="rtl"] .founders-translation-status { font-family: var(--font-arabic); }
 [dir="rtl"] .founder-quote--ahmed .founder-accent-line { margin-left: auto; transform-origin: right center; }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--color-border); }
@@ -1013,7 +1024,7 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
 [dir="rtl"] .detail-cta { justify-content: flex-start; }
 [dir="rtl"] .portfolio-card-meta > span:last-child { transform: scaleX(-1); }
 [dir="rtl"] .inner-page h1, [dir="rtl"] .inner-page h2, [dir="rtl"] .company-facts dd, [dir="rtl"] .service-next a { letter-spacing: 0; line-height: 1.18; }
-[dir="rtl"] .inner-hero-copy h1, [dir="rtl"] .services-index-heading h1, [dir="rtl"] .clients-heading h1, [dir="rtl"] .contact-layout h1 { font-size: clamp(3rem, 7vw, 6.8rem); }
+[dir="rtl"] .inner-hero-copy :is(h1, h2), [dir="rtl"] .services-index-heading h1, [dir="rtl"] .clients-heading h1, [dir="rtl"] .contact-layout h1 { font-size: clamp(3rem, 7vw, 6.8rem); }
 [dir="rtl"] .privacy-header h1 { font-size: clamp(2.75rem, 5vw, 4.8rem); letter-spacing: 0; line-height: 1.2; }
 [dir="rtl"] .privacy-section h2 { letter-spacing: 0; line-height: 1.35; }
 [dir="rtl"] .privacy-meta dt, [dir="rtl"] .privacy-contents > p { letter-spacing: .025em; }
@@ -1104,7 +1115,7 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
   .project-facts > div:last-child { border-bottom: 0; }
   .service-page-card { min-height: 18rem; }
   .inner-page { padding-top: 1.25rem; }
-  .inner-hero-copy h1, .services-index-heading h1, .clients-heading h1, .contact-layout h1 { font-size: clamp(2.65rem, 12vw, 3.15rem); }
+  .inner-hero-copy :is(h1, h2), .services-index-heading h1, .clients-heading h1, .contact-layout h1 { font-size: clamp(2.65rem, 12vw, 3.15rem); }
   .privacy-header { padding: 1.4rem; }
   .privacy-header h1 { font-size: clamp(2.55rem, 11vw, 3.1rem); }
   .privacy-meta { grid-template-columns: 1fr; }
@@ -1381,4 +1392,27 @@ a {
   .beit-comparison-image::before { animation: none; }
   .media-carousel__viewport { scroll-behavior: auto; }
   .media-carousel__frame img, .media-carousel__controls button { transition: none; }
+}
+
+/* Homepage refinement: section seams.
+   A fading gold hairline replaces the flat grey rule where homepage sections
+   meet, so the page reads as one continuous, crafted surface. Painted as a
+   background layer: no extra elements, no layout cost. */
+:is(.company-statistics, .home-organisations, .about-section, .services-section, .featured-projects, .material-study) {
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 62%, transparent) 50%, transparent);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: min(100% - 2 * var(--page-gutter), 72rem) 1px;
+}
+.company-statistics, .home-organisations, .material-study { border-color: transparent; }
+
+/* Logo carousel: longer edge fades so logos dissolve beside the Special
+   Partner panel instead of being cut off at a hard edge. */
+.client-logo-carousel {
+  --logo-fade: clamp(2.5rem, 6vw, 5.5rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--logo-fade), #000 calc(100% - var(--logo-fade)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--logo-fade), #000 calc(100% - var(--logo-fade)), transparent 100%);
+}
+@media (max-width: 760px) {
+  .client-logo-carousel { --logo-fade: 1.25rem; }
 }

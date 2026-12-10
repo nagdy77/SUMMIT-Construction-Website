@@ -129,7 +129,7 @@ try {
 
   await client.send('Page.navigate', { url: `${base}/en/about/` })
   check(await waitForIntro('/en/about/'), 'Entry animation appears on a direct inner-page load')
-  check(await evaluate("getComputedStyle(document.querySelector('.entrance-intro')).visibility !== 'hidden' && document.body.style.overflow === 'hidden'"), 'Entry overlay is visible and locks scrolling while active')
+  check(await evaluate("getComputedStyle(document.querySelector('.entrance-intro')).visibility !== 'hidden' && document.documentElement.style.overflow === 'hidden'"), 'Entry overlay is visible and locks scrolling while active')
   check(await completeIntro(), 'Entry animation can be skipped and restores scrolling')
 
   await client.send('Page.reload', { ignoreCache: true })

@@ -18,7 +18,7 @@ type StructureCopy = {
 // implying a reporting order between them.
 const structure: Record<Locale, StructureCopy> = {
   en: {
-    eyebrow: 'The company',
+    eyebrow: 'How we are organised',
     heading: 'Organisational Structure',
     leadership: 'Executive Leadership',
     founders: [
@@ -43,7 +43,7 @@ const structure: Record<Locale, StructureCopy> = {
     },
   },
   ar: {
-    eyebrow: 'الشركة',
+    eyebrow: 'كيف ننظّم أعمالنا',
     heading: 'الهيكل التنظيمي',
     leadership: 'الإدارة العليا',
     founders: [

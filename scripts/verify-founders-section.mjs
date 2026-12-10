@@ -144,10 +144,10 @@ try {
           const section = document.querySelector('.founders-story')
           const image = section.querySelector('.founders-image img')
           const imageRect = image.getBoundingClientRect()
-          const heading = section.querySelector('.founders-editorial-heading h2')
+          const heading = section.querySelector('.founders-editorial-heading :is(h1, h2)')
           const headingRect = heading.getBoundingClientRect()
           const quotes = [...section.querySelectorAll('.founder-quote')].map((article) => ({
-            name: article.querySelector('h3').textContent.trim(),
+            name: article.querySelector('[data-founder-name]').textContent.trim(),
             quote: article.querySelector('blockquote p').textContent,
             top: article.getBoundingClientRect().top,
             font: getComputedStyle(article.querySelector('blockquote p')).fontFamily,
@@ -202,9 +202,9 @@ try {
         assert.ok(Math.abs((metrics.naturalWidth / metrics.naturalHeight) - (4 / 3)) < 0.01, `Selected WebP must preserve its source ratio (${metrics.naturalWidth}x${metrics.naturalHeight})`)
         assert.deepEqual(metrics.quotes.map(({ name, quote }) => [name, quote]), expected[locale].founders)
         assert.equal(metrics.translationStatus, expected[locale].translationStatus)
-        assert.match(metrics.previousSectionClass, /inner-hero/)
+        assert.equal(metrics.previousSectionClass, '', 'Founders open the About page')
         assert.match(metrics.nextSectionClass, /org-structure/)
-        assert.match(metrics.followingSectionClass, /company-facts/)
+        assert.match(metrics.followingSectionClass, /about-hero/)
         assert.deepEqual(metrics.failedImages, [])
         if (width === 390) assert.ok(metrics.quotes.every((quote) => quote.top > metrics.imageTop + metrics.imageHeight), 'Mobile quotes must stack below the complete portrait')
         if (locale === 'ar') assert.ok(metrics.quotes.every((quote) => quote.font.includes('IBM Plex Sans Arabic')), 'Arabic quotations must use IBM Plex Sans Arabic')

@@ -61,29 +61,38 @@
 .org-structure[data-motion="ready"] [data-org-reveal][data-entered="true"] { opacity: 1; transform: none; transition: opacity .7s var(--ease-summit), transform .7s var(--ease-summit); }
 .org-structure[data-motion="ready"] .org-department + .org-department[data-entered="true"] { transition-delay: .12s; }
 
-/* Mobile: a vertical tree. Both departments branch from one solid trunk, and a
-   dashed bracket on the opposite side joins both to the proposed services. */
-@media (max-width: 760px) {
-  .org-structure { --org-founder-gap: 1rem; }
-  .org-founders li { min-height: 8.5rem; padding: 1.1rem .6rem; }
-  .org-founders strong { font-size: 1.2rem; }
-  .org-founders span { letter-spacing: .12em; }
-  .org-link { height: 3rem; }
-  .org-link--branch::after { top: 50%; bottom: 0; inset-inline-start: .5rem; inset-inline-end: 50%; border: 0; border-top: 1px solid var(--org-line); border-inline-start: 1px solid var(--org-line); }
-  .org-departments { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-inline: 1.75rem; }
-  .org-department { position: relative; }
-  .org-department::before { position: absolute; inset-block-start: 2.35rem; inset-inline-start: calc(-1.25rem - 1px); width: 1.25rem; border-top: 1px solid var(--org-line); content: ''; }
-  .org-department::after { position: absolute; top: -2px; bottom: calc(-1.25rem - 1px); inset-inline-start: calc(-1.25rem - 1px); border-inline-start: 1px solid var(--org-line); content: ''; }
-  .org-department:last-child::after { bottom: auto; height: calc(2.35rem + 3px); }
-  .org-department h3::before { position: absolute; top: 2.35rem; bottom: calc(-1.25rem - 1px); inset-inline-end: calc(-1.25rem - 1px); border-inline-end: 1px dashed var(--org-line); content: ''; }
-  .org-department:last-child h3::before { top: -2px; bottom: -1px; }
-  .org-department h3::after { position: absolute; inset-block-start: 2.35rem; inset-inline-end: calc(-1.25rem - 1px); width: 1.25rem; border-top: 1px dashed var(--org-line); content: ''; }
-  .org-link--support::before { left: auto; right: auto; inset-inline-start: 50%; inset-inline-end: .5rem; border: 0; border-bottom: 1px dashed var(--org-line); border-inline-end: 1px dashed var(--org-line); }
+/* Tablet: tighten the two-column tree before it reaches phone widths. */
+@media (max-width: 900px) {
+  .org-structure { --org-gap: 1.5rem; }
   .org-structure .org-shared ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Phones: the departments stay side by side as one compact tree. The desktop
+   connectors are percentage-based, so they keep meeting each column centre;
+   only the type, padding and connector heights scale down. */
+@media (max-width: 640px) {
+  .org-structure { --org-gap: .75rem; --org-founder-gap: .75rem; }
+  .org-chart { margin-top: 2.25rem; }
+  .org-leadership__label { margin-bottom: .9rem; font-size: .6rem; letter-spacing: .16em; }
+  .org-founders li { min-height: 6.25rem; gap: .45rem; padding: .95rem .5rem; outline-offset: -4px; }
+  .org-founders strong { font-size: clamp(1rem, 4.4vw, 1.2rem); }
+  .org-founders span { font-size: .56rem; letter-spacing: .12em; }
+  .org-link { height: 2.5rem; }
+  .org-department { padding: 1rem .55rem .35rem; }
+  .org-department h3, .org-shared h3 { font-size: clamp(.95rem, 4.1vw, 1.15rem); line-height: 1.2; text-wrap: balance; }
+  .org-department > ul { margin-top: .75rem; }
+  .org-department > ul > li { padding-block: .62rem; font-size: clamp(.7rem, 3.2vw, .8rem); line-height: 1.35; text-wrap: balance; }
+  .org-department li ul { gap: .3rem; margin-top: .45rem; }
+  .org-department li li { padding: .12rem .5rem; font-size: .62rem; letter-spacing: .02em; }
+  .org-shared { padding: 1.1rem .75rem .85rem; }
+  .org-shared p { font-size: .74rem; }
+  .org-structure .org-shared ul { gap: .5rem; margin-top: 1rem; }
+  .org-shared li { min-height: 3.6rem; padding: .55rem .45rem; font-size: clamp(.7rem, 3.2vw, .8rem); line-height: 1.35; }
+}
+
 @media (max-width: 360px) {
-  .org-structure .org-shared ul { grid-template-columns: minmax(0, 1fr); }
+  .org-structure { --org-gap: .5rem; }
+  .org-department { padding-inline: .4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

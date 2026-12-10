@@ -326,7 +326,7 @@ try {
   await evaluate("document.querySelector('[aria-controls=\"mobile-navigation\"]').focus();true")
   await key('Enter', 'Enter', 13, 0, '\r')
   check(await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'false' && Number(getComputedStyle(document.querySelector('#mobile-navigation')).opacity) > .95"), 'Mobile navigation opens from the keyboard')
-  check(await evaluate("document.body.style.overflow === 'hidden'"), 'Open mobile navigation locks background scrolling')
+  check(await evaluate("document.documentElement.style.overflow === 'hidden'"), 'Open mobile navigation locks background scrolling')
   let menuFocusContained = true
   for (let index = 0; index < 14; index += 1) {
     await key('Tab', 'Tab', 9)
@@ -335,7 +335,16 @@ try {
   check(menuFocusContained, 'Mobile navigation keeps keyboard focus inside the open header')
   await key('Escape', 'Escape', 27)
   check(await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'true' && getComputedStyle(document.querySelector('#mobile-navigation')).visibility === 'hidden' && document.activeElement === document.querySelector('[aria-controls=\"mobile-navigation\"]')"), 'Escape closes mobile navigation and restores focus')
-  check(await evaluate("document.body.style.overflow !== 'hidden'"), 'Closing mobile navigation restores page scrolling')
+  check(await evaluate("document.documentElement.style.overflow !== 'hidden'"), 'Closing mobile navigation restores page scrolling')
+  // Regression: locking scroll while the page is scrolled must not detach the
+  // sticky header (it previously jumped off-screen with the menu inside it).
+  await evaluate("window.scrollTo(0, Math.min(2200, document.documentElement.scrollHeight - innerHeight)); true")
+  await evaluate("document.querySelector('[aria-controls=\"mobile-navigation\"]').click(); true")
+  check(await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'false' && Number(getComputedStyle(document.querySelector('#mobile-navigation')).opacity) > .95"), 'Mobile navigation opens while the page is scrolled')
+  check(await evaluate("scrollY > 0 && Math.abs(document.querySelector('.site-header').getBoundingClientRect().top) < 1 && document.querySelector('#mobile-navigation').getBoundingClientRect().top > 0"), 'Header and menu stay in view when the menu opens mid-page')
+  await evaluate("document.querySelector('.mobile-menu-backdrop').click(); true")
+  check(await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'true' && document.documentElement.style.overflow !== 'hidden' && scrollY > 0"), 'Backdrop tap closes the menu and keeps the scroll position')
+  await evaluate("window.scrollTo(0, 0); true")
   await evaluate(`(async () => { const button=document.querySelector('[aria-controls="mobile-navigation"]'); for (let index=0; index<5; index+=1) { button.click(); await new Promise((resolve)=>setTimeout(resolve,45)); } return true; })()`, true)
   check(await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'false' && Number(getComputedStyle(document.querySelector('#mobile-navigation')).opacity) > .95"), 'Rapid repeated taps settle in the requested open state')
   await evaluate("document.querySelector('[aria-controls=\"mobile-navigation\"]').click();true")

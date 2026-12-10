@@ -227,14 +227,10 @@ export function AboutPage() {
       { label: 'القيم', title: 'الخامات. التنفيذ. الاستدامة.', body: 'الاهتمام بالخامات والتنفيذ والاستدامة.' },
     ]
   return <PageFrame><article ref={root} className="inner-page about-editorial"><Container>
-    <header className="inner-hero about-hero">
-      <div className="inner-hero-copy brand-pattern-field brand-pattern-field--panel"><p className="eyebrow">{copy.pages.about.eyebrow}</p><h1>{copy.pages.about.title}</h1><p>{copy.pages.about.body}</p></div>
-      <figure className="inner-hero-media"><EditorialImageView image={images.aboutWide} priority /></figure>
-    </header>
     <section className="founders-story" aria-labelledby="founders-heading" data-founders-story>
       <header className="founders-heading">
         <p className="eyebrow" data-founders-eyebrow>{founders.eyebrow}</p>
-        <FoundersHeading locale={locale} id="founders-heading" />
+        <FoundersHeading locale={locale} id="founders-heading" level={1} />
         {founders.translationStatus ? <p className="founders-translation-status" role="note">{founders.translationStatus}</p> : null}
       </header>
       <div className="founders-stage">
@@ -246,7 +242,8 @@ export function AboutPage() {
             alt={founders.portraitAlt}
             width="1448"
             height="1086"
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
         </figure>
@@ -254,13 +251,17 @@ export function AboutPage() {
           <article className={`founder-quote founder-quote--${founder.id}`} data-founder-quote key={founder.id}>
             <span className="founder-quotation-mark" aria-hidden="true">“</span>
             <span className="founder-accent-line" data-founder-line aria-hidden="true" />
-            <h3 data-founder-name>{founder.name}</h3>
+            <h2 data-founder-name>{founder.name}</h2>
             <blockquote data-founder-copy><p>{founder.quote}</p></blockquote>
           </article>
         ))}
       </div>
     </section>
     <OrganisationStructure locale={locale} />
+    <header className="inner-hero about-hero">
+      <div className="inner-hero-copy brand-pattern-field brand-pattern-field--panel"><p className="eyebrow">{copy.pages.about.eyebrow}</p><h2>{copy.pages.about.title}</h2><p>{copy.pages.about.body}</p></div>
+      <figure className="inner-hero-media" data-image-reveal><EditorialImageView image={images.aboutWide} sizes="(max-width: 1100px) 100vw, 58vw" /></figure>
+    </header>
     <dl className="company-facts" data-reveal>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     <section className="editorial-photo-strip" aria-label={isEnglish ? 'SUMMIT project workmanship' : 'أعمال من مشروعات سوميت'}>
       <figure className="editorial-photo-strip__portrait" data-image-reveal><EditorialImageView image={images.workmanship} sizes="(max-width: 760px) 72vw, 34vw" /><figcaption><span>01</span>{isEnglish ? 'Workmanship / authentic project record' : 'الحرفية / توثيق أصلي للمشروع'}</figcaption></figure>
