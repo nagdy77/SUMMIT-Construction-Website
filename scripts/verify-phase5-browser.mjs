@@ -23,7 +23,7 @@ async function walk(directory) {
 const dist = path.resolve('dist')
 const routeFiles = [...await walk(path.join(dist, 'en')), ...await walk(path.join(dist, 'ar'))]
 const routes = routeFiles.map((file) => `/${path.relative(dist, path.dirname(file)).split(path.sep).join('/')}/`).sort()
-assert.equal(routes.length, 44)
+assert.equal(routes.length, 64, 'every localized page, including all 21 projects per language, must be generated')
 
 class CdpClient {
   constructor(socket) {
@@ -118,7 +118,8 @@ try {
     h1Count: document.querySelectorAll('main h1').length,
     duplicateIds: [...document.querySelectorAll('[id]')].map((node) => node.id).filter((id, index, ids) => ids.indexOf(id) !== index),
     unlabeledFields: [...document.querySelectorAll('input:not([type="hidden"]), select, textarea')].filter((field) => !field.labels?.length && !field.getAttribute('aria-label')).length,
-    failedImages: [...document.images].filter((image) => !image.dataset.src && image.complete && image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
+    // Deferred images are given a src only as they approach the viewport; an image without one has not been loaded.
+    failedImages: [...document.images].filter((image) => image.hasAttribute('src') && !image.dataset.src && image.complete && image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
     generatedResources: performance.getEntriesByType('resource').filter((entry) => entry.name.includes('/assets/generated/')).length,
   }))()`)
 
@@ -170,16 +171,16 @@ try {
 
   await navigate('/en/services/')
   assert.deepEqual(await evaluate(`(() => ({ disciplines: [...document.querySelectorAll('.formal-disciplines-grid h3')].map((node) => node.textContent), pages: [...document.querySelectorAll('.service-index-row h2')].map((node) => node.textContent) }))()`), {
-    disciplines: ['Construction', 'Restoration', 'Renovation'],
-    pages: ['Construction', 'Heritage Restoration', 'Residential Fit-Out', 'Commercial Fit-Out'],
+    disciplines: ['Restoration', 'Residential Fit-Out', 'Retail Fit-Out', 'Construction'],
+    pages: ['Restoration', 'Residential Fit-Out', 'Retail Fit-Out', 'Construction'],
   })
 
   await navigate('/en/projects/')
-  assert.equal(await evaluate("document.querySelectorAll('.portfolio-card').length"), 11)
+  assert.equal(await evaluate("document.querySelectorAll('.portfolio-card').length"), 21)
   await evaluate("document.querySelectorAll('.portfolio-filters button')[1].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length > 0 && document.querySelectorAll('.portfolio-card').length < 11")
+  await waitFor("document.querySelectorAll('.portfolio-card').length > 0 && document.querySelectorAll('.portfolio-card').length < 21")
   await evaluate("document.querySelectorAll('.portfolio-filters button')[0].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length === 11")
+  await waitFor("document.querySelectorAll('.portfolio-card').length === 21")
 
   await navigate('/en/projects/mohamed-ali-palace/')
   await evaluate("document.querySelector('.gallery-trigger').click(); true")
@@ -212,7 +213,7 @@ try {
   await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'true' && getComputedStyle(document.querySelector('#mobile-navigation')).visibility === 'hidden'")
   assert.equal(await evaluate(`${menuButton} === document.activeElement`), true)
 
-  console.log('Verified 44 direct localized routes, refreshes, navigation, language switching, both themes, mobile/desktop layouts, service alignment, filters, gallery controls, form removal, safe WhatsApp state, accessibility basics, reduced motion and image loading in Edge.')
+  console.log('Verified 64 direct localized routes, refreshes, navigation, language switching, both themes, mobile/desktop layouts, service alignment, filters, gallery controls, form removal, safe WhatsApp state, accessibility basics, reduced motion and image loading in Edge.')
 } finally {
   browser.kill()
   await delay(250)

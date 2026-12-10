@@ -10,6 +10,8 @@ export type CarouselMedia = {
   height?: number
   fit?: 'cover' | 'contain'
   position?: string
+  /** Short visible label drawn over the slide. */
+  badge?: string
 }
 
 type MediaCarouselProps = {
@@ -55,7 +57,9 @@ export function MediaCarousel({ images, locale, label, className = '', onSelect 
   const queueNearbyImages = useCallback((center: number) => {
     setLoadedIndices((previous) => {
       const next = new Set(previous)
-      const trailing = typeof window !== 'undefined' && window.innerWidth < 600 ? 1 : 2
+      // Preload as far ahead as is on screen: four slides are partly visible on desktop.
+      const width = typeof window === 'undefined' ? 0 : window.innerWidth
+      const trailing = width < 600 ? 1 : width < 1100 ? 2 : 3
       for (let offset = -1; offset <= trailing; offset += 1) next.add(mod(center + offset, images.length))
       if (next.size === previous.size && [...next].every((index) => previous.has(index))) return previous
       return next
@@ -284,11 +288,14 @@ export function MediaCarousel({ images, locale, label, className = '', onSelect 
         {carouselItems.map(({ image, logicalIndex, copy, key }) => {
           const shouldLoad = (copy === 'main' && logicalIndex === 0) || (visible && loadedIndices.has(logicalIndex))
           const imageElement = <img src={shouldLoad ? assetUrl(image.src) : undefined} srcSet={shouldLoad && image.srcSet ? assetSrcSet(image.srcSet) : undefined} data-image-src={assetUrl(image.src)} sizes="(max-width: 560px) 78vw, (max-width: 980px) 46vw, 31vw" alt={copy === 'main' ? image.alt : ''} width={image.width ?? 1400} height={image.height ?? 933} loading="lazy" fetchPriority="low" decoding="async" draggable="false" style={{ objectFit: image.fit ?? 'cover', objectPosition: image.position ?? 'center' }} />
+          const badge = image.badge ? <span className="media-carousel__badge" dir={rtl ? 'rtl' : 'ltr'}>{image.badge}</span> : null
           return <div className="media-carousel__item" data-carousel-copy={copy} data-carousel-index={logicalIndex} aria-hidden={copy === 'main' ? undefined : true} key={key}>
           {onSelect ? <button type="button" className="media-carousel__frame" tabIndex={copy === 'main' ? 0 : -1} onClick={() => select(logicalIndex)} aria-label={image.alt}>
             {imageElement}
+            {badge}
           </button> : <figure className="media-carousel__frame">
             {imageElement}
+            {badge}
           </figure>}
         </div>})}
       </div>

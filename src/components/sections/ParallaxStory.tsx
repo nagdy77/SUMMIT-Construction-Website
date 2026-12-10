@@ -7,6 +7,10 @@ import { useHomeCopy, useLocale } from '../../content/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Homepage reveals deliberately omit ScrollTrigger's `once`. When animations are rebuilt below
+// their start points (a motion-preference or breakpoint change), self-deleting triggers crash
+// GSAP's refresh loop and can leave content hidden. The default actions still play each only once.
+
 export function ParallaxStory() {
   const locale = useLocale()
   const copy = useHomeCopy().story
@@ -67,7 +71,7 @@ export function ParallaxStory() {
               clipPath: 'inset(0 0 0% 0)',
               duration: 1.15,
               ease: 'power3.inOut',
-              scrollTrigger: { trigger: frame, start: 'top 78%', once: true },
+              scrollTrigger: { trigger: frame, start: 'top 78%' },
             },
           )
         }
@@ -78,7 +82,7 @@ export function ParallaxStory() {
           duration: 0.85,
           stagger: 0.08,
           ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 72%', once: true },
+          scrollTrigger: { trigger: section, start: 'top 72%' },
         })
       })
 
@@ -91,7 +95,7 @@ export function ParallaxStory() {
               clipPath: 'inset(0 0 0% 0)',
               duration: 0.9,
               ease: 'power3.inOut',
-              scrollTrigger: { trigger: frame, start: 'top 82%', once: true },
+              scrollTrigger: { trigger: frame, start: 'top 82%' },
             },
           )
         }
@@ -102,7 +106,7 @@ export function ParallaxStory() {
           duration: 0.7,
           stagger: 0.06,
           ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
+          scrollTrigger: { trigger: section, start: 'top 82%' },
         })
       })
     }, section)

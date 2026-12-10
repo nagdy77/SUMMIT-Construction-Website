@@ -26,22 +26,17 @@ export function SpecialPartnerFeature({ locale, placement }: { locale: Locale; p
     return () => observer.disconnect()
   }, [])
 
-  return <section
+  return <article
     ref={featureRef}
-    className={`special-partner-feature special-partner-feature--${placement}`}
+    className={`special-partner special-partner--${placement}`}
     aria-labelledby={headingId}
     data-visible="false"
   >
-    <div className="special-partner-feature__copy">
-      <span className="special-partner-feature__index" aria-hidden="true">01 / 01</span>
-      <header>
-        <p>{locale === 'en' ? 'Special Partner' : 'شريك خاص'}</p>
-        <h2 id={headingId}>{specialPartner.name[locale]}</h2>
-      </header>
-      <span className="special-partner-feature__rule" aria-hidden="true" />
-    </div>
-    <figure className="special-partner-feature__identity">
-      <div className="special-partner-feature__plaque">
+    <header className="special-partner__title">
+      <h3 id={headingId}>{locale === 'en' ? 'Special Partner' : 'شريك خاص'}</h3>
+    </header>
+    <figure className="special-partner__body">
+      <div className="special-partner__plaque">
         <img
           src={assetUrl(specialPartner.logo)}
           alt={specialPartner.alt[locale]}
@@ -51,6 +46,7 @@ export function SpecialPartnerFeature({ locale, placement }: { locale: Locale; p
           decoding="async"
         />
       </div>
+      <figcaption>{specialPartner.name[locale]}</figcaption>
     </figure>
-  </section>
+  </article>
 }

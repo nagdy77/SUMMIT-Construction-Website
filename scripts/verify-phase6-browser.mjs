@@ -120,7 +120,7 @@ const routeFiles = [
 const routes = routeFiles
   .map((file) => `/${path.relative(path.resolve('dist'), path.dirname(file)).split(path.sep).join('/')}/`)
   .sort()
-check(routes.length === 58, 'The production build contains all 58 localized route files', routes.length)
+check(routes.length === 64, 'The production build contains all 64 localized route files', routes.length)
 
 for (const route of routes) {
   const response = await fetch(`${base}${route}`)

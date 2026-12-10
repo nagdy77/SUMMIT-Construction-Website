@@ -160,7 +160,7 @@ async function waitGallery(client, project, image, timeout = 14000) {
 
 async function screenshot(client, name) {
   const before = await client.evaluate('window.__carouselRepairQA.snapshot()')
-  const capture = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
+  const capture = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, optimizeForSpeed: true })
   const after = await client.evaluate('window.__carouselRepairQA.snapshot()')
   const buffer = Buffer.from(capture.data, 'base64')
   await writeFile(path.join(outputDirectory, `${name}.png`), buffer)
@@ -244,7 +244,9 @@ async function recordTransition(client, options) {
   await trigger()
   await waitFor(client, `window.__carouselRepairQA.snapshot()?.state === ${JSON.stringify(section === 'hero' ? 'animating' : 'transitioning')}`, `${name} transition starts`, 13000)
   const transitionStart = await client.evaluate('performance.now()')
-  for (const milliseconds of detailed ? [200, 500, 800] : [500]) {
+  // The hero crossfade lasts 1080ms; the project gallery was deliberately shortened to 620ms.
+  const [sampleTimes, middleSample, minimumGradualMs] = section === 'hero' ? [[200, 500, 800], 500, 400] : [[115, 290, 460], 290, 230]
+  for (const milliseconds of detailed ? sampleTimes : [middleSample]) {
     const now = await client.evaluate('performance.now()')
     if (now < transitionStart + milliseconds) await delay(transitionStart + milliseconds - now)
     frames.push(await screenshot(client, `${name}-during-${milliseconds}ms`))
@@ -264,7 +266,7 @@ async function recordTransition(client, options) {
   await writeFile(path.join(outputDirectory, `${name}-frames.json`), `${JSON.stringify(result, null, 2)}\n`)
   await filmstrip(frames, name, width, height)
   assert.ok(motion.gradualOpacityFrames >= 8, `${name}: too few actual intermediate image opacities (${motion.gradualOpacityFrames})`)
-  assert.ok(motion.gradualDurationMs >= 400, `${name}: image opacity did not visibly evolve over time (${motion.gradualDurationMs.toFixed(0)}ms)`)
+  assert.ok(motion.gradualDurationMs >= minimumGradualMs, `${name}: image opacity did not visibly evolve over time (${motion.gradualDurationMs.toFixed(0)}ms)`)
   assert.ok(motion.outgoingRetained, `${name}: outgoing image must remain fully opaque under incoming image`)
   assert.ok(pixels.visiblyMixed, `${name}: screenshot pixels do not prove an in-progress fade; inspect filmstrip`)
   assert.ok(motion.independentlyFadingCopyFrames >= 3, `${name}: supporting copy did not independently fade`)
@@ -316,24 +318,24 @@ async function runViewport(viewport) {
     await waitGallery(client, 'mohamed-ali-palace', 0)
     await delay(1200)
     const selections = [
-      { project: 'mohamed-ali-palace', image: 1, label: 'palace entrance' },
-      { project: 'mohamed-ali-palace', image: 2, label: 'ornate interior' },
-      { project: 'ministries-district', image: 0, projectIndex: 2 },
-      { project: 'ministries-district', image: 1, label: 'facade works' },
-      { project: 'ministries-district', image: 2, label: 'site overview' },
-      { project: 'lakeview-residence', image: 0, projectIndex: 3 },
-      { project: 'lakeview-residence', image: 1, label: 'bathroom finish' },
-      { project: 'lakeview-residence', image: 2, label: 'interior joinery' },
+      { project: 'mohamed-ali-palace', image: 1 },
+      { project: 'mohamed-ali-palace', image: 2 },
+      { project: 'oriana-cairo-festival-city', image: 0, projectIndex: 2 },
+      { project: 'oriana-cairo-festival-city', image: 1 },
+      { project: 'oriana-cairo-festival-city', image: 2 },
+      { project: 'marvel', image: 0, projectIndex: 3 },
+      { project: 'marvel', image: 1 },
+      { project: 'marvel', image: 2 },
       { project: 'mohamed-ali-palace', image: 0, projectIndex: 1 },
     ]
     for (const selection of selections) {
       result.transitions.push(await transition({ name: `${viewport.name}-gallery-${selection.project}-${selection.image + 1}`, section: 'gallery', target: selection,
-        detailed: selection.projectIndex === 2 || (selection.project === 'lakeview-residence' && selection.image === 1),
-        trigger: () => click(client, selection.projectIndex ? `[data-projects-navigation] button:nth-child(${selection.projectIndex})` : `[aria-label="Show ${selection.label}"]`) }))
-      if (selection.project === 'lakeview-residence' && selection.image > 0) assert.equal((await client.evaluate(galleryStateExpression)).fit, 'contain', 'Lakeview portrait composition must remain uncropped')
+        detailed: selection.projectIndex === 2 || (selection.project === 'marvel' && selection.image === 1),
+        trigger: () => click(client, selection.projectIndex ? `[data-projects-navigation] button:nth-child(${selection.projectIndex})` : `.featured-project-thumbnails button:nth-child(${selection.image + 1})`) }))
+      if (selection.project === 'marvel' && selection.image > 0) assert.equal((await client.evaluate(galleryStateExpression)).fit, 'contain', 'Marvel portrait composition must remain uncropped')
     }
     await client.evaluate(`(async () => { for (let count = 0; count < 7; count++) { document.querySelector('[aria-label="Show next photograph of Mohamed Ali Palace"]').click(); await new Promise(resolve => setTimeout(resolve, 30)); } })()`)
-    await waitGallery(client, 'mohamed-ali-palace', 1)
+    await waitGallery(client, 'mohamed-ali-palace', 7 % 5)
     result.rapidGalleryNextClicks = 7
     await client.evaluate(`document.querySelector('[data-projects-navigation] button:nth-child(2)').click(); document.querySelector('[data-projects-navigation] button:nth-child(3)').click(); document.querySelector('[data-projects-navigation] button:nth-child(1)').click()`)
     await waitGallery(client, 'mohamed-ali-palace', 0)
@@ -345,7 +347,7 @@ async function runViewport(viewport) {
     result.galleryKeyboard = true
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
     await delay(100)
-    await click(client, '[aria-label="Show ornate interior"]')
+    await click(client, '.featured-project-thumbnails button:nth-child(3)')
     await waitGallery(client, 'mohamed-ali-palace', 2)
     assert.equal(await client.evaluate(`document.querySelector('[aria-label="Autoplay disabled by reduced motion preference"]')?.disabled`), true)
     result.reducedMotion = true

@@ -389,30 +389,30 @@ try {
   assert.ok(retiredRouteErrors.every((event) => event.params?.exceptionDetails?.exception?.description?.includes('React error #418')), 'retired route checks may only emit the preview server fallback hydration warning')
   client.events.length = 0
 
-  const pendingProjects = [
-    ['down-town-1', 'Down Town 1', 'داون تاون 1'],
-    ['soma-bay', 'Soma Bay', 'سوما باي'],
+  const suppliedDetailProjects = [
+    ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandas Construction', 'المهندس للإنشاءات'],
+    ['soma-bay', 'Soma Bay', 'سوما باي', 'CSCEC International', 'CSCEC الدولية'],
+    ['wajha-office', 'Wajha Development Head Office', 'المقر الرئيسي لشركة واجهة للتطوير', 'Wajha Development Offices', 'مكاتب واجهة للتطوير'],
+    ['la-vista-villa', 'La Vista Villa', null, 'Private Owner', 'مالك خاص'],
   ]
-  const pendingCopy = {
-    en: 'Detailed project information, including scope of work, project phases, location, and duration, will be added once confirmed.',
-    ar: 'سيتم إضافة تفاصيل المشروع، بما في ذلك نطاق الأعمال ومراحل التنفيذ والموقع ومدة المشروع، فور تأكيد المعلومات.',
-  }
-  for (const [slug, titleEn, titleAr] of pendingProjects) {
+  for (const [slug, titleEn, titleAr, clientEn, clientAr] of suppliedDetailProjects) {
     for (const locale of ['en', 'ar']) {
       await navigate(`${base}/${locale}/projects/${slug}/`)
-      await waitFor("Boolean(document.querySelector('.detail-project-note'))")
+      await waitFor("Boolean(document.querySelector('.detail-overview'))")
       const details = await evaluate(`({
         title: document.querySelector('.detail-heading h1').textContent.trim(),
-        note: document.querySelector('.detail-project-note > p:last-child').textContent.trim(),
-        facts: document.querySelectorAll('.project-facts > div').length,
+        note: Boolean(document.querySelector('.detail-project-note')),
+        facts: [...document.querySelectorAll('.project-facts > div')].map((node) => node.textContent),
         scope: Boolean(document.querySelector('.detail-scope')),
         reviewWarning: Boolean(document.querySelector('.project-review-status')),
       })`)
-      assert.equal(details.title, locale === 'en' ? titleEn : titleAr, `${slug} must use its ${locale} title`)
-      assert.equal(details.note, pendingCopy[locale], `${slug} must use the approved ${locale} pending-details copy`)
-      assert.equal(details.facts, 0, `${slug} must hide unknown facts`)
-      assert.equal(details.scope, false, `${slug} must hide unknown scope`)
-      assert.equal(details.reviewWarning, false, `${slug} pending details must use the editorial section rather than a warning banner`)
+      const expectedTitle = locale === 'en' ? titleEn : titleAr
+      if (expectedTitle) assert.equal(details.title, expectedTitle, `${slug} must keep its ${locale} title`)
+      assert.equal(details.note, false, `${slug} must no longer show pending-details copy`)
+      assert.equal(details.facts.length, 3, `${slug} must show client, location and duration`)
+      assert.ok(details.facts.some((fact) => fact.includes(locale === 'en' ? clientEn : clientAr)), `${slug} must name its ${locale} client`)
+      assert.equal(details.scope, true, `${slug} must show its scope`)
+      assert.equal(details.reviewWarning, false, `${slug} must not show a review warning`)
     }
   }
 

@@ -5,6 +5,8 @@ export type ProjectImage = {
   srcSet?: string
   alt: string
   altAr?: string
+  /** A design visualisation rather than a photograph; labelled as such in galleries. */
+  rendering?: boolean
   label: string
   fit?: 'cover' | 'contain'
   position?: string
@@ -49,11 +51,6 @@ export type ProjectRecord = {
   pendingMedia: boolean
   images: readonly ProjectImage[]
 }
-
-const pendingProjectDetails = {
-  en: 'Detailed project information, including scope of work, project phases, location, and duration, will be added once confirmed.',
-  ar: 'سيتم إضافة تفاصيل المشروع، بما في ذلك نطاق الأعمال ومراحل التنفيذ والموقع ومدة المشروع، فور تأكيد المعلومات.',
-} as const
 
 export const projects: readonly ProjectRecord[] = [
   {
@@ -200,33 +197,55 @@ export const projects: readonly ProjectRecord[] = [
     contentStatus: 'source-supplied', reviewNotes: ['Client confirmation is required because a separate requirement refers to interior finishing, while the supplied project specifications state external painting and marble works.'], pendingMedia: false, images: projectMedia['alto'],
   },
   {
-    id: 'down-town-1', slug: 'down-town-1', title: { en: 'Down Town 1', ar: 'داون تاون 1' }, category: 'Construction',
+    id: 'down-town-1', slug: 'down-town-1', title: { en: 'Downtown 1 Mall', ar: 'داون تاون 1 مول' }, category: 'Construction',
     inboxFolder: 'public/assets/projects/portfolio/DownTown 1/', historicalBackground: null,
-    sourceOverview: '', publicOverview: null, detailsNote: pendingProjectDetails,
-    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
-    contentStatus: 'awaiting-project-details', reviewNotes: ['Description, scope, project phases, location, dates and duration require client confirmation.'], pendingMedia: false, images: projectMedia['down-town-1'],
+    sourceOverview: 'SUMMIT Construction has been awarded the suspended ceiling works for the Downtown Mall in the New Administrative Capital’s commercial district, in recognition of its proven expertise in commercial finishing.',
+    publicOverview: {
+      en: 'SUMMIT Construction has been awarded the suspended ceiling works for Downtown 1 Mall in the commercial district of the New Administrative Capital, in recognition of its proven expertise in commercial finishing.',
+      ar: 'أُسندت إلى سوميت للإنشاءات أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة، تقديرًا لخبرتها المشهود لها في مجال التشطيبات التجارية.',
+    },
+    specifications: {
+      // Arabic company name is a provisional translation pending official confirmation.
+      client: { en: 'El Mohandas Construction', ar: 'المهندس للإنشاءات' },
+      scope: { en: 'False ceiling', ar: 'الأسقف المعلقة' },
+      location: { en: 'Commercial District, New Administrative Capital', ar: 'الحي التجاري، العاصمة الإدارية الجديدة' },
+      projectDuration: { en: '10 months', ar: '10 أشهر' },
+    },
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['down-town-1'],
   },
   {
     id: 'soma-bay', slug: 'soma-bay', title: { en: 'Soma Bay', ar: 'سوما باي' }, category: 'Construction',
     inboxFolder: 'public/assets/projects/portfolio/Somabay/Somabay/', historicalBackground: null,
-    sourceOverview: '', publicOverview: null, detailsNote: pendingProjectDetails,
-    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
-    contentStatus: 'awaiting-project-details', reviewNotes: ['Client, scope, project phases, location, dates and duration require client confirmation.'], pendingMedia: false, images: projectMedia['soma-bay'],
+    sourceOverview: 'SUMMIT Construction has been selected to execute a comprehensive scope of works, encompassing concrete works, building construction, plastering, and painting.',
+    publicOverview: {
+      en: 'SUMMIT Construction has been selected to execute a comprehensive scope of works, encompassing concrete works, building construction, plastering and painting.',
+      ar: 'وقع الاختيار على سوميت للإنشاءات لتنفيذ نطاق متكامل من الأعمال، يشمل الأعمال الخرسانية وأعمال البناء والمحارة والدهانات.',
+    },
+    specifications: {
+      // Arabic company name is a provisional translation pending official confirmation.
+      client: { en: 'CSCEC International', ar: 'CSCEC الدولية' },
+      scope: { en: 'Integrated operations', ar: 'أعمال متكاملة' },
+      location: { en: 'Soma Bay – Red Sea', ar: 'سوما باي – البحر الأحمر' },
+      projectDuration: { en: '12 months', ar: '12 شهرًا' },
+    },
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['soma-bay'],
   },
   {
-    id: 'wajha-office', slug: 'wajha-office', title: { en: 'Wajha Office', ar: 'مكتب واجهة' }, category: 'Retail Fit-Out',
+    id: 'wajha-office', slug: 'wajha-office', title: { en: 'Wajha Development Head Office', ar: 'المقر الرئيسي لشركة واجهة للتطوير' }, category: 'Retail Fit-Out',
     inboxFolder: 'public/assets/projects/portfolio/Wajha Office/', historicalBackground: null,
-    sourceOverview: '',
+    sourceOverview: 'SUMMIT Construction was entrusted with the task of outfitting the offices of Wajha Development—a testament to the trust placed in our company and our expertise in the field of interior finishing.\n\nWorking with a formidable client like Wajha Development is a significant milestone for us.',
     publicOverview: {
-      en: 'Wajha Office is a SUMMIT Construction project in the Retail Fit-Out portfolio.',
-      ar: 'مكتب واجهة هو أحد مشروعات سوميت للإنشاءات ضمن فئة التشطيبات التجارية.',
+      en: 'SUMMIT Construction was entrusted with fitting out the offices of Wajha Development—a testament to the trust placed in our company and to our expertise in interior finishing.\n\nWorking with a client of Wajha Development’s stature is a significant milestone for us.',
+      ar: 'كُلّفت سوميت للإنشاءات بتجهيز مكاتب شركة واجهة للتطوير وتشطيبها، بما يعكس الثقة التي حظيت بها شركتنا وخبرتنا في مجال التشطيبات الداخلية.\n\nويمثل العمل مع عميل بمكانة واجهة للتطوير محطة مهمة في مسيرتنا.',
     },
-    detailsNote: pendingProjectDetails,
-    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
-    contentStatus: 'source-supplied',
-    reviewNotes: ['Client, scope, location, dates and duration require client confirmation.'],
-    pendingMedia: false,
-    images: projectMedia['wajha-office'],
+    specifications: {
+      // Arabic company name is a provisional translation pending official confirmation.
+      client: { en: 'Wajha Development Offices', ar: 'مكاتب واجهة للتطوير' },
+      scope: { en: 'Full finishing', ar: 'تشطيب كامل' },
+      location: { en: 'Soma Bay – Red Sea', ar: 'سوما باي – البحر الأحمر' },
+      projectDuration: { en: '2 weeks', ar: 'أسبوعان' },
+    },
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['wajha-office'],
   },
   {
     id: 'modern-business-innovator', slug: 'modern-business-innovator', title: { en: 'Modern Business Innovator', ar: 'مودرن بيزنس إنوفيتور' }, category: 'Retail Fit-Out',
@@ -260,9 +279,18 @@ export const projects: readonly ProjectRecord[] = [
   {
     id: 'la-vista-villa', slug: 'la-vista-villa', title: { en: 'La Vista Villa', ar: 'فيلا لا فيستا' }, category: 'Residential Fit-Out',
     inboxFolder: 'public/assets/projects/portfolio/La Vista Villa/', historicalBackground: null,
-    sourceOverview: '', publicOverview: null, detailsNote: null, publishWithMediaOnly: true,
-    specifications: { client: null, scope: null, location: null, projectDuration: null, bua: null, year: null },
-    contentStatus: 'awaiting-project-details', reviewNotes: ['Description, client, scope, location, dates and duration require client confirmation.'], pendingMedia: false, images: projectMedia['la-vista-villa'],
+    sourceOverview: 'SUMMIT Construction was selected to oversee the finishing and architectural repurposing of a premium villa at La Vista.\n\nIn collaboration with Rasha Mahmoud—a designer from one of the top interior design firms—the project involved transforming the villa into a premier modern residence. We utilized the finest materials available, ensuring a contemporary aesthetic that aligns with modern trends.\n\nWe take great pride in this successful partnership.',
+    publicOverview: {
+      en: 'SUMMIT Construction was selected to oversee the finishing and architectural repurposing of a premium villa at La Vista.\n\nIn collaboration with Rasha Mahmoud—a designer from one of the leading interior design firms—the project transformed the villa into a premier modern residence. We used the finest materials available, ensuring a contemporary aesthetic in step with modern trends.\n\nWe take great pride in this successful partnership.',
+      ar: 'وقع الاختيار على سوميت للإنشاءات للإشراف على أعمال التشطيب وإعادة التوظيف المعماري لفيلا فاخرة في لا فيستا.\n\nوبالتعاون مع رشا محمود من إحدى كبرى شركات التصميم الداخلي، تحولت الفيلا من خلال هذا المشروع إلى مسكن عصري راقٍ. واستخدمنا أجود الخامات المتاحة، بما يضمن طابعًا معاصرًا يواكب أحدث الاتجاهات.\n\nونعتز كثيرًا بهذه الشراكة الناجحة.',
+    },
+    specifications: {
+      client: { en: 'Private Owner', ar: 'مالك خاص' },
+      scope: { en: 'Full finishing', ar: 'تشطيب كامل' },
+      location: { en: 'La Vista', ar: 'لا فيستا' },
+      projectDuration: { en: '10 months', ar: '10 أشهر' },
+    },
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['la-vista-villa'],
   },
   {
     id: 'lakeview-residence', slug: 'lakeview-residence', title: { en: 'Lakeview Residence', ar: 'ليك فيو ريزيدنس' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/lakeview-residence/', historicalBackground: null,

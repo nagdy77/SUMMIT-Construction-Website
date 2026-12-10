@@ -21,7 +21,7 @@ export function MaterialStudy() {
         clipPath: 'polygon(0 0,85% 0,65% 100%,0 100%)',
         duration: 1.2,
         ease: 'power3.out',
-        scrollTrigger: { trigger: root, start: 'top 80%', once: true },
+        scrollTrigger: { trigger: root, start: 'top 80%' },
       })
     })
     media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {

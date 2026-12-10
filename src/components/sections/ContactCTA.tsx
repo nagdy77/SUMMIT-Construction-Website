@@ -31,7 +31,7 @@ export function ContactCTA() {
           duration: 0.8,
           stagger: 0.08,
           ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 78%', once: true },
+          scrollTrigger: { trigger: section, start: 'top 78%' },
         })
 
         if (image) {
@@ -43,7 +43,7 @@ export function ContactCTA() {
               scale: 1,
               duration: 1.25,
               ease: 'power3.inOut',
-              scrollTrigger: { trigger: section, start: 'top 78%', once: true },
+              scrollTrigger: { trigger: section, start: 'top 78%' },
             },
           )
         }

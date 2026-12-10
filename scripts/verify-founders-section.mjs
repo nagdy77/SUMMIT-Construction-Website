@@ -177,6 +177,7 @@ try {
             translationStatus: section.querySelector('.founders-translation-status')?.textContent.trim() || '',
             previousSectionClass: section.previousElementSibling?.className || '',
             nextSectionClass: section.nextElementSibling?.className || '',
+            followingSectionClass: section.nextElementSibling?.nextElementSibling?.className || '',
             failedImages: [...document.images].filter((item) => item.complete && item.naturalWidth === 0).map((item) => item.src),
           }
         })()`)
@@ -189,18 +190,21 @@ try {
         assert.equal(metrics.heading, expected[locale].heading)
         assert.equal(metrics.labelledBy, 'founders-heading')
         assert.equal(metrics.alt, expected[locale].alt)
-        assert.match(metrics.imagePath, /\/assets\/about\/founders\/founders-(960|1536)\.webp$/)
+        assert.match(metrics.imagePath, /\/assets\/about\/founders\/founders-(480|720|960|1448)\.webp$/)
+        const selectedWidth = Number(metrics.imagePath.match(/-(\d+)\.webp$/)[1])
+        assert.ok(selectedWidth >= Math.floor(metrics.imageWidth), `Portrait source (${selectedWidth}px) must not be upscaled to ${Math.round(metrics.imageWidth)}px`)
         assert.equal(metrics.headingParts, 2)
         assert.equal(metrics.headingTextAlign, 'center')
         assert.equal(metrics.headingAbovePortrait, true)
         assert.equal(metrics.hasImageOverlayTitle, false)
         assert.equal(metrics.objectFit, 'contain')
-        assert.ok(Math.abs((metrics.imageWidth / metrics.imageHeight) - 1.5) < 0.01, 'Portrait must preserve its 3:2 aspect ratio')
-        assert.ok(Math.abs((metrics.naturalWidth / metrics.naturalHeight) - 1.5) < 0.01, `Selected WebP must preserve its source ratio (${metrics.naturalWidth}x${metrics.naturalHeight})`)
+        assert.ok(Math.abs((metrics.imageWidth / metrics.imageHeight) - (4 / 3)) < 0.01, 'Portrait must preserve the 4:3 aspect ratio of the supplied 1448x1086 original')
+        assert.ok(Math.abs((metrics.naturalWidth / metrics.naturalHeight) - (4 / 3)) < 0.01, `Selected WebP must preserve its source ratio (${metrics.naturalWidth}x${metrics.naturalHeight})`)
         assert.deepEqual(metrics.quotes.map(({ name, quote }) => [name, quote]), expected[locale].founders)
         assert.equal(metrics.translationStatus, expected[locale].translationStatus)
         assert.match(metrics.previousSectionClass, /inner-hero/)
-        assert.match(metrics.nextSectionClass, /company-facts/)
+        assert.match(metrics.nextSectionClass, /org-structure/)
+        assert.match(metrics.followingSectionClass, /company-facts/)
         assert.deepEqual(metrics.failedImages, [])
         if (width === 390) assert.ok(metrics.quotes.every((quote) => quote.top > metrics.imageTop + metrics.imageHeight), 'Mobile quotes must stack below the complete portrait')
         if (locale === 'ar') assert.ok(metrics.quotes.every((quote) => quote.font.includes('IBM Plex Sans Arabic')), 'Arabic quotations must use IBM Plex Sans Arabic')

@@ -13,6 +13,7 @@ const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, mil
 let assetAssertions = 0
 for (const [file, expectedWidth, expectedHeight] of [
   ['public/assets/about/founders/founders-480.webp', 480, 360],
+  ['public/assets/about/founders/founders-720.webp', 720, 540],
   ['public/assets/about/founders/founders-960.webp', 960, 720],
   ['public/assets/about/founders/founders-1448.webp', 1448, 1086],
 ]) {
@@ -148,6 +149,7 @@ try {
             theme: document.documentElement.dataset.theme,
             imagePath: new URL(image.currentSrc || image.src).pathname,
             imageAlt: image.alt,
+            imageLayoutWidth: image.offsetWidth,
             objectFit: getComputedStyle(image).objectFit,
             frameRatio: frame.getBoundingClientRect().width / frame.getBoundingClientRect().height,
             foundersHeading: foundersHeadingTitle.getAttribute('aria-label'),
@@ -157,6 +159,7 @@ try {
             hasFoundersImageOverlay: Boolean(frame.querySelector('.founders-image-title')),
             markPath: new URL(markImage.currentSrc || markImage.src).pathname,
             markAlt: markImage.alt,
+            markLayoutWidth: markImage.offsetWidth,
             markOpacity: Number(getComputedStyle(mark).opacity),
             markFilter: getComputedStyle(mark).filter,
             markNaturalSize: [markImage.naturalWidth, markImage.naturalHeight],
@@ -175,7 +178,9 @@ try {
         assert.equal(metrics.lang, locale)
         assert.equal(metrics.dir, locale === 'ar' ? 'rtl' : 'ltr')
         assert.equal(metrics.theme, theme)
-        assert.match(metrics.imagePath, /\/assets\/about\/founders\/founders-(480|960|1448)\.webp$/)
+        assert.match(metrics.imagePath, /\/assets\/about\/founders\/founders-(480|720|960|1448)\.webp$/)
+        // 2% allowance: the desktop frame is 730px while its sizes hint deliberately selects the 720px file.
+        assert.ok(Number(metrics.imagePath.match(/-(\d+)\.webp$/)[1]) >= metrics.imageLayoutWidth * 0.98, `Portrait source ${metrics.imagePath} must not be upscaled to ${metrics.imageLayoutWidth}px`)
         assert.ok(metrics.imageAlt.includes(locale === 'en' ? 'Ahmed Elesawy' : 'أحمد العيسوي'))
         assert.equal(metrics.objectFit, 'contain')
         assert.ok(Math.abs(metrics.frameRatio - (4 / 3)) < 0.015, 'Executive frame must preserve the portrait ratio')
@@ -184,7 +189,9 @@ try {
         assert.equal(metrics.foundersHeadingTextAlign, 'center')
         assert.equal(metrics.foundersHeadingAboveImage, true)
         assert.equal(metrics.hasFoundersImageOverlay, false)
-        assert.match(metrics.markPath, /\/assets\/brand\/summit-mountain-symbol-(160|320)\.webp$/)
+        assert.match(metrics.markPath, /\/assets\/brand\/summit-mountain-symbol-(96|128|160|320)\.webp$/)
+        // The mark is a faint decorative watermark; browsers may pick the 160px file for its 168px maximum.
+        assert.ok(Number(metrics.markPath.match(/-(\d+)\.webp$/)[1]) >= metrics.markLayoutWidth * 0.95, `Mark source ${metrics.markPath} must not be upscaled to ${metrics.markLayoutWidth}px`)
         assert.equal(metrics.markAlt, '')
         assert.ok(metrics.markNaturalSize[0] > 0 && metrics.markNaturalSize[1] > 0)
         assert.ok(Math.abs(metrics.markNaturalSize[0] / metrics.markNaturalSize[1] - 480 / 388) < 0.04, `Unexpected responsive mark dimensions: ${metrics.markNaturalSize.join('x')}`)
@@ -198,7 +205,7 @@ try {
         assert.ok(metrics.serviceMarkAlts.every((item) => item === ''))
         assert.equal(metrics.serviceHandmadeSvgCount, 0)
         assert.deepEqual(metrics.failedImages, [])
-        assertions += 22
+        assertions += 24
       }
     }
   }

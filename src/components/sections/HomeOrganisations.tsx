@@ -2,6 +2,7 @@ import { useLocale } from '../../content/site'
 import { allOrganisations } from '../../data/organisations'
 import { OrganisationCarousel } from '../ui/OrganisationCarousel'
 import { Container } from '../ui/Container'
+import { SpecialPartnerFeature } from './SpecialPartnerFeature'
 
 export function HomeOrganisations() {
   const locale = useLocale()
@@ -15,11 +16,14 @@ export function HomeOrganisations() {
         <span aria-hidden="true" />
       </header>
     </Container>
-    <OrganisationCarousel
-      organisations={allOrganisations}
-      locale={locale}
-      label={locale === 'en' ? 'SUMMIT clients and partners logos' : 'شعارات عملاء وشركاء سوميت'}
-      variant="home"
-    />
+    <div className="organisation-showcase">
+      <SpecialPartnerFeature locale={locale} placement="home" />
+      <OrganisationCarousel
+        organisations={allOrganisations}
+        locale={locale}
+        label={locale === 'en' ? 'SUMMIT clients and partners logos' : 'شعارات عملاء وشركاء سوميت'}
+        variant="home"
+      />
+    </div>
   </section>
 }

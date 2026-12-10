@@ -212,6 +212,7 @@ function ProjectGallery({ project, locale }: { project: PortfolioProject; locale
     src: image.src,
     srcSet: image.srcSet,
     alt: image.alt[locale],
+    badge: image.rendering ? (locale === 'en' ? 'Architectural rendering' : 'تصور معماري') : undefined,
     width: image.width,
     height: image.height,
     fit: image.fit,

@@ -161,7 +161,7 @@ export function FeaturedProjects() {
         duration: 0.9,
         stagger: 0.09,
         ease: 'power3.out',
-        scrollTrigger: { trigger: intro, start: 'top 80%', once: true },
+        scrollTrigger: { trigger: intro, start: 'top 80%' },
       })
 
       gsap.from(navigation, {
@@ -169,7 +169,7 @@ export function FeaturedProjects() {
         x: locale === 'ar' ? 28 : -28,
         duration: 0.9,
         ease: 'power3.out',
-        scrollTrigger: { trigger: navigation, start: 'top 82%', once: true },
+        scrollTrigger: { trigger: navigation, start: 'top 82%' },
       })
 
       gsap.from(gallery, {
@@ -177,7 +177,7 @@ export function FeaturedProjects() {
         clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)',
         duration: 1.25,
         ease: 'power4.inOut',
-        scrollTrigger: { trigger: gallery, start: 'top 82%', once: true },
+        scrollTrigger: { trigger: gallery, start: 'top 82%' },
       })
     }, section)
 

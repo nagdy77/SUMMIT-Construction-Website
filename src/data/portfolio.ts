@@ -8,6 +8,7 @@ export type PortfolioImage = {
   src: string
   srcSet?: string
   alt: Record<Locale, string>
+  rendering?: boolean
   fit?: 'cover' | 'contain'
   position?: string
   width?: number
@@ -137,14 +138,44 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'نفذت سوميت أعمال التشطيبات المتكاملة لمشروع سكني في ليك فيو ريزيدنس بالتجمع الخامس في القاهرة الجديدة.',
     },
   },
+  'down-town-1': {
+    title: {
+      en: 'Downtown 1 Mall Suspended Ceilings | SUMMIT Construction',
+      ar: 'الأسقف المعلقة في داون تاون 1 مول | سوميت للإنشاءات',
+    },
+    description: {
+      en: 'SUMMIT was awarded the suspended ceiling works at Downtown 1 Mall in the New Administrative Capital’s commercial district for El Mohandas Construction.',
+      ar: 'أُسندت إلى سوميت أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة لصالح المهندس للإنشاءات.',
+    },
+  },
+  'soma-bay': {
+    title: {
+      en: 'Soma Bay Integrated Construction Works | SUMMIT',
+      ar: 'أعمال إنشائية متكاملة في سوما باي | سوميت',
+    },
+    description: {
+      en: 'SUMMIT was selected to execute concrete, building, plastering and painting works at Soma Bay on the Red Sea for CSCEC International.',
+      ar: 'وقع الاختيار على سوميت لتنفيذ الأعمال الخرسانية وأعمال البناء والمحارة والدهانات في سوما باي على البحر الأحمر لصالح CSCEC الدولية.',
+    },
+  },
+  'wajha-office': {
+    title: {
+      en: 'Wajha Development Head Office Fit-Out | SUMMIT',
+      ar: 'تشطيب المقر الرئيسي لشركة واجهة للتطوير | سوميت',
+    },
+    description: {
+      en: 'SUMMIT Construction was entrusted with the full finishing of the Wajha Development Head Office at Soma Bay on the Red Sea, over a two-week duration.',
+      ar: 'كُلّفت سوميت للإنشاءات بالتشطيب الكامل للمقر الرئيسي لشركة واجهة للتطوير في سوما باي على البحر الأحمر، خلال مدة تنفيذ أسبوعين.',
+    },
+  },
   'la-vista-villa': {
     title: {
       en: 'La Vista Villa Residential Fit-Out | SUMMIT Construction',
       ar: 'فيلا لا فيستا | التشطيبات السكنية | سوميت',
     },
     description: {
-      en: 'Explore the La Vista Villa gallery in SUMMIT Construction’s Residential Fit-Out portfolio.',
-      ar: 'استكشف معرض فيلا لا فيستا ضمن مشروعات التشطيبات السكنية لدى سوميت للإنشاءات.',
+      en: 'SUMMIT was selected to oversee the finishing and architectural repurposing of a premium villa at La Vista, in collaboration with Rasha Mahmoud.',
+      ar: 'وقع الاختيار على سوميت للإشراف على التشطيب وإعادة التوظيف المعماري لفيلا فاخرة في لا فيستا، بالتعاون مع رشا محمود.',
     },
   },
   'modern-business-innovator': {
@@ -204,6 +235,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     src: image.src,
     srcSet: image.srcSet,
     alt: { en: image.alt, ar: image.altAr ?? image.alt },
+    rendering: image.rendering,
     fit: image.fit,
     position: image.position,
     width: image.width,

@@ -8,8 +8,9 @@ const locales = ['en', 'ar']
 const pages = ['about', 'services', 'projects', 'clients', 'contact', 'privacy']
 const services = ['construction', 'restoration', 'renovation', 'fit-out']
 const projects = [
-  'mohamed-ali-palace', 'ministries-district', 'lakeview-residence', 'beit-al-razzaz', 'marvel', 'oriana-cfc',
-  'stream-3', 'safi-al-din-gawhar', 'mountain-view', 'new-capital-downtown-mall', 'wajha-office',
+  'mohamed-ali-palace', 'st-andrews-church', 'beit-al-razzaz', 'new-capital-administrations-district', 'oriana-cairo-festival-city', 'alto',
+  'lakeview-residence', 'marvel', 'bcbg', 'bsb', 'desigual', 'marina-rinaldi', 'sky-offices', 'voda', 'stream-3', 'safi-al-din-gowhar',
+  'down-town-1', 'soma-bay', 'la-vista-villa', 'modern-business-innovator', 'wajha-office',
 ]
 const routes = locales.flatMap((locale) => [
   `/${locale}/`, ...pages.map((page) => `/${locale}/${page}/`),
@@ -24,7 +25,7 @@ for (const route of routes) {
   assert.match(html, new RegExp(`<html lang="${route.startsWith('/ar/') ? 'ar' : 'en'}" dir="${route.startsWith('/ar/') ? 'rtl' : 'ltr'}"`), `${route} must set locale and direction`)
   assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/s, `${route} must have a description`)
   assert.ok(!html.includes('<div class="summit-boot-shell"'), `${route} must not require JavaScript to reveal its content`)
-  const languageLink = html.match(/class="language-switch"[^>]*href="([^"]+)"/)
+  const languageLink = html.match(/class="language-switch(?:\s[^"]*)?"[^>]*href="([^"]+)"/)
   assert.ok(languageLink, `${route} must expose language switching`)
   const alternateRoute = route.startsWith('/en/') ? route.replace('/en/', '/ar/') : route.replace('/ar/', '/en/')
   assert.ok(languageLink[1].endsWith(alternateRoute), `${route} language switch must preserve the page path`)
@@ -41,15 +42,20 @@ for (const route of ['/en/projects/', '/ar/projects/']) {
   for (const slug of projects) assert.match(html, new RegExp(`/projects/${slug}/`), `${route} links to ${slug}`)
 }
 
-for (const slug of projects) {
+// Every gallery page must publish exactly the photographs recorded in the media manifest.
+// Beit Al-Razzaz is a bespoke before/after case study without a single gallery counter.
+const media = JSON.parse(await readFile(path.resolve('public/assets/projects/portfolio/media-manifest.json'), 'utf8')).projects
+assert.deepEqual(Object.keys(media).sort(), [...projects].sort(), 'the route list must cover every project with published media')
+for (const slug of projects.filter((item) => item !== 'beit-al-razzaz')) {
   for (const locale of locales) {
     const html = await readFile(path.join(dist, locale, 'projects', slug, 'index.html'), 'utf8')
-    const count = (html.match(/<figure/g) ?? []).length
-    assert.ok(count <= 5, `/${locale}/projects/${slug}/ keeps no more than five project photos`)
+    const counter = html.match(/class="gallery-count">[^<]*(?:<!-- -->\s*)*<b>(\d+)<\/b>/)
+    assert.ok(counter, `/${locale}/projects/${slug}/ must show its gallery photo count`)
+    assert.equal(Number(counter[1]), media[slug].images.length, `/${locale}/projects/${slug}/ must publish every manifest photo`)
   }
 }
 
 await assert.rejects(access(path.join(dist, 'assets/downloads/summit-company-profile.pdf')), 'the company profile PDF must not be publicly served')
 await access(path.resolve('SUMMIT Profile new 2025 final (1).pdf'))
-console.log(`Verified ${routes.length} localized static routes${previewBase ? ' over HTTP' : ''}, all 11 public-working projects, gallery limits, public PDF removal, and preservation of the internal profile source.`)
+console.log(`Verified ${routes.length} localized static routes${previewBase ? ' over HTTP' : ''}, all ${projects.length} published projects, exact gallery photo counts, public PDF removal, and preservation of the internal profile source.`)
 

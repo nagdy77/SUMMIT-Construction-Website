@@ -123,14 +123,14 @@ try {
     const mobile = width < 768
     await navigate(`/${locale}/`, width, height, mobile)
     await setTheme('dark')
-    await evaluate("document.querySelector('.home-special-partner').scrollIntoView({ block: 'center' }); true")
-    await waitFor("document.querySelector('.home-special-partner img').complete && document.querySelector('.home-special-partner img').naturalWidth > 0")
+    await evaluate("document.querySelector('.special-partner--home').scrollIntoView({ block: 'center' }); true")
+    await waitFor("document.querySelector('.special-partner--home img').complete && document.querySelector('.special-partner--home img').naturalWidth > 0")
     const page = await evaluate(`(() => {
       const main = document.querySelector('main')
       const hero = main.querySelector('.cinematic-hero')
       const statistics = main.querySelector('.company-statistics')
       const organisations = main.querySelector('.home-organisations')
-      const specialPartner = main.querySelector('.home-special-partner')
+      const specialPartner = main.querySelector('.special-partner--home')
       const founders = main.querySelector('.about-section')
       const originalCards = organisations.querySelectorAll('.client-logo-set:not([aria-hidden="true"]) .client-logo-card')
       const pattern = getComputedStyle(statistics, '::after')
@@ -139,9 +139,9 @@ try {
         dir: document.documentElement.dir,
         ordered: hero.compareDocumentPosition(statistics) & Node.DOCUMENT_POSITION_FOLLOWING
           && statistics.compareDocumentPosition(organisations) & Node.DOCUMENT_POSITION_FOLLOWING
-          && organisations.compareDocumentPosition(specialPartner) & Node.DOCUMENT_POSITION_FOLLOWING
+          && organisations.contains(specialPartner)
           && specialPartner.compareDocumentPosition(founders) & Node.DOCUMENT_POSITION_FOLLOWING,
-        specialPartnerLabel: specialPartner.querySelector('.special-partner-feature__copy p')?.textContent.trim(),
+        specialPartnerLabel: specialPartner.querySelector('.special-partner__title h3')?.textContent.trim(),
         specialPartnerLogoReady: specialPartner.querySelector('img')?.complete && specialPartner.querySelector('img')?.naturalWidth > 0,
         originalCards: originalCards.length,
         duplicateCards: organisations.querySelectorAll('.client-logo-set[aria-hidden="true"] .client-logo-card').length,

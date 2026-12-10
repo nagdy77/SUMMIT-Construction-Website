@@ -90,7 +90,6 @@ export function Services() {
           scrollTrigger: {
             trigger: intro,
             start: 'top 78%',
-            once: true,
           },
         })
       }
@@ -108,7 +107,6 @@ export function Services() {
             scrollTrigger: {
               trigger: panel,
               start: 'top 84%',
-              once: true,
             },
           })
           .from(reveal, { yPercent: 101, duration: 1.2, ease: 'power4.inOut' })

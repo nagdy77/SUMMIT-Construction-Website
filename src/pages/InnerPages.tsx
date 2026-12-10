@@ -15,6 +15,7 @@ import { portfolioProjects, type ProjectCategory } from '../data/portfolio'
 import { clientOrganisations, partnerOrganisations } from '../data/organisations'
 import { OrganisationCarousel, OrganisationGrid } from '../components/ui/OrganisationCarousel'
 import { SpecialPartnerFeature } from '../components/sections/SpecialPartnerFeature'
+import { OrganisationStructure } from '../components/sections/OrganisationStructure'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -259,6 +260,7 @@ export function AboutPage() {
         ))}
       </div>
     </section>
+    <OrganisationStructure locale={locale} />
     <dl className="company-facts" data-reveal>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     <section className="editorial-photo-strip" aria-label={isEnglish ? 'SUMMIT project workmanship' : 'أعمال من مشروعات سوميت'}>
       <figure className="editorial-photo-strip__portrait" data-image-reveal><EditorialImageView image={images.workmanship} sizes="(max-width: 760px) 72vw, 34vw" /><figcaption><span>01</span>{isEnglish ? 'Workmanship / authentic project record' : 'الحرفية / توثيق أصلي للمشروع'}</figcaption></figure>
@@ -342,7 +344,6 @@ export function ClientsPage() {
   return <PageFrame><section ref={root} className="inner-page clients-editorial"><Container>
     <header className="clients-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{copy.pages.clients.eyebrow}</p><h1>{copy.pages.clients.title}</h1><p>{copy.pages.clients.body}</p></header>
     <p className="profile-source-note" data-reveal>{locale === 'en' ? 'Confirmed organisations, presented with the latest logo files supplied by SUMMIT.' : 'الجهات المؤكدة معروضة باستخدام أحدث ملفات الشعارات المقدمة من سوميت.'}</p>
-    <SpecialPartnerFeature locale={locale} placement="page" />
     <div className="client-logo-groups">
       <section className="client-logo-group" aria-labelledby="clients-category-heading" data-reveal>
         <header className="client-logo-group-heading">
@@ -363,7 +364,10 @@ export function ClientsPage() {
           <h2 id="partners-category-heading">{locale === 'en' ? 'Partners' : 'الشركاء'}</h2>
           <p>{locale === 'en' ? 'Confirmed partner organisations.' : 'الجهات المصنفة كشركاء.'}</p>
         </header>
-        <OrganisationGrid organisations={partnerOrganisations} locale={locale} />
+        <div className="partner-showcase">
+          <SpecialPartnerFeature locale={locale} placement="page" />
+          <OrganisationGrid organisations={partnerOrganisations} locale={locale} />
+        </div>
       </section>
     </div>
     <InnerCta title={locale === 'en' ? 'Explore selected SUMMIT projects.' : 'استكشف مشروعات مختارة لسوميت.'} href={routePath(locale, 'projects')} label={copy.nav.projects} />

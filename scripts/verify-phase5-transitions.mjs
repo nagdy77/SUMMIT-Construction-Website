@@ -231,52 +231,47 @@ async function heroAndGallerySequence(client, result) {
 
 async function gallerySequence(client, result) {
   await armGallery(client)
-  const projectIds = ['mohamed-ali-palace', 'ministries-district', 'lakeview-residence']
+  const projectIds = ['mohamed-ali-palace', 'oriana-cairo-festival-city', 'marvel']
   result.galleryPhotographs = []
   for (const [projectIndex, projectId] of projectIds.entries()) {
     await click(client, `[data-projects-navigation] button:nth-child(${projectIndex + 1})`)
     await waitGallery(client, projectId, 0)
     for (let image = 0; image < 3; image += 1) {
-      const labels = [
-        ['marble hall', 'palace entrance', 'ornate interior'],
-        ['main facade', 'facade works', 'site overview'],
-        ['kitchen detail', 'bathroom finish', 'interior joinery'],
-      ]
-      await click(client, `[aria-label="Show ${labels[projectIndex][image]}"]`)
+      await click(client, `.featured-project-thumbnails button:nth-child(${image + 1})`)
       await waitGallery(client, projectId, image)
       const state = await client.evaluate(galleryStateExpression)
       assert.equal(state.selection, `${projectIndex}:${image}`, 'Gallery data and visible layer disagree')
-      if (projectIndex === 2 && image > 0) assert.equal(state.fit, 'contain', 'Lakeview portrait was cropped')
+      if (projectIndex === 2 && image > 0) assert.equal(state.fit, 'contain', 'Marvel portrait was cropped')
       result.galleryPhotographs.push({ project: projectId, image: image + 1, fit: state.fit })
     }
   }
-  await click(client, '[aria-label="Show next photograph of Lakeview Residence"]')
-  await waitGallery(client, 'lakeview-residence', 0)
-  await click(client, '[aria-label="Show previous photograph of Lakeview Residence"]')
-  await waitGallery(client, 'lakeview-residence', 2)
-  await client.evaluate(`(async () => { for (let count = 0; count < 7; count++) { document.querySelector('[aria-label="Show next photograph of Lakeview Residence"]').click(); await new Promise(resolve => setTimeout(resolve, 26)); } })()`)
-  await waitGallery(client, 'lakeview-residence', 0)
+  await click(client, '[aria-label="Show next photograph of Marvel"]')
+  await waitGallery(client, 'marvel', 0)
+  await click(client, '[aria-label="Show previous photograph of Marvel"]')
+  await waitGallery(client, 'marvel', 2)
+  await client.evaluate(`(async () => { for (let count = 0; count < 7; count++) { document.querySelector('[aria-label="Show next photograph of Marvel"]').click(); await new Promise(resolve => setTimeout(resolve, 26)); } })()`)
+  await waitGallery(client, 'marvel', 0)
   result.galleryRapidClicks = 7
   await client.evaluate(`document.querySelector('[data-projects-gallery]').focus()`)
   await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
   await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
-  await waitGallery(client, 'lakeview-residence', 1)
+  await waitGallery(client, 'marvel', 1)
   result.galleryKeyboardNavigation = true
   await click(client, '[data-projects-navigation] button:nth-child(1)')
   await client.evaluate(`document.querySelector('[data-projects-navigation] button:nth-child(2)').click(); document.querySelector('[data-projects-navigation] button:nth-child(3)').click()`)
-  await waitGallery(client, 'lakeview-residence', 0)
+  await waitGallery(client, 'marvel', 0)
   result.rapidProjectSelection = true
 
-  await click(client, '[aria-label="Show bathroom finish"]')
+  await click(client, '.featured-project-thumbnails button:nth-child(2)')
   await waitFor(client, `document.querySelector('[data-projects-gallery]').dataset.galleryState === 'transitioning'`, 'gallery motion before preference change')
   await setMotion(client, 'reduce')
-  await waitGallery(client, 'lakeview-residence', 1)
+  await waitGallery(client, 'marvel', 1)
   assert.equal(await client.evaluate(`document.querySelector('[aria-label="Autoplay disabled by reduced motion preference"]')?.disabled`), true)
   result.reducedMotionAfterLoading = true
   result.reducedMotionDuringGalleryAnimation = true
   await setMotion(client, 'no-preference')
-  await click(client, '[aria-label="Show interior joinery"]')
-  await waitGallery(client, 'lakeview-residence', 2)
+  await click(client, '.featured-project-thumbnails button:nth-child(3)')
+  await waitGallery(client, 'marvel', 2)
   result.restoredMotion = true
 }
 
@@ -306,7 +301,7 @@ async function requestScenario(client, result, scenario) {
         await click(client, '[aria-label="Show next slide"]')
         await waitHero(client, 1)
       }
-    } else await waitGallery(client, 'ministries-district', 0)
+    } else await waitGallery(client, 'oriana-cairo-festival-city', 0)
     result.delayedImageRecovered = true
   } else {
     if (scenario.section === 'hero') {
@@ -318,7 +313,7 @@ async function requestScenario(client, result, scenario) {
       await waitFor(client, `document.querySelector('#projects [role="status"]').textContent.includes('could not')`, 'failed gallery target announced')
       assert.equal((await client.evaluate(galleryStateExpression)).project, 'mohamed-ali-palace')
       await click(client, '[data-projects-navigation] button:nth-child(3)')
-      await waitGallery(client, 'lakeview-residence', 0)
+      await waitGallery(client, 'marvel', 0)
     }
     result.failedTargetRetainedOutgoing = true
     result.recoveryNavigationPassed = true
@@ -449,9 +444,9 @@ const scenarios = [
   { name: 'mobile-hero-slow-image', mobile: true, section: 'hero', mode: 'slow', pattern: 'hero-construction' },
   { name: 'mobile-hero-failed-image', mobile: true, section: 'hero', mode: 'failed', pattern: 'hero-construction' },
   { name: 'mobile-hero-reduced-motion-during-load', mobile: true, section: 'hero', mode: 'slow', pattern: 'hero-construction', motionDuringLoad: true },
-  { name: 'mobile-gallery-slow-image', mobile: true, section: 'gallery', mode: 'slow', pattern: '/featured/ministries-district/ministries-district-main-facade.webp' },
-  { name: 'mobile-gallery-failed-image', mobile: true, section: 'gallery', mode: 'failed', pattern: '/featured/ministries-district/ministries-district-main-facade.webp' },
-  { name: 'mobile-gallery-reduced-motion-during-load', mobile: true, section: 'gallery', mode: 'slow', pattern: '/featured/ministries-district/ministries-district-main-facade.webp', motionDuringLoad: true },
+  { name: 'mobile-gallery-slow-image', mobile: true, section: 'gallery', mode: 'slow', pattern: '/portfolio/oriana-cairo-festival-city/01-' },
+  { name: 'mobile-gallery-failed-image', mobile: true, section: 'gallery', mode: 'failed', pattern: '/portfolio/oriana-cairo-festival-city/01-' },
+  { name: 'mobile-gallery-reduced-motion-during-load', mobile: true, section: 'gallery', mode: 'slow', pattern: '/portfolio/oriana-cairo-festival-city/01-', motionDuringLoad: true },
 ]
 const results = []
 for (const scenario of scenarios.filter((candidate) => !filter || candidate.name.includes(filter))) {

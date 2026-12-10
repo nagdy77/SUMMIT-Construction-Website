@@ -1,4 +1,4 @@
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -9,6 +9,9 @@ const outputRoot = path.join(root, 'public', 'assets', 'projects', 'portfolio')
 const categorySourceRoot = path.join(root, 'public', 'assets', 'projects', 'categories')
 const categoryOutputRoot = path.join(categorySourceRoot, 'optimized')
 const generatedDataPath = path.join(root, 'src', 'data', 'project-media.generated.ts')
+const manifestPath = path.join(outputRoot, 'media-manifest.json')
+// --only=<slug> rebuilds one gallery and leaves every other project's derivatives untouched.
+const onlySlug = process.argv.find((argument) => argument.startsWith('--only='))?.slice('--only='.length)
 const validExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.avif', '.heic', '.heif'])
 const compactVariantProjects = new Set([
   'mohamed-ali-palace',
@@ -224,25 +227,25 @@ const projectDefinitions = [
     }),
   },
   {
-    category: 'construction', slug: 'down-town-1', title: 'Down Town 1', sourceFolder: 'DownTown 1',
+    category: 'construction', slug: 'down-town-1', title: 'Downtown 1 Mall', sourceFolder: 'DownTown 1',
     files: [
-      { filename: 'Cover-Image.png', alt: 'Architectural rendering selected as the Down Town 1 project cover', altAr: 'التصميم المعماري المختار غلافًا لمشروع داون تاون 1' },
-      { filename: 'Sunlit Concrete Atrium Under Construction.png', alt: 'Sunlit concrete atrium under construction at Down Town 1', altAr: 'فناء خرساني مضاء طبيعيًا قيد الإنشاء في داون تاون 1' },
-      { filename: 'Precision Above_ Summit Construction Crew.png', alt: 'SUMMIT crew members working beneath building services at Down Town 1', altAr: 'فريق سوميت يعمل أسفل تمديدات المبنى في داون تاون 1' },
-      { filename: 'Warm Construction Corridor with Scaffolding.png', alt: 'Interior construction corridor with scaffolding at Down Town 1', altAr: 'ممر إنشاءات داخلي به سقالات في داون تاون 1' },
-      { filename: 'Sunlit Scaffold Interior in Renovation.png', alt: 'Sunlit interior scaffolding at the Down Town 1 project', altAr: 'سقالات داخلية مضاءة طبيعيًا في مشروع داون تاون 1' },
-      { filename: '1000125144.jpg.jpeg', alt: 'Overhead building services installation at Down Town 1', altAr: 'تركيبات خدمات المبنى العلوية في داون تاون 1' },
-      { filename: '1000125155.jpg.jpeg', alt: 'Building services work in progress at Down Town 1', altAr: 'أعمال خدمات المبنى قيد التنفيذ في داون تاون 1' },
-      { filename: '1000125157.jpg.jpeg', alt: 'Site team inspecting overhead services at Down Town 1', altAr: 'فريق الموقع يعاين الخدمات العلوية في داون تاون 1' },
-      { filename: '1000125163.jpg.jpeg', alt: 'Interior construction progress at Down Town 1', altAr: 'تقدم أعمال الإنشاءات الداخلية في داون تاون 1' },
-      { filename: '1000125166.jpg.jpeg', alt: 'Installation work along an interior passage at Down Town 1', altAr: 'أعمال التركيبات داخل ممر في داون تاون 1' },
-      { filename: '1000139570.jpg.jpeg', alt: 'Overhead service routes during construction at Down Town 1', altAr: 'مسارات الخدمات العلوية أثناء الإنشاء في داون تاون 1' },
-      { filename: '1000139606.jpg.jpeg', alt: 'Interior construction corridor and scaffolding at Down Town 1', altAr: 'ممر إنشاءات داخلي وسقالات في داون تاون 1' },
-      { filename: '1000139608.jpg.jpeg', alt: 'Construction work in progress at Down Town 1', altAr: 'أعمال الإنشاءات قيد التنفيذ في داون تاون 1' },
-      { filename: '1000139609.jpg.jpeg', alt: 'Interior services installation at Down Town 1', altAr: 'تركيبات الخدمات الداخلية في داون تاون 1' },
-      { filename: '1000142814.jpg.jpeg', alt: 'Interior fit-out progress at Down Town 1', altAr: 'تقدم أعمال التشطيبات الداخلية في داون تاون 1' },
-      { filename: '1000142816.jpg.jpeg', alt: 'Interior construction detail at Down Town 1', altAr: 'تفاصيل الإنشاءات الداخلية في داون تاون 1' },
-      { filename: '1000295507.jpg.jpeg', alt: 'SUMMIT site work at Down Town 1', altAr: 'أعمال سوميت في موقع داون تاون 1' },
+      { filename: 'Cover-Image.png', alt: 'Architectural rendering selected as the Downtown 1 Mall project cover', altAr: 'التصميم المعماري المختار غلافًا لمشروع داون تاون 1 مول' },
+      { filename: 'Sunlit Concrete Atrium Under Construction.png', alt: 'Sunlit concrete atrium under construction at Downtown 1 Mall', altAr: 'فناء خرساني مضاء طبيعيًا قيد الإنشاء في داون تاون 1 مول' },
+      { filename: 'Precision Above_ Summit Construction Crew.png', alt: 'SUMMIT crew members working beneath building services at Downtown 1 Mall', altAr: 'فريق سوميت يعمل أسفل تمديدات المبنى في داون تاون 1 مول' },
+      { filename: 'Warm Construction Corridor with Scaffolding.png', alt: 'Interior construction corridor with scaffolding at Downtown 1 Mall', altAr: 'ممر إنشاءات داخلي به سقالات في داون تاون 1 مول' },
+      { filename: 'Sunlit Scaffold Interior in Renovation.png', alt: 'Sunlit interior scaffolding at the Downtown 1 Mall project', altAr: 'سقالات داخلية مضاءة طبيعيًا في مشروع داون تاون 1 مول' },
+      { filename: '1000125144.jpg.jpeg', alt: 'Overhead building services installation at Downtown 1 Mall', altAr: 'تركيبات خدمات المبنى العلوية في داون تاون 1 مول' },
+      { filename: '1000125155.jpg.jpeg', alt: 'Building services work in progress at Downtown 1 Mall', altAr: 'أعمال خدمات المبنى قيد التنفيذ في داون تاون 1 مول' },
+      { filename: '1000125157.jpg.jpeg', alt: 'Site team inspecting overhead services at Downtown 1 Mall', altAr: 'فريق الموقع يعاين الخدمات العلوية في داون تاون 1 مول' },
+      { filename: '1000125163.jpg.jpeg', alt: 'Interior construction progress at Downtown 1 Mall', altAr: 'تقدم أعمال الإنشاءات الداخلية في داون تاون 1 مول' },
+      { filename: '1000125166.jpg.jpeg', alt: 'Installation work along an interior passage at Downtown 1 Mall', altAr: 'أعمال التركيبات داخل ممر في داون تاون 1 مول' },
+      { filename: '1000139570.jpg.jpeg', alt: 'Overhead service routes during construction at Downtown 1 Mall', altAr: 'مسارات الخدمات العلوية أثناء الإنشاء في داون تاون 1 مول' },
+      { filename: '1000139606.jpg.jpeg', alt: 'Interior construction corridor and scaffolding at Downtown 1 Mall', altAr: 'ممر إنشاءات داخلي وسقالات في داون تاون 1 مول' },
+      { filename: '1000139608.jpg.jpeg', alt: 'Construction work in progress at Downtown 1 Mall', altAr: 'أعمال الإنشاءات قيد التنفيذ في داون تاون 1 مول' },
+      { filename: '1000139609.jpg.jpeg', alt: 'Interior services installation at Downtown 1 Mall', altAr: 'تركيبات الخدمات الداخلية في داون تاون 1 مول' },
+      { filename: '1000142814.jpg.jpeg', alt: 'Interior fit-out progress at Downtown 1 Mall', altAr: 'تقدم أعمال التشطيبات الداخلية في داون تاون 1 مول' },
+      { filename: '1000142816.jpg.jpeg', alt: 'Interior construction detail at Downtown 1 Mall', altAr: 'تفاصيل الإنشاءات الداخلية في داون تاون 1 مول' },
+      { filename: '1000295507.jpg.jpeg', alt: 'SUMMIT site work at Downtown 1 Mall', altAr: 'أعمال سوميت في موقع داون تاون 1 مول' },
     ],
   },
   {
@@ -252,21 +255,29 @@ const projectDefinitions = [
     sourceFolder: 'Somabay/Somabay',
     ignoreUnconfiguredFiles: true,
     files: [
-      { filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
-      { filename: '1000389458.jpg.jpeg', alt: 'Wide view of reinforced concrete works at Soma Bay', altAr: 'منظر واسع لأعمال الخرسانة المسلحة في سوما باي' },
-      { filename: '1000389459.jpg.jpeg', alt: 'Reinforced concrete construction progress at Soma Bay', altAr: 'تقدم أعمال الإنشاءات الخرسانية المسلحة في سوما باي' },
-      { filename: '1000389460.jpg.jpeg', alt: 'Reinforcement and formwork across the Soma Bay construction site', altAr: 'أعمال التسليح والشدات في موقع إنشاءات سوما باي' },
-      { filename: '1000389461.jpg.jpeg', alt: 'Structural construction work at Soma Bay', altAr: 'أعمال الإنشاءات الهيكلية في سوما باي' },
-      { filename: '1000389462.jpg.jpeg', alt: 'Concrete structure under construction at Soma Bay', altAr: 'منشأ خرساني قيد التنفيذ في سوما باي' },
-      { filename: '1000390017.jpg.jpeg', alt: 'Construction team working among reinforced concrete elements at Soma Bay', altAr: 'فريق الإنشاءات يعمل بين عناصر الخرسانة المسلحة في سوما باي' },
-      { filename: '1000390019.jpg.jpeg', alt: 'Construction activity and reinforcement work at Soma Bay', altAr: 'أنشطة الإنشاء وأعمال التسليح في سوما باي' },
-      { filename: '1000390020.jpg.jpeg', alt: 'Reinforcement work in progress at Soma Bay', altAr: 'أعمال التسليح قيد التنفيذ في سوما باي' },
-      { filename: '1000390021.jpg.jpeg', alt: 'Concrete construction detail at Soma Bay', altAr: 'تفاصيل الإنشاءات الخرسانية في سوما باي' },
-      { filename: '1000390029.jpg.jpeg', alt: 'Reinforcement installation in progress at Soma Bay', altAr: 'تركيب حديد التسليح قيد التنفيذ في سوما باي' },
-      { filename: '1000402918.jpg.jpeg', alt: 'Construction progress at the Soma Bay site', altAr: 'تقدم أعمال الإنشاءات في موقع سوما باي' },
-      { filename: '1000402927.jpg.jpeg', alt: 'Soma Bay construction site overview', altAr: 'منظر عام لموقع إنشاءات سوما باي' },
-      { filename: '1000402928.jpg.jpeg', alt: 'Ongoing site work at Soma Bay', altAr: 'أعمال الموقع الجارية في سوما باي' },
-      { filename: '1000402930.jpg.jpeg', alt: 'Structural work at the Soma Bay project', altAr: 'الأعمال الهيكلية في مشروع سوما باي' },
+      { number: 1, filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
+      // Added December 2026.
+      // Image 16 is a design rendering. SUMMIT has not yet confirmed that it depicts this project.
+      { number: 16, rendering: true, filename: '1000403805.png', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000403805.png', alt: 'Architectural rendering of the Soma Bay residential buildings and landscaped walkways at dusk', altAr: 'تصور معماري لمباني سوما باي السكنية وممراتها المنسقة وقت الغروب' },
+      { number: 17, filename: '1000420303.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000420303.jpg.jpeg', alt: 'Concrete being placed into timber foundation formwork at Soma Bay, with the pump truck and mixer behind', altAr: 'صب الخرسانة داخل الشدة الخشبية للأساسات في سوما باي وخلفها مضخة وخلاطة الخرسانة' },
+      // Previously published.
+      { number: 2, filename: '1000389458.jpg.jpeg', alt: 'Wide view of reinforced concrete works at Soma Bay', altAr: 'منظر واسع لأعمال الخرسانة المسلحة في سوما باي' },
+      { number: 3, filename: '1000389459.jpg.jpeg', alt: 'Reinforced concrete construction progress at Soma Bay', altAr: 'تقدم أعمال الإنشاءات الخرسانية المسلحة في سوما باي' },
+      { number: 4, filename: '1000389460.jpg.jpeg', alt: 'Reinforcement and formwork across the Soma Bay construction site', altAr: 'أعمال التسليح والشدات في موقع إنشاءات سوما باي' },
+      { number: 5, filename: '1000389461.jpg.jpeg', alt: 'Structural construction work at Soma Bay', altAr: 'أعمال الإنشاءات الهيكلية في سوما باي' },
+      { number: 6, filename: '1000389462.jpg.jpeg', alt: 'Concrete structure under construction at Soma Bay', altAr: 'منشأ خرساني قيد التنفيذ في سوما باي' },
+      { number: 7, filename: '1000390017.jpg.jpeg', alt: 'Construction team working among reinforced concrete elements at Soma Bay', altAr: 'فريق الإنشاءات يعمل بين عناصر الخرسانة المسلحة في سوما باي' },
+      { number: 8, filename: '1000390019.jpg.jpeg', alt: 'Construction activity and reinforcement work at Soma Bay', altAr: 'أنشطة الإنشاء وأعمال التسليح في سوما باي' },
+      { number: 9, filename: '1000390020.jpg.jpeg', alt: 'Reinforcement work in progress at Soma Bay', altAr: 'أعمال التسليح قيد التنفيذ في سوما باي' },
+      { number: 10, filename: '1000390021.jpg.jpeg', alt: 'Concrete construction detail at Soma Bay', altAr: 'تفاصيل الإنشاءات الخرسانية في سوما باي' },
+      { number: 11, filename: '1000390029.jpg.jpeg', alt: 'Reinforcement installation in progress at Soma Bay', altAr: 'تركيب حديد التسليح قيد التنفيذ في سوما باي' },
+      { number: 12, filename: '1000402918.jpg.jpeg', alt: 'Construction progress at the Soma Bay site', altAr: 'تقدم أعمال الإنشاءات في موقع سوما باي' },
+      { number: 13, filename: '1000402927.jpg.jpeg', alt: 'Soma Bay construction site overview', altAr: 'منظر عام لموقع إنشاءات سوما باي' },
+      { number: 14, filename: '1000402928.jpg.jpeg', alt: 'Ongoing site work at Soma Bay', altAr: 'أعمال الموقع الجارية في سوما باي' },
+      { number: 15, filename: '1000402930.jpg.jpeg', alt: 'Structural work at the Soma Bay project', altAr: 'الأعمال الهيكلية في مشروع سوما باي' },
+      // Added December 2026.
+      { number: 18, filename: '1000420301.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000420301.jpg.jpeg', alt: 'Night-time slab pour at Soma Bay with the site team working across the reinforcement mesh', altAr: 'صب خرسانة البلاطة ليلًا في سوما باي وفريق الموقع يعمل فوق شبكة التسليح' },
+      { number: 19, filename: '1000420300.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000420300.jpg.jpeg', alt: 'Freshly poured concrete advancing over slab reinforcement under floodlights at Soma Bay', altAr: 'خرسانة حديثة الصب تمتد فوق حديد تسليح البلاطة تحت كشافات الإضاءة في سوما باي' },
     ],
   },
   {
@@ -309,13 +320,13 @@ const projectDefinitions = [
   {
     category: 'retail-fit-out',
     slug: 'wajha-office',
-    title: 'Wajha Office',
+    title: 'Wajha Development Head Office',
     sourceFolder: 'Wajha Office',
     ignoreUnconfiguredFiles: true,
     files: [
-      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM (1).jpeg', alt: 'SUMMIT team installing interior wall panels at Wajha Office', altAr: 'فريق سوميت يركّب ألواح الجدران الداخلية في مكتب واجهة' },
-      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM (2).jpeg', alt: 'Interior wall insulation installation at Wajha Office', altAr: 'تركيب عزل الجدران الداخلية في مكتب واجهة' },
-      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM.jpeg', alt: 'Interior partition construction at Wajha Office', altAr: 'تنفيذ القواطع الداخلية في مكتب واجهة' },
+      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM (1).jpeg', alt: 'SUMMIT team installing interior wall panels at the Wajha Development Head Office', altAr: 'فريق سوميت يركّب ألواح الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير' },
+      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM (2).jpeg', alt: 'Interior wall insulation installation at the Wajha Development Head Office', altAr: 'تركيب عزل الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير' },
+      { filename: 'WhatsApp Image 2026-11-11 at 4.05.52 PM.jpeg', alt: 'Interior partition construction at the Wajha Development Head Office', altAr: 'تنفيذ القواطع الداخلية في المقر الرئيسي لشركة واجهة للتطوير' },
     ],
   },
 ])
@@ -386,7 +397,10 @@ async function prepareProjects() {
   const generated = {}
   const manifest = { projects: {}, issues: [] }
 
-  for (const project of projectDefinitions) {
+  const selected = onlySlug ? projectDefinitions.filter((project) => project.slug === onlySlug) : projectDefinitions
+  if (!selected.length) throw new Error(`Unknown project slug: ${onlySlug}`)
+
+  for (const project of selected) {
     const sourceDirectory = project.sourceFolder
       ? path.join(outputRoot, project.sourceFolder)
       : path.join(inboxRoot, project.category, project.slug)
@@ -403,7 +417,7 @@ async function prepareProjects() {
         .filter(({ filename, sourcePath }) => !sourcePath && !supplied.has(filename))
         .map(({ filename }) => filename)
       if (missingFiles.length) throw new Error(`Missing configured photographs for ${project.slug}: ${missingFiles.join(', ')}`)
-      numberedFiles = project.files.map((image, index) => ({ ...image, number: index + 1 }))
+      numberedFiles = project.files.map((image, index) => ({ ...image, number: image.number ?? index + 1 }))
       unnumberedFiles = project.ignoreUnconfiguredFiles
         ? []
         : imageFilenames.filter((filename) => !project.files.some((image) => image.filename === filename)).sort((a, b) => a.localeCompare(b, 'en'))
@@ -447,7 +461,7 @@ async function prepareProjects() {
     const projectImages = []
     const manifestImages = []
 
-    for (const { filename, number, alt, altAr, variants: configuredVariants, sourcePath: configuredSourcePath } of numberedFiles) {
+    for (const { filename, number, alt, altAr, rendering, variants: configuredVariants, sourcePath: configuredSourcePath } of numberedFiles) {
       const sourcePath = configuredSourcePath ? path.join(root, configuredSourcePath) : path.join(sourceDirectory, filename)
       const stem = String(number).padStart(2, '0')
       const variants = project.prebuiltVariants
@@ -465,6 +479,7 @@ async function prepareProjects() {
         srcSet: publicVariants.map((variant) => `${variant.src} ${variant.width}w`).join(', '),
         alt: alt ?? `${project.title} — project photograph ${number}`,
         ...(altAr ? { altAr } : {}),
+        ...(rendering ? { rendering } : {}),
         label: `${project.title} — photograph ${number}`,
         fit: sourceMetadata.width / sourceMetadata.height < 0.82 ? 'contain' : 'cover',
         position: 'center',
@@ -484,8 +499,18 @@ async function prepareProjects() {
   }
 
   await mkdir(outputRoot, { recursive: true })
-  await writeFile(path.join(outputRoot, 'media-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
-  const generatedSource = `// Generated by scripts/prepare-project-portfolio-media.mjs.\n// Do not edit image assignments by hand; update the inbox and rerun the generator.\nimport type { ProjectImage } from './projects'\n\nexport const projectMedia = ${JSON.stringify(generated, null, 2)} as const satisfies Record<string, readonly ProjectImage[]>\n`
+  let generatedMedia = generated
+  if (onlySlug) {
+    // Merge the rebuilt gallery into the existing outputs, preserving project order.
+    const previousManifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+    const previousSource = await readFile(generatedDataPath, 'utf8')
+    const previousData = previousSource.slice(previousSource.indexOf('{', previousSource.indexOf('export const projectMedia = ')), previousSource.lastIndexOf(' as const satisfies'))
+    generatedMedia = { ...JSON.parse(previousData), ...generated }
+    manifest.projects = { ...previousManifest.projects, ...manifest.projects }
+    manifest.issues = [...previousManifest.issues.filter((issue) => !issue.startsWith(`${onlySlug}:`)), ...manifest.issues]
+  }
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
+  const generatedSource = `// Generated by scripts/prepare-project-portfolio-media.mjs.\n// Do not edit image assignments by hand; update the inbox and rerun the generator.\nimport type { ProjectImage } from './projects'\n\nexport const projectMedia = ${JSON.stringify(generatedMedia, null, 2)} as const satisfies Record<string, readonly ProjectImage[]>\n`
   await writeFile(generatedDataPath, generatedSource, 'utf8')
   return manifest
 }
@@ -507,7 +532,7 @@ async function prepareCategories() {
 }
 
 const projectManifest = await prepareProjects()
-const projectsOnly = process.argv.includes('--projects-only')
+const projectsOnly = Boolean(onlySlug) || process.argv.includes('--projects-only')
 const categoryManifest = projectsOnly ? null : await prepareCategories()
 const photoCount = Object.values(projectManifest.projects).reduce((total, project) => total + project.count, 0)
 console.log(JSON.stringify({ projects: Object.keys(projectManifest.projects).length, photos: photoCount, categories: categoryManifest ? Object.keys(categoryManifest).length : 'unchanged', issues: projectManifest.issues }, null, 2))

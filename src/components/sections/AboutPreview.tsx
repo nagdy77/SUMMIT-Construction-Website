@@ -44,7 +44,6 @@ export function AboutPreview() {
         scrollTrigger: {
           trigger: section,
           start: 'top 72%',
-          once: true,
         },
       })
 
@@ -53,7 +52,6 @@ export function AboutPreview() {
           scrollTrigger: {
             trigger: foundersHeading ?? imageReveal,
             start: 'top 84%',
-            once: true,
           },
         })
         if (foundersHeadingLine) timeline.from(foundersHeadingLine, { scaleX: 0, duration: .68, ease: 'power3.inOut', clearProps: 'transform' })
@@ -72,7 +70,6 @@ export function AboutPreview() {
         scrollTrigger: {
           trigger: facts[0],
           start: 'top 88%',
-          once: true,
         },
       })
     })

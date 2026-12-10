@@ -4,7 +4,6 @@ import { ContactCTA } from '../components/sections/ContactCTA'
 import { FeaturedProjects } from '../components/sections/FeaturedProjects'
 import { Hero } from '../components/sections/Hero'
 import { HomeOrganisations } from '../components/sections/HomeOrganisations'
-import { HomeSpecialPartner } from '../components/sections/HomeSpecialPartner'
 import { ParallaxStory } from '../components/sections/ParallaxStory'
 import { MaterialStudy } from '../components/sections/MaterialStudy'
 import { Services } from '../components/sections/Services'
@@ -28,7 +27,6 @@ export default function Home({ entranceReady = true }: { entranceReady?: boolean
           <Hero entranceReady={entranceReady} />
           <CompanyStatistics />
           <HomeOrganisations />
-          <HomeSpecialPartner />
           <AboutPreview />
           <Services />
           <ParallaxStory />
