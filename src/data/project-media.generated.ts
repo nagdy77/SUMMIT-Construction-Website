@@ -53,6 +53,17 @@ export const projectMedia = {
       "position": "center",
       "width": 1564,
       "height": 1006
+    },
+    {
+      "src": "/assets/projects/portfolio/mohamed-ali-palace/06-1254.webp",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/06-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/06-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/06-1254.webp 1254w",
+      "alt": "Steel reinforcement laid across the fountain basin at Mohamed Ali Palace, with the central island and colonnaded galleries under restoration",
+      "altAr": "حديد التسليح ممتد عبر أرضية حوض الفسقية في قصر محمد علي، مع الجزيرة الوسطى والأروقة ذات الأعمدة أثناء الترميم",
+      "label": "Mohamed Ali Palace — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1254,
+      "height": 1254
     }
   ],
   "st-andrews-church": [
@@ -293,6 +304,17 @@ export const projectMedia = {
       "position": "center",
       "width": 1566,
       "height": 1005
+    },
+    {
+      "src": "/assets/projects/portfolio/lakeview-residence/05-1098.webp",
+      "srcSet": "/assets/projects/portfolio/lakeview-residence/05-480.webp 480w, /assets/projects/portfolio/lakeview-residence/05-720.webp 720w, /assets/projects/portfolio/lakeview-residence/05-1098.webp 1098w",
+      "alt": "Washroom at Lakeview Residence with textured stone-effect wall tiles, a backlit round mirror and a black veined pedestal basin",
+      "altAr": "حمام في ليك فيو ريزيدنس بتكسيات جدارية بملمس حجري ومرآة دائرية بإضاءة خلفية وحوض قائم أسود معرّق",
+      "label": "Lakeview Residence — photograph 5",
+      "fit": "contain",
+      "position": "center",
+      "width": 1098,
+      "height": 1433
     }
   ],
   "marvel": [
@@ -307,24 +329,36 @@ export const projectMedia = {
       "height": 1306
     },
     {
-      "src": "/assets/projects/portfolio/marvel/02-1098.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/02-720.webp 720w, /assets/projects/portfolio/marvel/02-1098.webp 1098w",
+      "src": "/assets/projects/portfolio/marvel/02-1094.webp",
+      "srcSet": "/assets/projects/portfolio/marvel/02-720.webp 720w, /assets/projects/portfolio/marvel/02-1094.webp 1094w",
       "alt": "Marvel — project photograph 2",
       "label": "Marvel — photograph 2",
       "fit": "contain",
       "position": "center",
-      "width": 1098,
-      "height": 1433
+      "width": 1094,
+      "height": 1438
     },
     {
-      "src": "/assets/projects/portfolio/marvel/03-1094.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/03-720.webp 720w, /assets/projects/portfolio/marvel/03-1094.webp 1094w",
-      "alt": "Marvel — project photograph 3",
+      "src": "/assets/projects/portfolio/marvel/03-1086.webp",
+      "srcSet": "/assets/projects/portfolio/marvel/03-720.webp 720w, /assets/projects/portfolio/marvel/03-1086.webp 1086w",
+      "alt": "Bathroom vanity at Marvel with a backlit LED mirror, black mixer tap and wall-hung grey cabinet against textured stone-effect tiles",
+      "altAr": "وحدة حوض في حمام مشروع مارفل بمرآة LED بإضاءة خلفية وخلاط أسود وخزانة رمادية معلقة أمام تكسيات جدارية بملمس حجري",
       "label": "Marvel — photograph 3",
       "fit": "contain",
       "position": "center",
-      "width": 1094,
-      "height": 1438
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "/assets/projects/portfolio/marvel/04-1086.webp",
+      "srcSet": "/assets/projects/portfolio/marvel/04-720.webp 720w, /assets/projects/portfolio/marvel/04-1086.webp 1086w",
+      "alt": "Guest washroom at Marvel with a black veined vessel basin, a round strap-hung mirror and wave-textured wall tiles",
+      "altAr": "حمام ضيوف في مشروع مارفل بحوض علوي أسود معرّق ومرآة دائرية معلقة بحزام وتكسيات جدارية بملمس متموج",
+      "label": "Marvel — photograph 4",
+      "fit": "contain",
+      "position": "center",
+      "width": 1086,
+      "height": 1448
     }
   ],
   "bcbg": [
@@ -1123,6 +1157,28 @@ export const projectMedia = {
       "position": "center",
       "width": 1030,
       "height": 578
+    },
+    {
+      "src": "/assets/projects/portfolio/soma-bay/20-1448.webp",
+      "srcSet": "/assets/projects/portfolio/soma-bay/20-720.webp 720w, /assets/projects/portfolio/soma-bay/20-1448.webp 1448w",
+      "alt": "Wide view of the Soma Bay site with a building in timber formwork and shoring beside a run of foundation formwork",
+      "altAr": "منظر واسع لموقع سوما باي يظهر مبنى داخل الشدات والدعامات الخشبية بجوار امتداد شدات الأساسات",
+      "label": "Soma Bay — photograph 20",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/soma-bay/21-1448.webp",
+      "srcSet": "/assets/projects/portfolio/soma-bay/21-720.webp 720w, /assets/projects/portfolio/soma-bay/21-1448.webp 1448w",
+      "alt": "Soma Bay building enclosed in timber formwork and shoring, with formwork timber stacked on site",
+      "altAr": "مبنى في سوما باي محاط بالشدات والدعامات الخشبية، مع أخشاب الشدات مرصوصة في الموقع",
+      "label": "Soma Bay — photograph 21",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/17-1600.webp",

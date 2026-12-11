@@ -126,6 +126,11 @@ const newlySuppliedNorthernGallery = [
 for (let index = 0; index < newlySuppliedNorthernGallery.length; index += 1) {
   await optimizedCopies(newlySuppliedNorthernGallery[index], northernOutput, String(index + 13).padStart(2, '0'))
 }
+// Client-enhanced photographs added 11 December 2026.
+// 15: Northern Side courtyard under scaffolding beside the mashrabiya (same courtyard as the Phase 1 hero).
+await optimizedCopies(path.join(beitRoot, '1000419343.jpg.jpeg'), northernOutput, '15')
+// 17: Western Wing façade during plastering (same façade as Western Wing gallery photograph 16).
+await optimizedCopies(path.join(beitRoot, '1000417565.jpg.jpeg'), path.join(beitRoot, 'phase-2-western-wing', 'gallery'), '17')
 
 const archiveOutput = path.join(beitRoot, 'archive-views')
 for (const [index, filename] of ['1.jpg', '1970-1972.jpg', '5.jpg'].entries()) {

@@ -16,6 +16,7 @@ public/assets/projects/*
 # only optimized WebP/JSON website assets belong in Git.
 /public/assets/projects/portfolio/**/*.[jJ][pP][gG]
 /public/assets/projects/portfolio/**/*.[jJ][pP][eE][gG]
+/public/assets/projects/portfolio/**/*.[pP][nN][gG]
 /public/assets/projects/portfolio/**/*.[nN][eE][fF]
 /public/assets/projects/portfolio/**/*.[cC][rR]2
 /public/assets/projects/portfolio/**/*.[cC][rR]3

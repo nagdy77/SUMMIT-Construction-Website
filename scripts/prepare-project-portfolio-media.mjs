@@ -21,6 +21,51 @@ const compactVariantProjects = new Set([
   'bcbg',
 ])
 
+// Optional bilingual alt text for numbered inbox photographs, keyed by slug and photograph number.
+const inboxImageText = {
+  'lakeview-residence': {
+    // Moved from Marvel (formerly marvel/2.png): this washroom belongs to Lakeview Residence.
+    5: {
+      alt: 'Washroom at Lakeview Residence with textured stone-effect wall tiles, a backlit round mirror and a black veined pedestal basin',
+      altAr: 'حمام في ليك فيو ريزيدنس بتكسيات جدارية بملمس حجري ومرآة دائرية بإضاءة خلفية وحوض قائم أسود معرّق',
+    },
+  },
+}
+
+// Extra photographs for numbered inbox projects whose source lives outside the inbox,
+// appended after the inbox photographs. Projects listed here keep their target folder's
+// source files when derivatives are refreshed.
+const inboxExtraPhotographs = {
+  'mohamed-ali-palace': [
+    // Added 11 December 2026 (client-enhanced): basin works, placed beside the other progress photograph (5).
+    {
+      number: 6,
+      filename: '1000392794.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/mohamed-ali-palace/1000392794.jpg.jpeg',
+      alt: 'Steel reinforcement laid across the fountain basin at Mohamed Ali Palace, with the central island and colonnaded galleries under restoration',
+      altAr: 'حديد التسليح ممتد عبر أرضية حوض الفسقية في قصر محمد علي، مع الجزيرة الوسطى والأروقة ذات الأعمدة أثناء الترميم',
+    },
+  ],
+  marvel: [
+    // Added 11 December 2026 (client-enhanced). Sequence: kitchen, shower, the same bathroom's vanity wall, then the guest washroom.
+    // 1000250124.jpg.jpeg is intentionally excluded: it repeats the frame of photograph 2.
+    {
+      number: 3,
+      filename: '1000292311.png',
+      sourcePath: 'public/assets/projects/portfolio/marvel/1000292311.png',
+      alt: 'Bathroom vanity at Marvel with a backlit LED mirror, black mixer tap and wall-hung grey cabinet against textured stone-effect tiles',
+      altAr: 'وحدة حوض في حمام مشروع مارفل بمرآة LED بإضاءة خلفية وخلاط أسود وخزانة رمادية معلقة أمام تكسيات جدارية بملمس حجري',
+    },
+    {
+      number: 4,
+      filename: '1000090946.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/marvel/1000090946.jpg.jpeg',
+      alt: 'Guest washroom at Marvel with a black veined vessel basin, a round strap-hung mirror and wave-textured wall tiles',
+      altAr: 'حمام ضيوف في مشروع مارفل بحوض علوي أسود معرّق ومرآة دائرية معلقة بحزام وتكسيات جدارية بملمس متموج',
+    },
+  ],
+}
+
 const projectDefinitions = [
   ['heritage-restoration', 'mohamed-ali-palace', 'Mohamed Ali Palace'],
   ['heritage-restoration', 'st-andrews-church', 'St Andrews Church'],
@@ -40,6 +85,8 @@ const projectDefinitions = [
   slug,
   title,
   responsiveWidths: compactVariantProjects.has(slug) ? [480, 720, 1600] : [720, 1600],
+  ...(inboxImageText[slug] ? { imageText: inboxImageText[slug] } : {}),
+  ...(inboxExtraPhotographs[slug] ? { extraFiles: inboxExtraPhotographs[slug], preserveTargetDirectory: true } : {}),
 })).concat([
   {
     category: 'construction',
@@ -253,12 +300,17 @@ const projectDefinitions = [
     slug: 'soma-bay',
     title: 'Soma Bay',
     sourceFolder: 'Somabay/Somabay',
+    // Client-enhanced source photographs (20, 21) live in the target folder; keep them when refreshing derivatives.
+    preserveTargetDirectory: true,
     ignoreUnconfiguredFiles: true,
     files: [
       { number: 1, filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
       // Added December 2026.
       // Image 16 is a design rendering. SUMMIT has not yet confirmed that it depicts this project.
       { number: 16, rendering: true, filename: '1000403805.png', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000403805.png', alt: 'Architectural rendering of the Soma Bay residential buildings and landscaped walkways at dusk', altAr: 'تصور معماري لمباني سوما باي السكنية وممراتها المنسقة وقت الغروب' },
+      // Added 11 December 2026 (client-enhanced): wide site context, then the building in formwork.
+      { number: 20, filename: 'IMG_20261210_145543.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/soma-bay/IMG_20261210_145543.jpg.jpeg', alt: 'Wide view of the Soma Bay site with a building in timber formwork and shoring beside a run of foundation formwork', altAr: 'منظر واسع لموقع سوما باي يظهر مبنى داخل الشدات والدعامات الخشبية بجوار امتداد شدات الأساسات' },
+      { number: 21, filename: 'IMG_20261210_145618.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/soma-bay/IMG_20261210_145618.jpg.jpeg', alt: 'Soma Bay building enclosed in timber formwork and shoring, with formwork timber stacked on site', altAr: 'مبنى في سوما باي محاط بالشدات والدعامات الخشبية، مع أخشاب الشدات مرصوصة في الموقع' },
       { number: 17, filename: '1000420303.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000420303.jpg.jpeg', alt: 'Concrete being placed into timber foundation formwork at Soma Bay, with the pump truck and mixer behind', altAr: 'صب الخرسانة داخل الشدة الخشبية للأساسات في سوما باي وخلفها مضخة وخلاطة الخرسانة' },
       // Previously published.
       { number: 2, filename: '1000389458.jpg.jpeg', alt: 'Wide view of reinforced concrete works at Soma Bay', altAr: 'منظر واسع لأعمال الخرسانة المسلحة في سوما باي' },
@@ -431,6 +483,7 @@ async function prepareProjects() {
       numberedFiles = numberedCandidates
         .filter(({ filename, number }) => filename === `${number}.png`)
         .sort((a, b) => a.number - b.number)
+        .map((image) => ({ ...image, ...project.imageText?.[image.number] }))
       unnumberedFiles = imageFilenames
         .filter((filename) => !numberedFiles.some((image) => image.filename === filename))
         .sort((a, b) => a.localeCompare(b, 'en'))
@@ -445,6 +498,10 @@ async function prepareProjects() {
       if (!canonicalNumbers.has(1)) throw new Error(`Missing cover photograph for ${project.slug}: 1.png`)
       if (duplicateNumbers.length) throw new Error(`Duplicate photograph numbers for ${project.slug}: ${duplicateNumbers.join(', ')}`)
       if (missingNumbers.length) throw new Error(`Missing photograph numbers for ${project.slug}: ${missingNumbers.join(', ')}`)
+      const extraFiles = project.extraFiles ?? []
+      const collidingNumbers = extraFiles.filter((image) => canonicalNumbers.has(image.number)).map((image) => image.number)
+      if (collidingNumbers.length) throw new Error(`Extra photograph numbers already used in the inbox for ${project.slug}: ${collidingNumbers.join(', ')}`)
+      numberedFiles = [...numberedFiles, ...extraFiles]
     }
 
     const projectIssues = unnumberedFiles.map((filename) => `Unnumbered image excluded from the ordered gallery: ${filename}`)

@@ -3,7 +3,7 @@
     "mohamed-ali-palace": {
       "category": "heritage-restoration",
       "cover": "/assets/projects/portfolio/mohamed-ali-palace/01-1202.webp",
-      "count": 5,
+      "count": 6,
       "issues": [],
       "images": [
         {
@@ -113,6 +113,28 @@
               "src": "/assets/projects/portfolio/mohamed-ali-palace/05-1564.webp",
               "width": 1564,
               "height": 1006
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1254,
+          "sourceHeight": 1254,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/06-480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/06-720.webp",
+              "width": 720,
+              "height": 720
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/06-1254.webp",
+              "width": 1254,
+              "height": 1254
             }
           ]
         }
@@ -526,7 +548,7 @@
     "lakeview-residence": {
       "category": "residential-fit-out",
       "cover": "/assets/projects/portfolio/lakeview-residence/01-1570.webp",
-      "count": 4,
+      "count": 5,
       "issues": [],
       "images": [
         {
@@ -616,13 +638,35 @@
               "height": 1005
             }
           ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 1098,
+          "sourceHeight": 1433,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/lakeview-residence/05-480.webp",
+              "width": 480,
+              "height": 626
+            },
+            {
+              "src": "/assets/projects/portfolio/lakeview-residence/05-720.webp",
+              "width": 720,
+              "height": 940
+            },
+            {
+              "src": "/assets/projects/portfolio/lakeview-residence/05-1098.webp",
+              "width": 1098,
+              "height": 1433
+            }
+          ]
         }
       ]
     },
     "marvel": {
       "category": "residential-fit-out",
       "cover": "/assets/projects/portfolio/marvel/01-1205.webp",
-      "count": 3,
+      "count": 4,
       "issues": [],
       "images": [
         {
@@ -644,35 +688,52 @@
         },
         {
           "number": 2,
-          "sourceWidth": 1098,
-          "sourceHeight": 1433,
+          "sourceWidth": 1094,
+          "sourceHeight": 1438,
           "variants": [
             {
               "src": "/assets/projects/portfolio/marvel/02-720.webp",
               "width": 720,
-              "height": 940
+              "height": 946
             },
             {
-              "src": "/assets/projects/portfolio/marvel/02-1098.webp",
-              "width": 1098,
-              "height": 1433
+              "src": "/assets/projects/portfolio/marvel/02-1094.webp",
+              "width": 1094,
+              "height": 1438
             }
           ]
         },
         {
           "number": 3,
-          "sourceWidth": 1094,
-          "sourceHeight": 1438,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
           "variants": [
             {
               "src": "/assets/projects/portfolio/marvel/03-720.webp",
               "width": 720,
-              "height": 946
+              "height": 960
             },
             {
-              "src": "/assets/projects/portfolio/marvel/03-1094.webp",
-              "width": 1094,
-              "height": 1438
+              "src": "/assets/projects/portfolio/marvel/03-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/marvel/04-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/marvel/04-1086.webp",
+              "width": 1086,
+              "height": 1448
             }
           ]
         }
@@ -2123,7 +2184,7 @@
     "soma-bay": {
       "category": "construction",
       "cover": "/assets/projects/portfolio/soma-bay/01-1600.webp",
-      "count": 19,
+      "count": 21,
       "issues": [],
       "images": [
         {
@@ -2157,6 +2218,40 @@
               "src": "/assets/projects/portfolio/soma-bay/16-1030.webp",
               "width": 1030,
               "height": 578
+            }
+          ]
+        },
+        {
+          "number": 20,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/20-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/20-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/21-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/21-1448.webp",
+              "width": 1448,
+              "height": 1086
             }
           ]
         },

@@ -40,7 +40,10 @@ const westernComparisons: Pair[] = [
   { id: 'western-window-room', before: editorialPhoto('phase-2-western-wing/gallery', '11', 'Western Wing window room before restoration', 'غرفة النوافذ بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '12', 'Western Wing window room after restoration', 'غرفة النوافذ بالجناح الغربي بعد الترميم') },
 ]
 
-const westernWing = numberedGallery('phase-2-western-wing/gallery', 4, 'Western Wing restoration photograph', 'صورة من أعمال ترميم الجناح الغربي', 13)
+const westernWingNumbered = numberedGallery('phase-2-western-wing/gallery', 4, 'Western Wing restoration photograph', 'صورة من أعمال ترميم الجناح الغربي', 13)
+// Photograph 17 shows the same façade as photograph 16 during plastering, so it sits directly before the completed view.
+const westernFacadeDuringPlastering = editorialPhoto('phase-2-western-wing/gallery', '17', 'Western Wing façade of Beit Al-Razzaz during plastering, with the team working from scaffolding and the windows protected by plastic sheeting', 'واجهة الجناح الغربي لبيت الرزاز أثناء أعمال المحارة، وفريق العمل على السقالات والنوافذ مغطاة بأغطية بلاستيكية للحماية')
+const westernWing = [...westernWingNumbered.slice(0, 3), westernFacadeDuringPlastering, westernWingNumbered[3]]
 const qaitbayAll = numberedGallery('qaitbay-main-hall', 17, 'Qaitbay’s Seat Main Hall restoration photograph', 'صورة من أعمال ترميم مقعد قايتباي – القاعة الرئيسية')
 const qaitbayComparisons: Pair[] = [
   {
@@ -74,7 +77,8 @@ const northern: Photo[] = [
   { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/05-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp 1586w', alt: 'Restored interior stair detail', altAr: 'تفصيل لدرج داخلي مرمم' },
   ...numberedGallery('northern-side', 9, 'Northern side architectural photograph', 'صورة معمارية للجانب الشمالي', 6),
 ]
-const northernGallery = northern.filter((_, index) => ![0, 5, 6, 7, 8].includes(index))
+const northernCourtyardDuringRestoration = editorialPhoto('northern-side', '15', 'Beit Al-Razzaz courtyard during restoration, with scaffolding beside the timber mashrabiya and striped stone masonry', 'فناء بيت الرزاز أثناء أعمال الترميم، والسقالات بجوار المشربية الخشبية والبناء الحجري الأبلق')
+const northernGallery = [...northern.filter((_, index) => ![0, 5, 6, 7, 8].includes(index)), northernCourtyardDuringRestoration]
 
 function ResponsiveImage({ image, eager = false, requested = true, locale = 'en', sizes = '(max-width: 760px) 100vw, 50vw', onLoad }: { image: Photo; eager?: boolean; requested?: boolean; locale?: Locale; sizes?: string; onLoad?: () => void }) {
   return <img src={requested ? assetUrl(image.src) : undefined} srcSet={requested ? image.srcSet.split(', ').map((item) => `${assetUrl(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ') : undefined} sizes={sizes} alt={locale === 'ar' ? image.altAr ?? 'صورة توثيقية من بيت الرزاز' : image.alt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'low'} decoding="async" draggable="false" onLoad={onLoad} />
