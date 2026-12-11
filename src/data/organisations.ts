@@ -45,15 +45,15 @@ export const clientOrganisations: readonly ProfileOrganisation[] = [
   },
   { name: 'Hampikian', logo: '/assets/clients/hampikian.webp', mark: 'compact', category: 'client' },
   { name: 'Megawera', logo: '/assets/clients/Megawera.webp', mark: 'square', category: 'client' },
-  { name: 'ROWAD Modern Engineering', logo: '/assets/clients/rowad.webp', mark: 'wide', category: 'client' },
+  { name: 'ROWAD Modern Engineering', logo: '/assets/clients/rowad-640.webp', srcSet: '/assets/clients/rowad-320.webp 320w, /assets/clients/rowad-640.webp 640w', sizes: '(max-width: 767px) 176px, 240px', width: 640, height: 221, mark: 'wide', category: 'client' },
   { name: 'CSCEC', logo: '/assets/clients/CSCEC.webp', mark: 'square', category: 'client' },
   { name: 'Egyptian Heritage Rescue Foundation', logo: '/assets/clients/egyptian-heritage-rescue-foundation.webp', mark: 'square', category: 'client' },
-  { name: 'Wajha', logo: '/assets/clients/WAJHA.webp', mark: 'wide', category: 'client' },
+  { name: 'Wajha', logo: '/assets/clients/wajha-640.webp', srcSet: '/assets/clients/wajha-320.webp 320w, /assets/clients/wajha-640.webp 640w', sizes: '(max-width: 767px) 176px, 240px', width: 640, height: 212, mark: 'wide', category: 'client' },
 ]
 
 export const partnerOrganisations: readonly ProfileOrganisation[] = [
-  { name: 'ABT', logo: '/assets/clients/abt.webp', mark: 'compact', category: 'partner' },
-  { name: 'The Stone Shop', logo: '/assets/clients/the-stone-shop.webp', mark: 'wide', category: 'partner' },
+  { name: 'ABT', logo: '/assets/clients/abt-640.webp', srcSet: '/assets/clients/abt-320.webp 320w, /assets/clients/abt-640.webp 640w', sizes: '(max-width: 767px) 176px, 240px', width: 640, height: 390, mark: 'compact', category: 'partner' },
+  { name: 'The Stone Shop', logo: '/assets/clients/the-stone-shop-640.webp', srcSet: '/assets/clients/the-stone-shop-320.webp 320w, /assets/clients/the-stone-shop-640.webp 640w', sizes: '(max-width: 767px) 176px, 240px', width: 640, height: 132, mark: 'wide', category: 'partner' },
 ]
 
 export const allOrganisations = [...clientOrganisations, ...partnerOrganisations] as const

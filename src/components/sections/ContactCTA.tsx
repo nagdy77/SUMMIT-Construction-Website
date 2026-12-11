@@ -60,7 +60,7 @@ export function ContactCTA() {
         <img
           data-contact-image
           src={assetUrl('/assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp')}
-          srcSet={assetSrcSet('/assets/projects/portfolio/oriana-cairo-festival-city/04-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp 1573w')}
+          srcSet={assetSrcSet('/assets/projects/portfolio/oriana-cairo-festival-city/04-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp 1573w')}
           sizes="100vw"
           alt=""
           width="1573"

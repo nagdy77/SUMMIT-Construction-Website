@@ -19,6 +19,35 @@ const variants = [
     widths: [160, 231],
     quality: 80,
   },
+  // Client and partner logos supplied at 1300-2800px are shown at about 150-240px.
+  {
+    source: 'public/assets/clients/rowad.webp',
+    directory: 'public/assets/clients',
+    stem: 'rowad',
+    widths: [320, 640],
+    quality: 80,
+  },
+  {
+    source: 'public/assets/clients/WAJHA.webp',
+    directory: 'public/assets/clients',
+    stem: 'wajha',
+    widths: [320, 640],
+    quality: 80,
+  },
+  {
+    source: 'public/assets/clients/abt.webp',
+    directory: 'public/assets/clients',
+    stem: 'abt',
+    widths: [320, 640],
+    quality: 80,
+  },
+  {
+    source: 'public/assets/clients/the-stone-shop.webp',
+    directory: 'public/assets/clients',
+    stem: 'the-stone-shop',
+    widths: [320, 640],
+    quality: 80,
+  },
   {
     source: 'public/assets/brand/summit-logo-gold.png',
     directory: 'public/assets/brand',

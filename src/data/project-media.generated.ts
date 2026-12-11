@@ -16,7 +16,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/02-1566.webp",
-      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/02-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/02-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/02-1566.webp 1566w",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/02-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/02-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/02-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/02-1566.webp 1566w",
       "alt": "Mohamed Ali Palace — project photograph 2",
       "label": "Mohamed Ali Palace — photograph 2",
       "fit": "cover",
@@ -26,7 +26,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
-      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w",
       "alt": "Mohamed Ali Palace — project photograph 3",
       "label": "Mohamed Ali Palace — photograph 3",
       "fit": "cover",
@@ -36,7 +36,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/04-1565.webp",
-      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/04-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/04-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/04-1565.webp 1565w",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/04-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/04-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/04-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/04-1565.webp 1565w",
       "alt": "Mohamed Ali Palace — project photograph 4",
       "label": "Mohamed Ali Palace — photograph 4",
       "fit": "cover",
@@ -46,7 +46,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/05-1564.webp",
-      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/05-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/05-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/05-1564.webp 1564w",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/05-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/05-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/05-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/05-1564.webp 1564w",
       "alt": "Mohamed Ali Palace — project photograph 5",
       "label": "Mohamed Ali Palace — photograph 5",
       "fit": "cover",
@@ -69,7 +69,7 @@ export const projectMedia = {
   "st-andrews-church": [
     {
       "src": "/assets/projects/portfolio/st-andrews-church/01-1201.webp",
-      "srcSet": "/assets/projects/portfolio/st-andrews-church/01-720.webp 720w, /assets/projects/portfolio/st-andrews-church/01-1201.webp 1201w",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/01-480.webp 480w, /assets/projects/portfolio/st-andrews-church/01-720.webp 720w, /assets/projects/portfolio/st-andrews-church/01-1201.webp 1201w",
       "alt": "St Andrews Church — project photograph 1",
       "label": "St Andrews Church — photograph 1",
       "fit": "cover",
@@ -79,7 +79,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/st-andrews-church/02-1600.webp",
-      "srcSet": "/assets/projects/portfolio/st-andrews-church/02-720.webp 720w, /assets/projects/portfolio/st-andrews-church/02-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/02-480.webp 480w, /assets/projects/portfolio/st-andrews-church/02-720.webp 720w, /assets/projects/portfolio/st-andrews-church/02-1080.webp 1080w, /assets/projects/portfolio/st-andrews-church/02-1600.webp 1600w",
       "alt": "St Andrews Church — project photograph 2",
       "label": "St Andrews Church — photograph 2",
       "fit": "cover",
@@ -89,7 +89,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/st-andrews-church/03-1201.webp",
-      "srcSet": "/assets/projects/portfolio/st-andrews-church/03-720.webp 720w, /assets/projects/portfolio/st-andrews-church/03-1201.webp 1201w",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/03-480.webp 480w, /assets/projects/portfolio/st-andrews-church/03-720.webp 720w, /assets/projects/portfolio/st-andrews-church/03-1201.webp 1201w",
       "alt": "St Andrews Church — project photograph 3",
       "label": "St Andrews Church — photograph 3",
       "fit": "cover",
@@ -99,7 +99,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/st-andrews-church/04-1194.webp",
-      "srcSet": "/assets/projects/portfolio/st-andrews-church/04-720.webp 720w, /assets/projects/portfolio/st-andrews-church/04-1194.webp 1194w",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/04-480.webp 480w, /assets/projects/portfolio/st-andrews-church/04-720.webp 720w, /assets/projects/portfolio/st-andrews-church/04-1194.webp 1194w",
       "alt": "St Andrews Church — project photograph 4",
       "label": "St Andrews Church — photograph 4",
       "fit": "cover",
@@ -111,7 +111,7 @@ export const projectMedia = {
   "new-capital-administrations-district": [
     {
       "src": "/assets/projects/portfolio/new-capital-administrations-district/01-1312.webp",
-      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/01-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/01-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/01-1312.webp 1312w",
+      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/01-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/01-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/01-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/01-1312.webp 1312w",
       "alt": "New Capital Administrations District — project photograph 1",
       "label": "New Capital Administrations District — photograph 1",
       "fit": "cover",
@@ -121,7 +121,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/new-capital-administrations-district/02-1564.webp",
-      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/02-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/02-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/02-1564.webp 1564w",
+      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/02-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/02-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/02-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/02-1564.webp 1564w",
       "alt": "New Capital Administrations District — project photograph 2",
       "label": "New Capital Administrations District — photograph 2",
       "fit": "cover",
@@ -131,7 +131,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/new-capital-administrations-district/03-1557.webp",
-      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/03-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/03-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/03-1557.webp 1557w",
+      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/03-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/03-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/03-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/03-1557.webp 1557w",
       "alt": "New Capital Administrations District — project photograph 3",
       "label": "New Capital Administrations District — photograph 3",
       "fit": "cover",
@@ -141,7 +141,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/new-capital-administrations-district/04-1556.webp",
-      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/04-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/04-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/04-1556.webp 1556w",
+      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/04-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/04-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/04-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/04-1556.webp 1556w",
       "alt": "New Capital Administrations District — project photograph 4",
       "label": "New Capital Administrations District — photograph 4",
       "fit": "cover",
@@ -151,7 +151,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/new-capital-administrations-district/05-1565.webp",
-      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/05-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/05-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/05-1565.webp 1565w",
+      "srcSet": "/assets/projects/portfolio/new-capital-administrations-district/05-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/05-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/05-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/05-1565.webp 1565w",
       "alt": "New Capital Administrations District — project photograph 5",
       "label": "New Capital Administrations District — photograph 5",
       "fit": "cover",
@@ -163,7 +163,7 @@ export const projectMedia = {
   "oriana-cairo-festival-city": [
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp",
-      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/01-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp 1205w",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/01-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/01-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp 1205w",
       "alt": "Oriana Cairo Festival City — project photograph 1",
       "label": "Oriana Cairo Festival City — photograph 1",
       "fit": "cover",
@@ -173,7 +173,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/02-1568.webp",
-      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/02-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/02-1568.webp 1568w",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/02-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/02-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/02-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/02-1568.webp 1568w",
       "alt": "Oriana Cairo Festival City — project photograph 2",
       "label": "Oriana Cairo Festival City — photograph 2",
       "fit": "cover",
@@ -183,7 +183,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/03-1570.webp",
-      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/03-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/03-1570.webp 1570w",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/03-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/03-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/03-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/03-1570.webp 1570w",
       "alt": "Oriana Cairo Festival City — project photograph 3",
       "label": "Oriana Cairo Festival City — photograph 3",
       "fit": "cover",
@@ -193,7 +193,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp",
-      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/04-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp 1573w",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/04-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/04-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp 1573w",
       "alt": "Oriana Cairo Festival City — project photograph 4",
       "label": "Oriana Cairo Festival City — photograph 4",
       "fit": "cover",
@@ -203,7 +203,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-1571.webp",
-      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/05-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/05-1571.webp 1571w",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/05-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/05-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/05-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/05-1571.webp 1571w",
       "alt": "Oriana Cairo Festival City — project photograph 5",
       "label": "Oriana Cairo Festival City — photograph 5",
       "fit": "cover",
@@ -225,7 +225,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/alto/02-1536.webp",
-      "srcSet": "/assets/projects/portfolio/alto/02-480.webp 480w, /assets/projects/portfolio/alto/02-720.webp 720w, /assets/projects/portfolio/alto/02-1536.webp 1536w",
+      "srcSet": "/assets/projects/portfolio/alto/02-480.webp 480w, /assets/projects/portfolio/alto/02-720.webp 720w, /assets/projects/portfolio/alto/02-1080.webp 1080w, /assets/projects/portfolio/alto/02-1536.webp 1536w",
       "alt": "Alto — project photograph 2",
       "label": "Alto — photograph 2",
       "fit": "cover",
@@ -235,7 +235,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/alto/03-1572.webp",
-      "srcSet": "/assets/projects/portfolio/alto/03-480.webp 480w, /assets/projects/portfolio/alto/03-720.webp 720w, /assets/projects/portfolio/alto/03-1572.webp 1572w",
+      "srcSet": "/assets/projects/portfolio/alto/03-480.webp 480w, /assets/projects/portfolio/alto/03-720.webp 720w, /assets/projects/portfolio/alto/03-1080.webp 1080w, /assets/projects/portfolio/alto/03-1572.webp 1572w",
       "alt": "Alto — project photograph 3",
       "label": "Alto — photograph 3",
       "fit": "cover",
@@ -245,7 +245,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/alto/04-1570.webp",
-      "srcSet": "/assets/projects/portfolio/alto/04-480.webp 480w, /assets/projects/portfolio/alto/04-720.webp 720w, /assets/projects/portfolio/alto/04-1570.webp 1570w",
+      "srcSet": "/assets/projects/portfolio/alto/04-480.webp 480w, /assets/projects/portfolio/alto/04-720.webp 720w, /assets/projects/portfolio/alto/04-1080.webp 1080w, /assets/projects/portfolio/alto/04-1570.webp 1570w",
       "alt": "Alto — project photograph 4",
       "label": "Alto — photograph 4",
       "fit": "cover",
@@ -255,7 +255,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/alto/05-1498.webp",
-      "srcSet": "/assets/projects/portfolio/alto/05-480.webp 480w, /assets/projects/portfolio/alto/05-720.webp 720w, /assets/projects/portfolio/alto/05-1498.webp 1498w",
+      "srcSet": "/assets/projects/portfolio/alto/05-480.webp 480w, /assets/projects/portfolio/alto/05-720.webp 720w, /assets/projects/portfolio/alto/05-1080.webp 1080w, /assets/projects/portfolio/alto/05-1498.webp 1498w",
       "alt": "Alto — project photograph 5",
       "label": "Alto — photograph 5",
       "fit": "cover",
@@ -267,7 +267,7 @@ export const projectMedia = {
   "lakeview-residence": [
     {
       "src": "/assets/projects/portfolio/lakeview-residence/01-1570.webp",
-      "srcSet": "/assets/projects/portfolio/lakeview-residence/01-480.webp 480w, /assets/projects/portfolio/lakeview-residence/01-720.webp 720w, /assets/projects/portfolio/lakeview-residence/01-1570.webp 1570w",
+      "srcSet": "/assets/projects/portfolio/lakeview-residence/01-480.webp 480w, /assets/projects/portfolio/lakeview-residence/01-720.webp 720w, /assets/projects/portfolio/lakeview-residence/01-1080.webp 1080w, /assets/projects/portfolio/lakeview-residence/01-1570.webp 1570w",
       "alt": "Lakeview Residence — project photograph 1",
       "label": "Lakeview Residence — photograph 1",
       "fit": "cover",
@@ -297,7 +297,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/lakeview-residence/04-1566.webp",
-      "srcSet": "/assets/projects/portfolio/lakeview-residence/04-480.webp 480w, /assets/projects/portfolio/lakeview-residence/04-720.webp 720w, /assets/projects/portfolio/lakeview-residence/04-1566.webp 1566w",
+      "srcSet": "/assets/projects/portfolio/lakeview-residence/04-480.webp 480w, /assets/projects/portfolio/lakeview-residence/04-720.webp 720w, /assets/projects/portfolio/lakeview-residence/04-1080.webp 1080w, /assets/projects/portfolio/lakeview-residence/04-1566.webp 1566w",
       "alt": "Lakeview Residence — project photograph 4",
       "label": "Lakeview Residence — photograph 4",
       "fit": "cover",
@@ -320,7 +320,7 @@ export const projectMedia = {
   "marvel": [
     {
       "src": "/assets/projects/portfolio/marvel/01-1205.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/01-720.webp 720w, /assets/projects/portfolio/marvel/01-1205.webp 1205w",
+      "srcSet": "/assets/projects/portfolio/marvel/01-480.webp 480w, /assets/projects/portfolio/marvel/01-720.webp 720w, /assets/projects/portfolio/marvel/01-1205.webp 1205w",
       "alt": "Marvel — project photograph 1",
       "label": "Marvel — photograph 1",
       "fit": "cover",
@@ -330,7 +330,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marvel/02-1094.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/02-720.webp 720w, /assets/projects/portfolio/marvel/02-1094.webp 1094w",
+      "srcSet": "/assets/projects/portfolio/marvel/02-480.webp 480w, /assets/projects/portfolio/marvel/02-720.webp 720w, /assets/projects/portfolio/marvel/02-1094.webp 1094w",
       "alt": "Marvel — project photograph 2",
       "label": "Marvel — photograph 2",
       "fit": "contain",
@@ -340,7 +340,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marvel/03-1086.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/03-720.webp 720w, /assets/projects/portfolio/marvel/03-1086.webp 1086w",
+      "srcSet": "/assets/projects/portfolio/marvel/03-480.webp 480w, /assets/projects/portfolio/marvel/03-720.webp 720w, /assets/projects/portfolio/marvel/03-1086.webp 1086w",
       "alt": "Bathroom vanity at Marvel with a backlit LED mirror, black mixer tap and wall-hung grey cabinet against textured stone-effect tiles",
       "altAr": "وحدة حوض في حمام مشروع مارفل بمرآة LED بإضاءة خلفية وخلاط أسود وخزانة رمادية معلقة أمام تكسيات جدارية بملمس حجري",
       "label": "Marvel — photograph 3",
@@ -351,7 +351,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marvel/04-1086.webp",
-      "srcSet": "/assets/projects/portfolio/marvel/04-720.webp 720w, /assets/projects/portfolio/marvel/04-1086.webp 1086w",
+      "srcSet": "/assets/projects/portfolio/marvel/04-480.webp 480w, /assets/projects/portfolio/marvel/04-720.webp 720w, /assets/projects/portfolio/marvel/04-1086.webp 1086w",
       "alt": "Guest washroom at Marvel with a black veined vessel basin, a round strap-hung mirror and wave-textured wall tiles",
       "altAr": "حمام ضيوف في مشروع مارفل بحوض علوي أسود معرّق ومرآة دائرية معلقة بحزام وتكسيات جدارية بملمس متموج",
       "label": "Marvel — photograph 4",
@@ -374,7 +374,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bcbg/02-1600.webp",
-      "srcSet": "/assets/projects/portfolio/bcbg/02-480.webp 480w, /assets/projects/portfolio/bcbg/02-720.webp 720w, /assets/projects/portfolio/bcbg/02-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/bcbg/02-480.webp 480w, /assets/projects/portfolio/bcbg/02-720.webp 720w, /assets/projects/portfolio/bcbg/02-1080.webp 1080w, /assets/projects/portfolio/bcbg/02-1600.webp 1600w",
       "alt": "BCBG — project photograph 2",
       "label": "BCBG — photograph 2",
       "fit": "cover",
@@ -384,7 +384,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bcbg/03-1600.webp",
-      "srcSet": "/assets/projects/portfolio/bcbg/03-480.webp 480w, /assets/projects/portfolio/bcbg/03-720.webp 720w, /assets/projects/portfolio/bcbg/03-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/bcbg/03-480.webp 480w, /assets/projects/portfolio/bcbg/03-720.webp 720w, /assets/projects/portfolio/bcbg/03-1080.webp 1080w, /assets/projects/portfolio/bcbg/03-1600.webp 1600w",
       "alt": "BCBG — project photograph 3",
       "label": "BCBG — photograph 3",
       "fit": "cover",
@@ -394,7 +394,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bcbg/04-1495.webp",
-      "srcSet": "/assets/projects/portfolio/bcbg/04-480.webp 480w, /assets/projects/portfolio/bcbg/04-720.webp 720w, /assets/projects/portfolio/bcbg/04-1495.webp 1495w",
+      "srcSet": "/assets/projects/portfolio/bcbg/04-480.webp 480w, /assets/projects/portfolio/bcbg/04-720.webp 720w, /assets/projects/portfolio/bcbg/04-1080.webp 1080w, /assets/projects/portfolio/bcbg/04-1495.webp 1495w",
       "alt": "BCBG — project photograph 4",
       "label": "BCBG — photograph 4",
       "fit": "cover",
@@ -406,7 +406,7 @@ export const projectMedia = {
   "bsb": [
     {
       "src": "/assets/projects/portfolio/bsb/01-1600.webp",
-      "srcSet": "/assets/projects/portfolio/bsb/01-720.webp 720w, /assets/projects/portfolio/bsb/01-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/bsb/01-480.webp 480w, /assets/projects/portfolio/bsb/01-720.webp 720w, /assets/projects/portfolio/bsb/01-1080.webp 1080w, /assets/projects/portfolio/bsb/01-1600.webp 1600w",
       "alt": "BSB — project photograph 1",
       "label": "BSB — photograph 1",
       "fit": "cover",
@@ -416,7 +416,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bsb/02-1600.webp",
-      "srcSet": "/assets/projects/portfolio/bsb/02-720.webp 720w, /assets/projects/portfolio/bsb/02-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/bsb/02-480.webp 480w, /assets/projects/portfolio/bsb/02-720.webp 720w, /assets/projects/portfolio/bsb/02-1080.webp 1080w, /assets/projects/portfolio/bsb/02-1600.webp 1600w",
       "alt": "BSB — project photograph 2",
       "label": "BSB — photograph 2",
       "fit": "cover",
@@ -426,7 +426,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bsb/03-1600.webp",
-      "srcSet": "/assets/projects/portfolio/bsb/03-720.webp 720w, /assets/projects/portfolio/bsb/03-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/bsb/03-480.webp 480w, /assets/projects/portfolio/bsb/03-720.webp 720w, /assets/projects/portfolio/bsb/03-1080.webp 1080w, /assets/projects/portfolio/bsb/03-1600.webp 1600w",
       "alt": "BSB — project photograph 3",
       "label": "BSB — photograph 3",
       "fit": "cover",
@@ -436,7 +436,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/bsb/04-1188.webp",
-      "srcSet": "/assets/projects/portfolio/bsb/04-720.webp 720w, /assets/projects/portfolio/bsb/04-1188.webp 1188w",
+      "srcSet": "/assets/projects/portfolio/bsb/04-480.webp 480w, /assets/projects/portfolio/bsb/04-720.webp 720w, /assets/projects/portfolio/bsb/04-1188.webp 1188w",
       "alt": "BSB — project photograph 4",
       "label": "BSB — photograph 4",
       "fit": "cover",
@@ -448,7 +448,7 @@ export const projectMedia = {
   "desigual": [
     {
       "src": "/assets/projects/portfolio/desigual/01-1600.webp",
-      "srcSet": "/assets/projects/portfolio/desigual/01-720.webp 720w, /assets/projects/portfolio/desigual/01-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/desigual/01-480.webp 480w, /assets/projects/portfolio/desigual/01-720.webp 720w, /assets/projects/portfolio/desigual/01-1080.webp 1080w, /assets/projects/portfolio/desigual/01-1600.webp 1600w",
       "alt": "Desigual — project photograph 1",
       "label": "Desigual — photograph 1",
       "fit": "cover",
@@ -458,7 +458,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/desigual/02-1188.webp",
-      "srcSet": "/assets/projects/portfolio/desigual/02-720.webp 720w, /assets/projects/portfolio/desigual/02-1188.webp 1188w",
+      "srcSet": "/assets/projects/portfolio/desigual/02-480.webp 480w, /assets/projects/portfolio/desigual/02-720.webp 720w, /assets/projects/portfolio/desigual/02-1188.webp 1188w",
       "alt": "Desigual — project photograph 2",
       "label": "Desigual — photograph 2",
       "fit": "cover",
@@ -468,7 +468,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/desigual/03-1196.webp",
-      "srcSet": "/assets/projects/portfolio/desigual/03-720.webp 720w, /assets/projects/portfolio/desigual/03-1196.webp 1196w",
+      "srcSet": "/assets/projects/portfolio/desigual/03-480.webp 480w, /assets/projects/portfolio/desigual/03-720.webp 720w, /assets/projects/portfolio/desigual/03-1196.webp 1196w",
       "alt": "Desigual — project photograph 3",
       "label": "Desigual — photograph 3",
       "fit": "cover",
@@ -478,7 +478,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/desigual/04-1600.webp",
-      "srcSet": "/assets/projects/portfolio/desigual/04-720.webp 720w, /assets/projects/portfolio/desigual/04-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/desigual/04-480.webp 480w, /assets/projects/portfolio/desigual/04-720.webp 720w, /assets/projects/portfolio/desigual/04-1080.webp 1080w, /assets/projects/portfolio/desigual/04-1600.webp 1600w",
       "alt": "Desigual — project photograph 4",
       "label": "Desigual — photograph 4",
       "fit": "cover",
@@ -488,7 +488,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/desigual/05-1193.webp",
-      "srcSet": "/assets/projects/portfolio/desigual/05-720.webp 720w, /assets/projects/portfolio/desigual/05-1193.webp 1193w",
+      "srcSet": "/assets/projects/portfolio/desigual/05-480.webp 480w, /assets/projects/portfolio/desigual/05-720.webp 720w, /assets/projects/portfolio/desigual/05-1193.webp 1193w",
       "alt": "Desigual — project photograph 5",
       "label": "Desigual — photograph 5",
       "fit": "cover",
@@ -500,7 +500,7 @@ export const projectMedia = {
   "marina-rinaldi": [
     {
       "src": "/assets/projects/portfolio/marina-rinaldi/01-1350.webp",
-      "srcSet": "/assets/projects/portfolio/marina-rinaldi/01-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/01-1350.webp 1350w",
+      "srcSet": "/assets/projects/portfolio/marina-rinaldi/01-480.webp 480w, /assets/projects/portfolio/marina-rinaldi/01-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/01-1080.webp 1080w, /assets/projects/portfolio/marina-rinaldi/01-1350.webp 1350w",
       "alt": "Marina Rinaldi — project photograph 1",
       "label": "Marina Rinaldi — photograph 1",
       "fit": "cover",
@@ -510,7 +510,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marina-rinaldi/02-1184.webp",
-      "srcSet": "/assets/projects/portfolio/marina-rinaldi/02-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/02-1184.webp 1184w",
+      "srcSet": "/assets/projects/portfolio/marina-rinaldi/02-480.webp 480w, /assets/projects/portfolio/marina-rinaldi/02-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/02-1184.webp 1184w",
       "alt": "Marina Rinaldi — project photograph 2",
       "label": "Marina Rinaldi — photograph 2",
       "fit": "cover",
@@ -520,7 +520,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marina-rinaldi/03-1198.webp",
-      "srcSet": "/assets/projects/portfolio/marina-rinaldi/03-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/03-1198.webp 1198w",
+      "srcSet": "/assets/projects/portfolio/marina-rinaldi/03-480.webp 480w, /assets/projects/portfolio/marina-rinaldi/03-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/03-1198.webp 1198w",
       "alt": "Marina Rinaldi — project photograph 3",
       "label": "Marina Rinaldi — photograph 3",
       "fit": "cover",
@@ -530,7 +530,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/marina-rinaldi/04-1018.webp",
-      "srcSet": "/assets/projects/portfolio/marina-rinaldi/04-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/04-1018.webp 1018w",
+      "srcSet": "/assets/projects/portfolio/marina-rinaldi/04-480.webp 480w, /assets/projects/portfolio/marina-rinaldi/04-720.webp 720w, /assets/projects/portfolio/marina-rinaldi/04-1018.webp 1018w",
       "alt": "Marina Rinaldi — project photograph 4",
       "label": "Marina Rinaldi — photograph 4",
       "fit": "contain",
@@ -542,7 +542,7 @@ export const projectMedia = {
   "sky-offices": [
     {
       "src": "/assets/projects/portfolio/sky-offices/01-918.webp",
-      "srcSet": "/assets/projects/portfolio/sky-offices/01-720.webp 720w, /assets/projects/portfolio/sky-offices/01-918.webp 918w",
+      "srcSet": "/assets/projects/portfolio/sky-offices/01-480.webp 480w, /assets/projects/portfolio/sky-offices/01-720.webp 720w, /assets/projects/portfolio/sky-offices/01-918.webp 918w",
       "alt": "Sky Offices — project photograph 1",
       "label": "Sky Offices — photograph 1",
       "fit": "contain",
@@ -552,7 +552,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/sky-offices/02-1424.webp",
-      "srcSet": "/assets/projects/portfolio/sky-offices/02-720.webp 720w, /assets/projects/portfolio/sky-offices/02-1424.webp 1424w",
+      "srcSet": "/assets/projects/portfolio/sky-offices/02-480.webp 480w, /assets/projects/portfolio/sky-offices/02-720.webp 720w, /assets/projects/portfolio/sky-offices/02-1080.webp 1080w, /assets/projects/portfolio/sky-offices/02-1424.webp 1424w",
       "alt": "Sky Offices — project photograph 2",
       "label": "Sky Offices — photograph 2",
       "fit": "cover",
@@ -562,7 +562,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/sky-offices/03-920.webp",
-      "srcSet": "/assets/projects/portfolio/sky-offices/03-720.webp 720w, /assets/projects/portfolio/sky-offices/03-920.webp 920w",
+      "srcSet": "/assets/projects/portfolio/sky-offices/03-480.webp 480w, /assets/projects/portfolio/sky-offices/03-720.webp 720w, /assets/projects/portfolio/sky-offices/03-920.webp 920w",
       "alt": "Sky Offices — project photograph 3",
       "label": "Sky Offices — photograph 3",
       "fit": "contain",
@@ -574,7 +574,7 @@ export const projectMedia = {
   "voda": [
     {
       "src": "/assets/projects/portfolio/voda/01-1113.webp",
-      "srcSet": "/assets/projects/portfolio/voda/01-720.webp 720w, /assets/projects/portfolio/voda/01-1113.webp 1113w",
+      "srcSet": "/assets/projects/portfolio/voda/01-480.webp 480w, /assets/projects/portfolio/voda/01-720.webp 720w, /assets/projects/portfolio/voda/01-1113.webp 1113w",
       "alt": "Voda — project photograph 1",
       "label": "Voda — photograph 1",
       "fit": "contain",
@@ -584,7 +584,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/voda/02-1127.webp",
-      "srcSet": "/assets/projects/portfolio/voda/02-720.webp 720w, /assets/projects/portfolio/voda/02-1127.webp 1127w",
+      "srcSet": "/assets/projects/portfolio/voda/02-480.webp 480w, /assets/projects/portfolio/voda/02-720.webp 720w, /assets/projects/portfolio/voda/02-1127.webp 1127w",
       "alt": "Voda — project photograph 2",
       "label": "Voda — photograph 2",
       "fit": "contain",
@@ -594,7 +594,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/voda/03-1105.webp",
-      "srcSet": "/assets/projects/portfolio/voda/03-720.webp 720w, /assets/projects/portfolio/voda/03-1105.webp 1105w",
+      "srcSet": "/assets/projects/portfolio/voda/03-480.webp 480w, /assets/projects/portfolio/voda/03-720.webp 720w, /assets/projects/portfolio/voda/03-1105.webp 1105w",
       "alt": "Voda — project photograph 3",
       "label": "Voda — photograph 3",
       "fit": "contain",
@@ -617,7 +617,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/02-1448.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/02-480.webp 480w, /assets/projects/portfolio/stream-3/02-720.webp 720w, /assets/projects/portfolio/stream-3/02-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/stream-3/02-480.webp 480w, /assets/projects/portfolio/stream-3/02-720.webp 720w, /assets/projects/portfolio/stream-3/02-1080.webp 1080w, /assets/projects/portfolio/stream-3/02-1448.webp 1448w",
       "alt": "Reinforcement and concrete works with the project team at Stream 3",
       "altAr": "أعمال التسليح والخرسانة بمشاركة فريق المشروع في ستريم 3",
       "label": "Stream 3 — photograph 2",
@@ -639,7 +639,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/04-1600.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/04-480.webp 480w, /assets/projects/portfolio/stream-3/04-720.webp 720w, /assets/projects/portfolio/stream-3/04-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/stream-3/04-480.webp 480w, /assets/projects/portfolio/stream-3/04-720.webp 720w, /assets/projects/portfolio/stream-3/04-1080.webp 1080w, /assets/projects/portfolio/stream-3/04-1600.webp 1600w",
       "alt": "Wide view of the Stream 3 residential buildings during facade finishing works",
       "altAr": "منظر واسع لمباني ستريم 3 السكنية خلال أعمال تشطيب الواجهات",
       "label": "Stream 3 — photograph 4",
@@ -650,7 +650,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/05-1448.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/05-480.webp 480w, /assets/projects/portfolio/stream-3/05-720.webp 720w, /assets/projects/portfolio/stream-3/05-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/stream-3/05-480.webp 480w, /assets/projects/portfolio/stream-3/05-720.webp 720w, /assets/projects/portfolio/stream-3/05-1080.webp 1080w, /assets/projects/portfolio/stream-3/05-1448.webp 1448w",
       "alt": "Stream 3 residential buildings with completed facades and ongoing site works",
       "altAr": "مباني ستريم 3 السكنية بواجهات مكتملة وأعمال موقع جارية",
       "label": "Stream 3 — photograph 5",
@@ -661,7 +661,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/06-1600.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/06-480.webp 480w, /assets/projects/portfolio/stream-3/06-720.webp 720w, /assets/projects/portfolio/stream-3/06-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/stream-3/06-480.webp 480w, /assets/projects/portfolio/stream-3/06-720.webp 720w, /assets/projects/portfolio/stream-3/06-1080.webp 1080w, /assets/projects/portfolio/stream-3/06-1600.webp 1600w",
       "alt": "Panoramic view of Stream 3 balconies and facade finishing works",
       "altAr": "منظر بانورامي لشرفات ستريم 3 وأعمال تشطيب الواجهات",
       "label": "Stream 3 — photograph 6",
@@ -672,7 +672,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/07-1448.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/07-480.webp 480w, /assets/projects/portfolio/stream-3/07-720.webp 720w, /assets/projects/portfolio/stream-3/07-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/stream-3/07-480.webp 480w, /assets/projects/portfolio/stream-3/07-720.webp 720w, /assets/projects/portfolio/stream-3/07-1080.webp 1080w, /assets/projects/portfolio/stream-3/07-1448.webp 1448w",
       "alt": "Low-angle view of completed balconies across the Stream 3 facades",
       "altAr": "منظر من زاوية منخفضة للشرفات المكتملة بواجهات ستريم 3",
       "label": "Stream 3 — photograph 7",
@@ -683,7 +683,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/08-1448.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/08-480.webp 480w, /assets/projects/portfolio/stream-3/08-720.webp 720w, /assets/projects/portfolio/stream-3/08-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/stream-3/08-480.webp 480w, /assets/projects/portfolio/stream-3/08-720.webp 720w, /assets/projects/portfolio/stream-3/08-1080.webp 1080w, /assets/projects/portfolio/stream-3/08-1448.webp 1448w",
       "alt": "Stream 3 residential facade viewed from the corner during final works",
       "altAr": "واجهة مبنى سكني في ستريم 3 من زاوية جانبية خلال الأعمال النهائية",
       "label": "Stream 3 — photograph 8",
@@ -694,7 +694,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/09-1448.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/09-480.webp 480w, /assets/projects/portfolio/stream-3/09-720.webp 720w, /assets/projects/portfolio/stream-3/09-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/stream-3/09-480.webp 480w, /assets/projects/portfolio/stream-3/09-720.webp 720w, /assets/projects/portfolio/stream-3/09-1080.webp 1080w, /assets/projects/portfolio/stream-3/09-1448.webp 1448w",
       "alt": "Stream 3 facade with scaffolding during exterior finishing",
       "altAr": "واجهة ستريم 3 والسقالات أثناء أعمال التشطيبات الخارجية",
       "label": "Stream 3 — photograph 9",
@@ -727,7 +727,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/12-1572.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/12-480.webp 480w, /assets/projects/portfolio/stream-3/12-720.webp 720w, /assets/projects/portfolio/stream-3/12-1572.webp 1572w",
+      "srcSet": "/assets/projects/portfolio/stream-3/12-480.webp 480w, /assets/projects/portfolio/stream-3/12-720.webp 720w, /assets/projects/portfolio/stream-3/12-1080.webp 1080w, /assets/projects/portfolio/stream-3/12-1572.webp 1572w",
       "alt": "Completed Stream 3 apartment interior with glazed balcony doors and polished stone flooring",
       "altAr": "تصميم داخلي مكتمل لإحدى وحدات ستريم 3 بأبواب زجاجية للشرفة وأرضيات حجرية مصقولة",
       "label": "Stream 3 — photograph 12",
@@ -738,7 +738,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/stream-3/13-1570.webp",
-      "srcSet": "/assets/projects/portfolio/stream-3/13-480.webp 480w, /assets/projects/portfolio/stream-3/13-720.webp 720w, /assets/projects/portfolio/stream-3/13-1570.webp 1570w",
+      "srcSet": "/assets/projects/portfolio/stream-3/13-480.webp 480w, /assets/projects/portfolio/stream-3/13-720.webp 720w, /assets/projects/portfolio/stream-3/13-1080.webp 1080w, /assets/projects/portfolio/stream-3/13-1570.webp 1570w",
       "alt": "Stream 3 elevator lobby with stone cladding and timber ceiling detail",
       "altAr": "ردهة المصاعد في ستريم 3 بكسوة حجرية وتفاصيل سقف خشبي",
       "label": "Stream 3 — photograph 13",
@@ -773,7 +773,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/02-1572.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/02-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/02-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/02-1572.webp 1572w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/02-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/02-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/02-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/02-1572.webp 1572w",
       "alt": "Circular reinforcement work at the Safi Al Din Gowhar project",
       "altAr": "أعمال تسليح دائرية في مشروع صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 2",
@@ -784,7 +784,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/03-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/03-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/03-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/03-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/03-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/03-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/03-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/03-1600.webp 1600w",
       "alt": "Excavation and circular foundation work at Safi Al Din Gowhar",
       "altAr": "أعمال الحفر والأساسات الدائرية في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 3",
@@ -795,7 +795,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/04-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/04-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/04-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/04-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/04-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/04-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/04-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/04-1600.webp 1600w",
       "alt": "Wide view of the excavation work at Safi Al Din Gowhar",
       "altAr": "منظر واسع لأعمال الحفر في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 4",
@@ -806,7 +806,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/05-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/05-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/05-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/05-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/05-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/05-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/05-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/05-1600.webp 1600w",
       "alt": "Site work on a reinforced circular structure at Safi Al Din Gowhar",
       "altAr": "أعمال الموقع على منشأ دائري مسلح في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 5",
@@ -817,7 +817,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/06-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/06-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/06-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/06-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/06-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/06-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/06-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/06-1600.webp 1600w",
       "alt": "Overhead view of curved reinforcement work at Safi Al Din Gowhar",
       "altAr": "منظر علوي لأعمال التسليح المنحنية في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 6",
@@ -828,7 +828,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/07-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/07-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/07-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/07-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/07-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/07-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/07-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/07-1600.webp 1600w",
       "alt": "Waterproofed circular structure during work at Safi Al Din Gowhar",
       "altAr": "منشأ دائري معزول أثناء العمل في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 7",
@@ -839,7 +839,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/08-1568.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/08-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/08-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/08-1568.webp 1568w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/08-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/08-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/08-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/08-1568.webp 1568w",
       "alt": "Drainage installation work at the Safi Al Din Gowhar project",
       "altAr": "أعمال تركيب الصرف في مشروع صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 8",
@@ -850,7 +850,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/09-1567.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/09-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/09-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/09-1567.webp 1567w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/09-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/09-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/09-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/09-1567.webp 1567w",
       "alt": "Wall finishing work at the Safi Al Din Gowhar project",
       "altAr": "أعمال تشطيب الجدران في مشروع صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 9",
@@ -861,7 +861,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/10-1564.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/10-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/10-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/10-1564.webp 1564w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/10-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/10-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/10-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/10-1564.webp 1564w",
       "alt": "Site team working at the Safi Al Din Gowhar project",
       "altAr": "فريق الموقع يعمل في مشروع صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 10",
@@ -872,7 +872,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/11-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/11-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/11-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/11-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/11-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/11-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/11-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/11-1600.webp 1600w",
       "alt": "Completed interior courtyard and staircase at Safi Al Din Gowhar",
       "altAr": "الفناء الداخلي والدرج بعد اكتمالهما في صفي الدين جوهر",
       "label": "Safi Al Din Gowhar — photograph 11",
@@ -883,7 +883,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/safi-al-din-gowhar/12-1600.webp",
-      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/12-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/12-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/12-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/safi-al-din-gowhar/12-480.webp 480w, /assets/projects/portfolio/safi-al-din-gowhar/12-720.webp 720w, /assets/projects/portfolio/safi-al-din-gowhar/12-1080.webp 1080w, /assets/projects/portfolio/safi-al-din-gowhar/12-1600.webp 1600w",
       "alt": "Completed Safi Al Din Gowhar building seen from above",
       "altAr": "مبنى صفي الدين جوهر بعد اكتماله من منظور علوي",
       "label": "Safi Al Din Gowhar — photograph 12",
@@ -906,7 +906,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp",
-      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp 1562w",
+      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-480.webp 480w, /assets/projects/portfolio/beit-al-razzaz/northern-side/02-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/02-1080.webp 1080w, /assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp 1562w",
       "alt": "Beit Al Razzaz — project photograph 2",
       "label": "Beit Al Razzaz — photograph 2",
       "fit": "cover",
@@ -916,7 +916,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp",
-      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp 1570w",
+      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-480.webp 480w, /assets/projects/portfolio/beit-al-razzaz/northern-side/03-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/03-1080.webp 1080w, /assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp 1570w",
       "alt": "Beit Al Razzaz — project photograph 3",
       "label": "Beit Al Razzaz — photograph 3",
       "fit": "cover",
@@ -926,7 +926,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp",
-      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp 1563w",
+      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-480.webp 480w, /assets/projects/portfolio/beit-al-razzaz/northern-side/04-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/04-1080.webp 1080w, /assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp 1563w",
       "alt": "Beit Al Razzaz — project photograph 4",
       "label": "Beit Al Razzaz — photograph 4",
       "fit": "cover",
@@ -936,7 +936,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp",
-      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp 1586w",
+      "srcSet": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-480.webp 480w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-1080.webp 1080w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp 1586w",
       "alt": "Beit Al Razzaz — project photograph 5",
       "label": "Beit Al Razzaz — photograph 5",
       "fit": "cover",
@@ -948,7 +948,7 @@ export const projectMedia = {
   "down-town-1": [
     {
       "src": "/assets/projects/portfolio/down-town-1/01-1543.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/01-720.webp 720w, /assets/projects/portfolio/down-town-1/01-1543.webp 1543w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/01-480.webp 480w, /assets/projects/portfolio/down-town-1/01-720.webp 720w, /assets/projects/portfolio/down-town-1/01-1080.webp 1080w, /assets/projects/portfolio/down-town-1/01-1543.webp 1543w",
       "alt": "Architectural rendering selected as the Downtown 1 Mall project cover",
       "altAr": "التصميم المعماري المختار غلافًا لمشروع داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 1",
@@ -959,7 +959,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/02-1086.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/02-720.webp 720w, /assets/projects/portfolio/down-town-1/02-1086.webp 1086w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/02-480.webp 480w, /assets/projects/portfolio/down-town-1/02-720.webp 720w, /assets/projects/portfolio/down-town-1/02-1086.webp 1086w",
       "alt": "Sunlit concrete atrium under construction at Downtown 1 Mall",
       "altAr": "فناء خرساني مضاء طبيعيًا قيد الإنشاء في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 2",
@@ -970,7 +970,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/03-1086.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/03-720.webp 720w, /assets/projects/portfolio/down-town-1/03-1086.webp 1086w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/03-480.webp 480w, /assets/projects/portfolio/down-town-1/03-720.webp 720w, /assets/projects/portfolio/down-town-1/03-1086.webp 1086w",
       "alt": "SUMMIT crew members working beneath building services at Downtown 1 Mall",
       "altAr": "فريق سوميت يعمل أسفل تمديدات المبنى في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 3",
@@ -981,7 +981,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/04-1086.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/04-720.webp 720w, /assets/projects/portfolio/down-town-1/04-1086.webp 1086w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/04-480.webp 480w, /assets/projects/portfolio/down-town-1/04-720.webp 720w, /assets/projects/portfolio/down-town-1/04-1086.webp 1086w",
       "alt": "Interior construction corridor with scaffolding at Downtown 1 Mall",
       "altAr": "ممر إنشاءات داخلي به سقالات في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 4",
@@ -992,7 +992,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/05-941.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/05-720.webp 720w, /assets/projects/portfolio/down-town-1/05-941.webp 941w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/05-480.webp 480w, /assets/projects/portfolio/down-town-1/05-720.webp 720w, /assets/projects/portfolio/down-town-1/05-941.webp 941w",
       "alt": "Sunlit interior scaffolding at the Downtown 1 Mall project",
       "altAr": "سقالات داخلية مضاءة طبيعيًا في مشروع داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 5",
@@ -1003,7 +1003,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/06-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/06-720.webp 720w, /assets/projects/portfolio/down-town-1/06-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/06-480.webp 480w, /assets/projects/portfolio/down-town-1/06-720.webp 720w, /assets/projects/portfolio/down-town-1/06-1080.webp 1080w, /assets/projects/portfolio/down-town-1/06-1600.webp 1600w",
       "alt": "Overhead building services installation at Downtown 1 Mall",
       "altAr": "تركيبات خدمات المبنى العلوية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 6",
@@ -1014,7 +1014,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/07-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/07-720.webp 720w, /assets/projects/portfolio/down-town-1/07-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/07-480.webp 480w, /assets/projects/portfolio/down-town-1/07-720.webp 720w, /assets/projects/portfolio/down-town-1/07-1080.webp 1080w, /assets/projects/portfolio/down-town-1/07-1600.webp 1600w",
       "alt": "Building services work in progress at Downtown 1 Mall",
       "altAr": "أعمال خدمات المبنى قيد التنفيذ في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 7",
@@ -1025,7 +1025,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/08-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/08-720.webp 720w, /assets/projects/portfolio/down-town-1/08-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/08-480.webp 480w, /assets/projects/portfolio/down-town-1/08-720.webp 720w, /assets/projects/portfolio/down-town-1/08-1080.webp 1080w, /assets/projects/portfolio/down-town-1/08-1600.webp 1600w",
       "alt": "Site team inspecting overhead services at Downtown 1 Mall",
       "altAr": "فريق الموقع يعاين الخدمات العلوية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 8",
@@ -1036,7 +1036,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/09-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/09-720.webp 720w, /assets/projects/portfolio/down-town-1/09-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/09-480.webp 480w, /assets/projects/portfolio/down-town-1/09-720.webp 720w, /assets/projects/portfolio/down-town-1/09-1080.webp 1080w, /assets/projects/portfolio/down-town-1/09-1600.webp 1600w",
       "alt": "Interior construction progress at Downtown 1 Mall",
       "altAr": "تقدم أعمال الإنشاءات الداخلية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 9",
@@ -1047,7 +1047,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/10-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/10-720.webp 720w, /assets/projects/portfolio/down-town-1/10-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/10-480.webp 480w, /assets/projects/portfolio/down-town-1/10-720.webp 720w, /assets/projects/portfolio/down-town-1/10-1080.webp 1080w, /assets/projects/portfolio/down-town-1/10-1600.webp 1600w",
       "alt": "Installation work along an interior passage at Downtown 1 Mall",
       "altAr": "أعمال التركيبات داخل ممر في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 10",
@@ -1058,7 +1058,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/11-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/11-720.webp 720w, /assets/projects/portfolio/down-town-1/11-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/11-480.webp 480w, /assets/projects/portfolio/down-town-1/11-720.webp 720w, /assets/projects/portfolio/down-town-1/11-1080.webp 1080w, /assets/projects/portfolio/down-town-1/11-1600.webp 1600w",
       "alt": "Overhead service routes during construction at Downtown 1 Mall",
       "altAr": "مسارات الخدمات العلوية أثناء الإنشاء في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 11",
@@ -1069,7 +1069,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/12-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/12-720.webp 720w, /assets/projects/portfolio/down-town-1/12-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/12-480.webp 480w, /assets/projects/portfolio/down-town-1/12-720.webp 720w, /assets/projects/portfolio/down-town-1/12-1080.webp 1080w, /assets/projects/portfolio/down-town-1/12-1600.webp 1600w",
       "alt": "Interior construction corridor and scaffolding at Downtown 1 Mall",
       "altAr": "ممر إنشاءات داخلي وسقالات في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 12",
@@ -1080,7 +1080,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/13-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/13-720.webp 720w, /assets/projects/portfolio/down-town-1/13-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/13-480.webp 480w, /assets/projects/portfolio/down-town-1/13-720.webp 720w, /assets/projects/portfolio/down-town-1/13-1080.webp 1080w, /assets/projects/portfolio/down-town-1/13-1600.webp 1600w",
       "alt": "Construction work in progress at Downtown 1 Mall",
       "altAr": "أعمال الإنشاءات قيد التنفيذ في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 13",
@@ -1091,7 +1091,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/14-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/14-720.webp 720w, /assets/projects/portfolio/down-town-1/14-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/14-480.webp 480w, /assets/projects/portfolio/down-town-1/14-720.webp 720w, /assets/projects/portfolio/down-town-1/14-1080.webp 1080w, /assets/projects/portfolio/down-town-1/14-1600.webp 1600w",
       "alt": "Interior services installation at Downtown 1 Mall",
       "altAr": "تركيبات الخدمات الداخلية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 14",
@@ -1102,7 +1102,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/15-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/15-720.webp 720w, /assets/projects/portfolio/down-town-1/15-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/15-480.webp 480w, /assets/projects/portfolio/down-town-1/15-720.webp 720w, /assets/projects/portfolio/down-town-1/15-1080.webp 1080w, /assets/projects/portfolio/down-town-1/15-1600.webp 1600w",
       "alt": "Interior fit-out progress at Downtown 1 Mall",
       "altAr": "تقدم أعمال التشطيبات الداخلية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 15",
@@ -1113,7 +1113,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/16-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/16-720.webp 720w, /assets/projects/portfolio/down-town-1/16-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/16-480.webp 480w, /assets/projects/portfolio/down-town-1/16-720.webp 720w, /assets/projects/portfolio/down-town-1/16-1080.webp 1080w, /assets/projects/portfolio/down-town-1/16-1600.webp 1600w",
       "alt": "Interior construction detail at Downtown 1 Mall",
       "altAr": "تفاصيل الإنشاءات الداخلية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 16",
@@ -1124,7 +1124,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/17-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/17-720.webp 720w, /assets/projects/portfolio/down-town-1/17-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/down-town-1/17-480.webp 480w, /assets/projects/portfolio/down-town-1/17-720.webp 720w, /assets/projects/portfolio/down-town-1/17-1080.webp 1080w, /assets/projects/portfolio/down-town-1/17-1600.webp 1600w",
       "alt": "SUMMIT site work at Downtown 1 Mall",
       "altAr": "أعمال سوميت في موقع داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 17",
@@ -1137,7 +1137,7 @@ export const projectMedia = {
   "soma-bay": [
     {
       "src": "/assets/projects/portfolio/soma-bay/01-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/01-720.webp 720w, /assets/projects/portfolio/soma-bay/01-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/01-480.webp 480w, /assets/projects/portfolio/soma-bay/01-720.webp 720w, /assets/projects/portfolio/soma-bay/01-1080.webp 1080w, /assets/projects/portfolio/soma-bay/01-1600.webp 1600w",
       "alt": "Soma Bay construction site with reinforced concrete work in progress",
       "altAr": "موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ",
       "label": "Soma Bay — photograph 1",
@@ -1148,7 +1148,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/16-1030.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/16-720.webp 720w, /assets/projects/portfolio/soma-bay/16-1030.webp 1030w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/16-480.webp 480w, /assets/projects/portfolio/soma-bay/16-720.webp 720w, /assets/projects/portfolio/soma-bay/16-1030.webp 1030w",
       "alt": "Architectural rendering of the Soma Bay residential buildings and landscaped walkways at dusk",
       "altAr": "تصور معماري لمباني سوما باي السكنية وممراتها المنسقة وقت الغروب",
       "rendering": true,
@@ -1160,7 +1160,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/20-1448.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/20-720.webp 720w, /assets/projects/portfolio/soma-bay/20-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/20-480.webp 480w, /assets/projects/portfolio/soma-bay/20-720.webp 720w, /assets/projects/portfolio/soma-bay/20-1080.webp 1080w, /assets/projects/portfolio/soma-bay/20-1448.webp 1448w",
       "alt": "Wide view of the Soma Bay site with a building in timber formwork and shoring beside a run of foundation formwork",
       "altAr": "منظر واسع لموقع سوما باي يظهر مبنى داخل الشدات والدعامات الخشبية بجوار امتداد شدات الأساسات",
       "label": "Soma Bay — photograph 20",
@@ -1171,7 +1171,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/21-1448.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/21-720.webp 720w, /assets/projects/portfolio/soma-bay/21-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/21-480.webp 480w, /assets/projects/portfolio/soma-bay/21-720.webp 720w, /assets/projects/portfolio/soma-bay/21-1080.webp 1080w, /assets/projects/portfolio/soma-bay/21-1448.webp 1448w",
       "alt": "Soma Bay building enclosed in timber formwork and shoring, with formwork timber stacked on site",
       "altAr": "مبنى في سوما باي محاط بالشدات والدعامات الخشبية، مع أخشاب الشدات مرصوصة في الموقع",
       "label": "Soma Bay — photograph 21",
@@ -1182,7 +1182,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/17-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/17-720.webp 720w, /assets/projects/portfolio/soma-bay/17-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/17-480.webp 480w, /assets/projects/portfolio/soma-bay/17-720.webp 720w, /assets/projects/portfolio/soma-bay/17-1080.webp 1080w, /assets/projects/portfolio/soma-bay/17-1600.webp 1600w",
       "alt": "Concrete being placed into timber foundation formwork at Soma Bay, with the pump truck and mixer behind",
       "altAr": "صب الخرسانة داخل الشدة الخشبية للأساسات في سوما باي وخلفها مضخة وخلاطة الخرسانة",
       "label": "Soma Bay — photograph 17",
@@ -1193,7 +1193,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/02-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/02-720.webp 720w, /assets/projects/portfolio/soma-bay/02-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/02-480.webp 480w, /assets/projects/portfolio/soma-bay/02-720.webp 720w, /assets/projects/portfolio/soma-bay/02-1080.webp 1080w, /assets/projects/portfolio/soma-bay/02-1600.webp 1600w",
       "alt": "Wide view of reinforced concrete works at Soma Bay",
       "altAr": "منظر واسع لأعمال الخرسانة المسلحة في سوما باي",
       "label": "Soma Bay — photograph 2",
@@ -1204,7 +1204,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/03-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/03-720.webp 720w, /assets/projects/portfolio/soma-bay/03-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/03-480.webp 480w, /assets/projects/portfolio/soma-bay/03-720.webp 720w, /assets/projects/portfolio/soma-bay/03-1080.webp 1080w, /assets/projects/portfolio/soma-bay/03-1600.webp 1600w",
       "alt": "Reinforced concrete construction progress at Soma Bay",
       "altAr": "تقدم أعمال الإنشاءات الخرسانية المسلحة في سوما باي",
       "label": "Soma Bay — photograph 3",
@@ -1215,7 +1215,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/04-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/04-720.webp 720w, /assets/projects/portfolio/soma-bay/04-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/04-480.webp 480w, /assets/projects/portfolio/soma-bay/04-720.webp 720w, /assets/projects/portfolio/soma-bay/04-1080.webp 1080w, /assets/projects/portfolio/soma-bay/04-1600.webp 1600w",
       "alt": "Reinforcement and formwork across the Soma Bay construction site",
       "altAr": "أعمال التسليح والشدات في موقع إنشاءات سوما باي",
       "label": "Soma Bay — photograph 4",
@@ -1226,7 +1226,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/05-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/05-720.webp 720w, /assets/projects/portfolio/soma-bay/05-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/05-480.webp 480w, /assets/projects/portfolio/soma-bay/05-720.webp 720w, /assets/projects/portfolio/soma-bay/05-1080.webp 1080w, /assets/projects/portfolio/soma-bay/05-1600.webp 1600w",
       "alt": "Structural construction work at Soma Bay",
       "altAr": "أعمال الإنشاءات الهيكلية في سوما باي",
       "label": "Soma Bay — photograph 5",
@@ -1237,7 +1237,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/06-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/06-720.webp 720w, /assets/projects/portfolio/soma-bay/06-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/06-480.webp 480w, /assets/projects/portfolio/soma-bay/06-720.webp 720w, /assets/projects/portfolio/soma-bay/06-1080.webp 1080w, /assets/projects/portfolio/soma-bay/06-1600.webp 1600w",
       "alt": "Concrete structure under construction at Soma Bay",
       "altAr": "منشأ خرساني قيد التنفيذ في سوما باي",
       "label": "Soma Bay — photograph 6",
@@ -1248,7 +1248,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/07-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/07-720.webp 720w, /assets/projects/portfolio/soma-bay/07-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/07-480.webp 480w, /assets/projects/portfolio/soma-bay/07-720.webp 720w, /assets/projects/portfolio/soma-bay/07-1080.webp 1080w, /assets/projects/portfolio/soma-bay/07-1600.webp 1600w",
       "alt": "Construction team working among reinforced concrete elements at Soma Bay",
       "altAr": "فريق الإنشاءات يعمل بين عناصر الخرسانة المسلحة في سوما باي",
       "label": "Soma Bay — photograph 7",
@@ -1259,7 +1259,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/08-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/08-720.webp 720w, /assets/projects/portfolio/soma-bay/08-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/08-480.webp 480w, /assets/projects/portfolio/soma-bay/08-720.webp 720w, /assets/projects/portfolio/soma-bay/08-1080.webp 1080w, /assets/projects/portfolio/soma-bay/08-1600.webp 1600w",
       "alt": "Construction activity and reinforcement work at Soma Bay",
       "altAr": "أنشطة الإنشاء وأعمال التسليح في سوما باي",
       "label": "Soma Bay — photograph 8",
@@ -1270,7 +1270,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/09-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/09-720.webp 720w, /assets/projects/portfolio/soma-bay/09-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/09-480.webp 480w, /assets/projects/portfolio/soma-bay/09-720.webp 720w, /assets/projects/portfolio/soma-bay/09-1080.webp 1080w, /assets/projects/portfolio/soma-bay/09-1600.webp 1600w",
       "alt": "Reinforcement work in progress at Soma Bay",
       "altAr": "أعمال التسليح قيد التنفيذ في سوما باي",
       "label": "Soma Bay — photograph 9",
@@ -1281,7 +1281,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/10-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/10-720.webp 720w, /assets/projects/portfolio/soma-bay/10-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/10-480.webp 480w, /assets/projects/portfolio/soma-bay/10-720.webp 720w, /assets/projects/portfolio/soma-bay/10-1080.webp 1080w, /assets/projects/portfolio/soma-bay/10-1600.webp 1600w",
       "alt": "Concrete construction detail at Soma Bay",
       "altAr": "تفاصيل الإنشاءات الخرسانية في سوما باي",
       "label": "Soma Bay — photograph 10",
@@ -1292,7 +1292,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/11-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/11-720.webp 720w, /assets/projects/portfolio/soma-bay/11-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/11-480.webp 480w, /assets/projects/portfolio/soma-bay/11-720.webp 720w, /assets/projects/portfolio/soma-bay/11-1080.webp 1080w, /assets/projects/portfolio/soma-bay/11-1600.webp 1600w",
       "alt": "Reinforcement installation in progress at Soma Bay",
       "altAr": "تركيب حديد التسليح قيد التنفيذ في سوما باي",
       "label": "Soma Bay — photograph 11",
@@ -1303,7 +1303,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/12-1280.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/12-720.webp 720w, /assets/projects/portfolio/soma-bay/12-1280.webp 1280w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/12-480.webp 480w, /assets/projects/portfolio/soma-bay/12-720.webp 720w, /assets/projects/portfolio/soma-bay/12-1080.webp 1080w, /assets/projects/portfolio/soma-bay/12-1280.webp 1280w",
       "alt": "Construction progress at the Soma Bay site",
       "altAr": "تقدم أعمال الإنشاءات في موقع سوما باي",
       "label": "Soma Bay — photograph 12",
@@ -1314,7 +1314,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/13-1280.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/13-720.webp 720w, /assets/projects/portfolio/soma-bay/13-1280.webp 1280w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/13-480.webp 480w, /assets/projects/portfolio/soma-bay/13-720.webp 720w, /assets/projects/portfolio/soma-bay/13-1080.webp 1080w, /assets/projects/portfolio/soma-bay/13-1280.webp 1280w",
       "alt": "Soma Bay construction site overview",
       "altAr": "منظر عام لموقع إنشاءات سوما باي",
       "label": "Soma Bay — photograph 13",
@@ -1325,7 +1325,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/14-1280.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/14-720.webp 720w, /assets/projects/portfolio/soma-bay/14-1280.webp 1280w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/14-480.webp 480w, /assets/projects/portfolio/soma-bay/14-720.webp 720w, /assets/projects/portfolio/soma-bay/14-1080.webp 1080w, /assets/projects/portfolio/soma-bay/14-1280.webp 1280w",
       "alt": "Ongoing site work at Soma Bay",
       "altAr": "أعمال الموقع الجارية في سوما باي",
       "label": "Soma Bay — photograph 14",
@@ -1336,7 +1336,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/15-1280.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/15-720.webp 720w, /assets/projects/portfolio/soma-bay/15-1280.webp 1280w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/15-480.webp 480w, /assets/projects/portfolio/soma-bay/15-720.webp 720w, /assets/projects/portfolio/soma-bay/15-1080.webp 1080w, /assets/projects/portfolio/soma-bay/15-1280.webp 1280w",
       "alt": "Structural work at the Soma Bay project",
       "altAr": "الأعمال الهيكلية في مشروع سوما باي",
       "label": "Soma Bay — photograph 15",
@@ -1347,7 +1347,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/18-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/18-720.webp 720w, /assets/projects/portfolio/soma-bay/18-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/18-480.webp 480w, /assets/projects/portfolio/soma-bay/18-720.webp 720w, /assets/projects/portfolio/soma-bay/18-1080.webp 1080w, /assets/projects/portfolio/soma-bay/18-1600.webp 1600w",
       "alt": "Night-time slab pour at Soma Bay with the site team working across the reinforcement mesh",
       "altAr": "صب خرسانة البلاطة ليلًا في سوما باي وفريق الموقع يعمل فوق شبكة التسليح",
       "label": "Soma Bay — photograph 18",
@@ -1358,7 +1358,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/19-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/19-720.webp 720w, /assets/projects/portfolio/soma-bay/19-1600.webp 1600w",
+      "srcSet": "/assets/projects/portfolio/soma-bay/19-480.webp 480w, /assets/projects/portfolio/soma-bay/19-720.webp 720w, /assets/projects/portfolio/soma-bay/19-1080.webp 1080w, /assets/projects/portfolio/soma-bay/19-1600.webp 1600w",
       "alt": "Freshly poured concrete advancing over slab reinforcement under floodlights at Soma Bay",
       "altAr": "خرسانة حديثة الصب تمتد فوق حديد تسليح البلاطة تحت كشافات الإضاءة في سوما باي",
       "label": "Soma Bay — photograph 19",
@@ -1450,7 +1450,7 @@ export const projectMedia = {
   "modern-business-innovator": [
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/01-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/01-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/01-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/01-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/01-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/01-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/01-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/01-1448.webp 1448w",
       "alt": "Reception area with an illuminated Modern Business Innovator logo",
       "altAr": "منطقة الاستقبال وشعار مودرن بيزنس إنوفيتور المضاء",
       "label": "Modern Business Innovator — photograph 1",
@@ -1461,7 +1461,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/02-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/02-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/02-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/02-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/02-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/02-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/02-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/02-1448.webp 1448w",
       "alt": "Illuminated Modern Business Innovator logo on a black slatted feature wall",
       "altAr": "شعار مودرن بيزنس إنوفيتور المضاء على جدار مميز بكسوة سوداء طولية",
       "label": "Modern Business Innovator — photograph 2",
@@ -1472,7 +1472,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/03-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/03-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/03-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/03-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/03-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/03-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/03-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/03-1448.webp 1448w",
       "alt": "Illuminated timber joinery and concealed door inside the Modern Business Innovator office",
       "altAr": "أعمال نجارة خشبية مضاءة وباب مخفي داخل مكتب مودرن بيزنس إنوفيتور",
       "label": "Modern Business Innovator — photograph 3",
@@ -1483,7 +1483,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/04-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/04-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/04-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/04-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/04-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/04-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/04-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/04-1448.webp 1448w",
       "alt": "Open-plan workspace with coordinated desks and architectural lighting",
       "altAr": "مساحة عمل مفتوحة بمكاتب متناسقة وإضاءة معمارية",
       "label": "Modern Business Innovator — photograph 4",
@@ -1494,7 +1494,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/05-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/05-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/05-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/05-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/05-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/05-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/05-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/05-1448.webp 1448w",
       "alt": "Meeting room with a timber conference table and integrated display",
       "altAr": "غرفة اجتماعات بطاولة خشبية وشاشة مدمجة",
       "label": "Modern Business Innovator — photograph 5",
@@ -1505,7 +1505,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/06-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/06-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/06-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/06-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/06-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/06-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/06-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/06-1448.webp 1448w",
       "alt": "Team office with custom desks and workplace values graphics",
       "altAr": "مكتب فريق بمكاتب مصممة خصيصًا ورسومات لقيم بيئة العمل",
       "label": "Modern Business Innovator — photograph 6",
@@ -1516,7 +1516,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/07-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/07-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/07-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/07-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/07-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/07-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/07-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/07-1448.webp 1448w",
       "alt": "Shared office with timber workstations and a focus wall graphic",
       "altAr": "مكتب مشترك بمحطات عمل خشبية وتصميم جداري تحفيزي",
       "label": "Modern Business Innovator — photograph 7",
@@ -1527,7 +1527,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/08-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/08-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/08-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/08-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/08-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/08-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/08-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/08-1448.webp 1448w",
       "alt": "Executive office with custom timber furniture and visitor seating",
       "altAr": "مكتب تنفيذي بأثاث خشبي مصمم خصيصًا ومقاعد للزوار",
       "label": "Modern Business Innovator — photograph 8",
@@ -1538,7 +1538,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/09-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/09-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/09-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/09-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/09-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/09-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/09-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/09-1448.webp 1448w",
       "alt": "Executive office lounge with timber storage and motivational typography",
       "altAr": "ركن جلوس في المكتب التنفيذي مع وحدات تخزين خشبية وعبارات تحفيزية",
       "label": "Modern Business Innovator — photograph 9",
@@ -1549,7 +1549,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/modern-business-innovator/10-1448.webp",
-      "srcSet": "/assets/projects/portfolio/modern-business-innovator/10-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/10-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/10-1448.webp 1448w",
+      "srcSet": "/assets/projects/portfolio/modern-business-innovator/10-480.webp 480w, /assets/projects/portfolio/modern-business-innovator/10-720.webp 720w, /assets/projects/portfolio/modern-business-innovator/10-1080.webp 1080w, /assets/projects/portfolio/modern-business-innovator/10-1448.webp 1448w",
       "alt": "Built-in service cabinetry inside the Modern Business Innovator office",
       "altAr": "وحدات خدمة مدمجة داخل مكتب مودرن بيزنس إنوفيتور",
       "label": "Modern Business Innovator — photograph 10",
@@ -1562,7 +1562,7 @@ export const projectMedia = {
   "wajha-office": [
     {
       "src": "/assets/projects/portfolio/wajha-office/01-784.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/01-720.webp 720w, /assets/projects/portfolio/wajha-office/01-784.webp 784w",
+      "srcSet": "/assets/projects/portfolio/wajha-office/01-480.webp 480w, /assets/projects/portfolio/wajha-office/01-784.webp 784w",
       "alt": "SUMMIT team installing interior wall panels at the Wajha Development Head Office",
       "altAr": "فريق سوميت يركّب ألواح الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
       "label": "Wajha Development Head Office — photograph 1",
@@ -1573,7 +1573,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/wajha-office/02-896.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/02-720.webp 720w, /assets/projects/portfolio/wajha-office/02-896.webp 896w",
+      "srcSet": "/assets/projects/portfolio/wajha-office/02-480.webp 480w, /assets/projects/portfolio/wajha-office/02-720.webp 720w, /assets/projects/portfolio/wajha-office/02-896.webp 896w",
       "alt": "Interior wall insulation installation at the Wajha Development Head Office",
       "altAr": "تركيب عزل الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
       "label": "Wajha Development Head Office — photograph 2",
@@ -1584,7 +1584,7 @@ export const projectMedia = {
     },
     {
       "src": "/assets/projects/portfolio/wajha-office/03-896.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/03-720.webp 720w, /assets/projects/portfolio/wajha-office/03-896.webp 896w",
+      "srcSet": "/assets/projects/portfolio/wajha-office/03-480.webp 480w, /assets/projects/portfolio/wajha-office/03-720.webp 720w, /assets/projects/portfolio/wajha-office/03-896.webp 896w",
       "alt": "Interior partition construction at the Wajha Development Head Office",
       "altAr": "تنفيذ القواطع الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
       "label": "Wajha Development Head Office — photograph 3",

@@ -13,13 +13,13 @@ const manifestPath = path.join(outputRoot, 'media-manifest.json')
 // --only=<slug> rebuilds one gallery and leaves every other project's derivatives untouched.
 const onlySlug = process.argv.find((argument) => argument.startsWith('--only='))?.slice('--only='.length)
 const validExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.avif', '.heic', '.heif'])
-const compactVariantProjects = new Set([
-  'mohamed-ali-palace',
-  'new-capital-administrations-district',
-  'alto',
-  'lakeview-residence',
-  'bcbg',
-])
+// Responsive widths for every generated photograph: 480 for cards and small phones, 720 for
+// carousel slides, 1080 for full-width phone and tablet views (and the lightbox on phones),
+// 1600 for desktop. Widths are capped at the source width; see responsiveWidthsFor().
+const galleryWidths = [480, 720, 1080, 1600]
+// One WebP quality for all widths. Tested against lossless references (SSIM): q80 -> q76 saves
+// 15-19% with no visible change at 100%; lower settings save little more and soften texture.
+const webpQuality = 76
 
 // Optional bilingual alt text for numbered inbox photographs, keyed by slug and photograph number.
 const inboxImageText = {
@@ -33,8 +33,7 @@ const inboxImageText = {
 }
 
 // Extra photographs for numbered inbox projects whose source lives outside the inbox,
-// appended after the inbox photographs. Projects listed here keep their target folder's
-// source files when derivatives are refreshed.
+// appended after the inbox photographs.
 const inboxExtraPhotographs = {
   'mohamed-ali-palace': [
     // Added 11 December 2026 (client-enhanced): basin works, placed beside the other progress photograph (5).
@@ -84,17 +83,14 @@ const projectDefinitions = [
   category,
   slug,
   title,
-  responsiveWidths: compactVariantProjects.has(slug) ? [480, 720, 1600] : [720, 1600],
   ...(inboxImageText[slug] ? { imageText: inboxImageText[slug] } : {}),
-  ...(inboxExtraPhotographs[slug] ? { extraFiles: inboxExtraPhotographs[slug], preserveTargetDirectory: true } : {}),
+  ...(inboxExtraPhotographs[slug] ? { extraFiles: inboxExtraPhotographs[slug] } : {}),
 })).concat([
   {
     category: 'construction',
     slug: 'stream-3',
     title: 'Stream 3',
     sourceFolder: 'stream-3',
-    responsiveWidths: [480, 720, 1600],
-    preserveTargetDirectory: true,
     ignoreUnconfiguredFiles: true,
     files: [
       {
@@ -177,8 +173,6 @@ const projectDefinitions = [
     category: 'heritage-restoration',
     slug: 'safi-al-din-gowhar',
     title: 'Safi Al Din Gowhar',
-    responsiveWidths: [480, 720, 1600],
-    preserveTargetDirectory: true,
     ignoreUnconfiguredFiles: true,
     files: [
       {
@@ -259,19 +253,12 @@ const projectDefinitions = [
     category: 'heritage-restoration',
     slug: 'beit-al-razzaz',
     title: 'Beit Al Razzaz',
-    sourceFolder: 'beit-al-razzaz/northern-side',
     publicAssetFolder: 'beit-al-razzaz/northern-side',
-    prebuiltVariants: true,
+    // The five main photographs are built from their inbox originals. The folder also holds the
+    // case study's -mobile/-small/-large files (prepare-beit-unified-media.mjs); only NN-WIDTH.webp
+    // files are replaced here.
     ignoreUnconfiguredFiles: true,
-    files: [1203, 1562, 1570, 1563, 1586].map((width, index) => {
-      const stem = String(index + 1).padStart(2, '0')
-      return {
-        filename: `${stem}-${width}.webp`,
-        variants: index === 0
-          ? [{ filename: `${stem}-${width}.webp`, output: `${stem}-480.webp`, width: 480 }, `${stem}-720.webp`, `${stem}-${width}.webp`]
-          : [`${stem}-720.webp`, `${stem}-${width}.webp`],
-      }
-    }),
+    files: [1, 2, 3, 4, 5].map((number) => ({ filename: `${number}.png` })),
   },
   {
     category: 'construction', slug: 'down-town-1', title: 'Downtown 1 Mall', sourceFolder: 'DownTown 1',
@@ -300,8 +287,7 @@ const projectDefinitions = [
     slug: 'soma-bay',
     title: 'Soma Bay',
     sourceFolder: 'Somabay/Somabay',
-    // Client-enhanced source photographs (20, 21) live in the target folder; keep them when refreshing derivatives.
-    preserveTargetDirectory: true,
+    // Client-enhanced source photographs (20, 21) live in the target folder beside their derivatives.
     ignoreUnconfiguredFiles: true,
     files: [
       { number: 1, filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
@@ -337,7 +323,6 @@ const projectDefinitions = [
     slug: 'la-vista-villa',
     title: 'La Vista Villa',
     sourceFolder: 'La Vista Villa',
-    responsiveWidths: [480, 720, 1600],
     ignoreUnconfiguredFiles: true,
     files: [
       { filename: 'IMG-20260210-WA0004.jpg', alt: 'Open-plan living and dining interior at La Vista Villa', altAr: 'التصميم الداخلي المفتوح لمنطقتي المعيشة وتناول الطعام في فيلا لا فيستا' },
@@ -354,7 +339,6 @@ const projectDefinitions = [
     slug: 'modern-business-innovator',
     title: 'Modern Business Innovator',
     sourceFolder: 'Modern Business Innovator',
-    responsiveWidths: [480, 720, 1600],
     ignoreUnconfiguredFiles: true,
     files: [
       { filename: 'cover.jpeg', alt: 'Reception area with an illuminated Modern Business Innovator logo', altAr: 'منطقة الاستقبال وشعار مودرن بيزنس إنوفيتور المضاء' },
@@ -409,40 +393,31 @@ async function resetGeneratedWebpDerivatives(targetDirectory, allowedRoot) {
     .map((entry) => rm(path.join(target, entry.name), { force: true })))
 }
 
+// The largest requested width is capped at the source width. Smaller widths within 15% of the
+// source are skipped: they would cost almost as much as the full-size file and save nothing.
+function responsiveWidthsFor(sourceWidth, requestedWidths) {
+  const sorted = [...new Set(requestedWidths)].sort((a, b) => a - b)
+  const largest = Math.min(sorted.at(-1), sourceWidth)
+  return [...sorted.slice(0, -1).filter((width) => width < sourceWidth * 0.85 && width < largest), largest]
+}
+
 async function responsiveWebp(sourcePath, targetDirectory, stem, requestedWidths) {
   const metadata = await sharp(sourcePath).metadata()
   if (!metadata.width || !metadata.height) throw new Error(`Missing dimensions: ${sourcePath}`)
-  const widths = [...new Set(requestedWidths.map((width) => Math.min(width, metadata.width)))].sort((a, b) => a - b)
+  const widths = responsiveWidthsFor(metadata.width, requestedWidths)
   const variants = []
 
   for (const width of widths) {
     const targetPath = path.join(targetDirectory, `${stem}-${width}.webp`)
-    const quality = width <= 900 ? 76 : 80
     const info = await sharp(sourcePath)
       .rotate()
       .resize({ width, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality, effort: 6, smartSubsample: true })
+      .webp({ quality: webpQuality, effort: 6, smartSubsample: true })
       .toFile(targetPath)
     variants.push({ width: info.width, height: info.height, targetPath })
   }
 
   return variants
-}
-
-async function existingResponsiveWebp(sourceDirectory, variants) {
-  return Promise.all(variants.map(async (variant) => {
-    const configured = typeof variant === 'string' ? null : variant
-    const targetPath = path.join(sourceDirectory, configured?.output ?? variant)
-    if (configured) {
-      await sharp(path.join(sourceDirectory, configured.filename))
-        .resize({ width: configured.width, fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: 76, effort: 6, smartSubsample: true })
-        .toFile(targetPath)
-    }
-    const metadata = await sharp(targetPath).metadata()
-    if (!metadata.width || !metadata.height) throw new Error(`Missing dimensions: ${targetPath}`)
-    return { width: metadata.width, height: metadata.height, targetPath }
-  }))
 }
 
 async function prepareProjects() {
@@ -456,7 +431,7 @@ async function prepareProjects() {
     const sourceDirectory = project.sourceFolder
       ? path.join(outputRoot, project.sourceFolder)
       : path.join(inboxRoot, project.category, project.slug)
-    const targetDirectory = path.join(outputRoot, project.slug)
+    const targetDirectory = path.join(outputRoot, project.publicAssetFolder ?? project.slug)
     const entries = await readdir(sourceDirectory, { withFileTypes: true })
     const imageFilenames = entries
       .filter((entry) => entry.isFile() && validExtensions.has(path.extname(entry.name).toLowerCase()))
@@ -510,20 +485,16 @@ async function prepareProjects() {
       manifest.issues.push(message)
       console.warn(`WARNING: ${message}`)
     }
-    // Beit Al-Razzaz owns additional curated sub-galleries. Preserve those
-    // generated derivatives while refreshing its numbered base gallery.
-    if (project.prebuiltVariants) await mkdir(targetDirectory, { recursive: true })
-    else if (project.preserveTargetDirectory) await resetGeneratedWebpDerivatives(targetDirectory, outputRoot)
-    else await resetGeneratedDirectory(targetDirectory, outputRoot)
+    // Only this generator's own NN-WIDTH.webp derivatives are cleared, so source photographs and
+    // other derivatives kept beside them (such as Beit Al-Razzaz's case-study files) are never deleted.
+    await resetGeneratedWebpDerivatives(targetDirectory, outputRoot)
     const projectImages = []
     const manifestImages = []
 
-    for (const { filename, number, alt, altAr, rendering, variants: configuredVariants, sourcePath: configuredSourcePath } of numberedFiles) {
+    for (const { filename, number, alt, altAr, rendering, sourcePath: configuredSourcePath } of numberedFiles) {
       const sourcePath = configuredSourcePath ? path.join(root, configuredSourcePath) : path.join(sourceDirectory, filename)
       const stem = String(number).padStart(2, '0')
-      const variants = project.prebuiltVariants
-        ? await existingResponsiveWebp(sourceDirectory, configuredVariants)
-        : await responsiveWebp(sourcePath, targetDirectory, stem, project.responsiveWidths ?? [720, 1600])
+      const variants = await responsiveWebp(sourcePath, targetDirectory, stem, project.responsiveWidths ?? galleryWidths)
       const publicAssetFolder = project.publicAssetFolder ?? project.slug
       const publicVariants = variants.map((variant) => ({
         ...variant,

@@ -49,7 +49,7 @@ const slides: HeroSlide[] = [
     image: {
       src: '/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp',
       srcSet:
-        '/assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w',
+        '/assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w',
       mobileSrc: '/assets/projects/featured/real-media/hero-restoration-mobile-640.webp',
       mobileSrcSet: '/assets/projects/featured/real-media/hero-restoration-mobile-480.webp 480w, /assets/projects/featured/real-media/hero-restoration-mobile-640.webp 640w',
       alt: 'Restored pool courtyard at Mohamed Ali Palace',
@@ -70,7 +70,7 @@ const slides: HeroSlide[] = [
     image: {
       src: '/assets/projects/portfolio/new-capital-administrations-district/02-1564.webp',
       srcSet:
-        '/assets/projects/portfolio/new-capital-administrations-district/02-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/02-1564.webp 1564w',
+        '/assets/projects/portfolio/new-capital-administrations-district/02-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/02-1080.webp 1080w, /assets/projects/portfolio/new-capital-administrations-district/02-1564.webp 1564w',
       mobileSrc: '/assets/projects/featured/real-media/hero-construction-mobile-640.webp',
       mobileSrcSet: '/assets/projects/featured/real-media/hero-construction-mobile-480.webp 480w, /assets/projects/featured/real-media/hero-construction-mobile-640.webp 640w',
       alt: 'Administrative building under construction in the New Capital Administrations District',
@@ -91,7 +91,7 @@ const slides: HeroSlide[] = [
     image: {
       src: '/assets/projects/portfolio/lakeview-residence/01-1570.webp',
       srcSet:
-        '/assets/projects/portfolio/lakeview-residence/01-720.webp 720w, /assets/projects/portfolio/lakeview-residence/01-1570.webp 1570w',
+        '/assets/projects/portfolio/lakeview-residence/01-720.webp 720w, /assets/projects/portfolio/lakeview-residence/01-1080.webp 1080w, /assets/projects/portfolio/lakeview-residence/01-1570.webp 1570w',
       mobileSrc: '/assets/projects/featured/real-media/hero-residential-mobile-640.webp',
       mobileSrcSet: '/assets/projects/featured/real-media/hero-residential-mobile-480.webp 480w, /assets/projects/featured/real-media/hero-residential-mobile-640.webp 640w',
       alt: 'Completed marble kitchen at Lakeview Residence',
@@ -112,7 +112,7 @@ const slides: HeroSlide[] = [
     image: {
       src: '/assets/projects/portfolio/desigual/01-1600.webp',
       srcSet:
-        '/assets/projects/portfolio/desigual/01-720.webp 720w, /assets/projects/portfolio/desigual/01-1600.webp 1600w',
+        '/assets/projects/portfolio/desigual/01-720.webp 720w, /assets/projects/portfolio/desigual/01-1080.webp 1080w, /assets/projects/portfolio/desigual/01-1600.webp 1600w',
       mobileSrc: '/assets/projects/featured/real-media/hero-retail-mobile-640.webp',
       mobileSrcSet: '/assets/projects/featured/real-media/hero-retail-mobile-480.webp 480w, /assets/projects/featured/real-media/hero-retail-mobile-640.webp 640w',
       alt: 'Completed Desigual retail fit-out',

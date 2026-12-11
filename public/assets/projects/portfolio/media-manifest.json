@@ -44,6 +44,11 @@
               "height": 462
             },
             {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/02-1080.webp",
+              "width": 1080,
+              "height": 692
+            },
+            {
               "src": "/assets/projects/portfolio/mohamed-ali-palace/02-1566.webp",
               "width": 1566,
               "height": 1004
@@ -64,6 +69,11 @@
               "src": "/assets/projects/portfolio/mohamed-ali-palace/03-720.webp",
               "width": 720,
               "height": 462
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1080.webp",
+              "width": 1080,
+              "height": 694
             },
             {
               "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
@@ -88,6 +98,11 @@
               "height": 462
             },
             {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/04-1080.webp",
+              "width": 1080,
+              "height": 694
+            },
+            {
               "src": "/assets/projects/portfolio/mohamed-ali-palace/04-1565.webp",
               "width": 1565,
               "height": 1005
@@ -108,6 +123,11 @@
               "src": "/assets/projects/portfolio/mohamed-ali-palace/05-720.webp",
               "width": 720,
               "height": 463
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/05-1080.webp",
+              "width": 1080,
+              "height": 695
             },
             {
               "src": "/assets/projects/portfolio/mohamed-ali-palace/05-1564.webp",
@@ -152,6 +172,11 @@
           "sourceHeight": 1310,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/st-andrews-church/01-480.webp",
+              "width": 480,
+              "height": 524
+            },
+            {
               "src": "/assets/projects/portfolio/st-andrews-church/01-720.webp",
               "width": 720,
               "height": 785
@@ -169,9 +194,19 @@
           "sourceHeight": 887,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/st-andrews-church/02-480.webp",
+              "width": 480,
+              "height": 240
+            },
+            {
               "src": "/assets/projects/portfolio/st-andrews-church/02-720.webp",
               "width": 720,
               "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/02-1080.webp",
+              "width": 1080,
+              "height": 540
             },
             {
               "src": "/assets/projects/portfolio/st-andrews-church/02-1600.webp",
@@ -185,6 +220,11 @@
           "sourceWidth": 1201,
           "sourceHeight": 1309,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/03-480.webp",
+              "width": 480,
+              "height": 523
+            },
             {
               "src": "/assets/projects/portfolio/st-andrews-church/03-720.webp",
               "width": 720,
@@ -202,6 +242,11 @@
           "sourceWidth": 1194,
           "sourceHeight": 1317,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/04-480.webp",
+              "width": 480,
+              "height": 529
+            },
             {
               "src": "/assets/projects/portfolio/st-andrews-church/04-720.webp",
               "width": 720,
@@ -238,6 +283,11 @@
               "height": 658
             },
             {
+              "src": "/assets/projects/portfolio/new-capital-administrations-district/01-1080.webp",
+              "width": 1080,
+              "height": 987
+            },
+            {
               "src": "/assets/projects/portfolio/new-capital-administrations-district/01-1312.webp",
               "width": 1312,
               "height": 1199
@@ -258,6 +308,11 @@
               "src": "/assets/projects/portfolio/new-capital-administrations-district/02-720.webp",
               "width": 720,
               "height": 463
+            },
+            {
+              "src": "/assets/projects/portfolio/new-capital-administrations-district/02-1080.webp",
+              "width": 1080,
+              "height": 695
             },
             {
               "src": "/assets/projects/portfolio/new-capital-administrations-district/02-1564.webp",
@@ -282,6 +337,11 @@
               "height": 467
             },
             {
+              "src": "/assets/projects/portfolio/new-capital-administrations-district/03-1080.webp",
+              "width": 1080,
+              "height": 701
+            },
+            {
               "src": "/assets/projects/portfolio/new-capital-administrations-district/03-1557.webp",
               "width": 1557,
               "height": 1010
@@ -302,6 +362,11 @@
               "src": "/assets/projects/portfolio/new-capital-administrations-district/04-720.webp",
               "width": 720,
               "height": 468
+            },
+            {
+              "src": "/assets/projects/portfolio/new-capital-administrations-district/04-1080.webp",
+              "width": 1080,
+              "height": 702
             },
             {
               "src": "/assets/projects/portfolio/new-capital-administrations-district/04-1556.webp",
@@ -326,6 +391,11 @@
               "height": 462
             },
             {
+              "src": "/assets/projects/portfolio/new-capital-administrations-district/05-1080.webp",
+              "width": 1080,
+              "height": 694
+            },
+            {
               "src": "/assets/projects/portfolio/new-capital-administrations-district/05-1565.webp",
               "width": 1565,
               "height": 1005
@@ -346,6 +416,11 @@
           "sourceHeight": 1306,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/01-480.webp",
+              "width": 480,
+              "height": 520
+            },
+            {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/01-720.webp",
               "width": 720,
               "height": 780
@@ -363,9 +438,19 @@
           "sourceHeight": 1003,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/02-480.webp",
+              "width": 480,
+              "height": 307
+            },
+            {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/02-720.webp",
               "width": 720,
               "height": 461
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/02-1080.webp",
+              "width": 1080,
+              "height": 691
             },
             {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/02-1568.webp",
@@ -380,9 +465,19 @@
           "sourceHeight": 1001,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/03-480.webp",
+              "width": 480,
+              "height": 306
+            },
+            {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/03-720.webp",
               "width": 720,
               "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/03-1080.webp",
+              "width": 1080,
+              "height": 689
             },
             {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/03-1570.webp",
@@ -397,9 +492,19 @@
           "sourceHeight": 1000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/04-480.webp",
+              "width": 480,
+              "height": 305
+            },
+            {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/04-720.webp",
               "width": 720,
               "height": 458
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/04-1080.webp",
+              "width": 1080,
+              "height": 687
             },
             {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/04-1573.webp",
@@ -414,9 +519,19 @@
           "sourceHeight": 1001,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-480.webp",
+              "width": 480,
+              "height": 306
+            },
+            {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-720.webp",
               "width": 720,
               "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-1080.webp",
+              "width": 1080,
+              "height": 688
             },
             {
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-1571.webp",
@@ -471,6 +586,11 @@
               "height": 480
             },
             {
+              "src": "/assets/projects/portfolio/alto/02-1080.webp",
+              "width": 1080,
+              "height": 720
+            },
+            {
               "src": "/assets/projects/portfolio/alto/02-1536.webp",
               "width": 1536,
               "height": 1024
@@ -491,6 +611,11 @@
               "src": "/assets/projects/portfolio/alto/03-720.webp",
               "width": 720,
               "height": 458
+            },
+            {
+              "src": "/assets/projects/portfolio/alto/03-1080.webp",
+              "width": 1080,
+              "height": 688
             },
             {
               "src": "/assets/projects/portfolio/alto/03-1572.webp",
@@ -515,6 +640,11 @@
               "height": 459
             },
             {
+              "src": "/assets/projects/portfolio/alto/04-1080.webp",
+              "width": 1080,
+              "height": 689
+            },
+            {
               "src": "/assets/projects/portfolio/alto/04-1570.webp",
               "width": 1570,
               "height": 1001
@@ -535,6 +665,11 @@
               "src": "/assets/projects/portfolio/alto/05-720.webp",
               "width": 720,
               "height": 505
+            },
+            {
+              "src": "/assets/projects/portfolio/alto/05-1080.webp",
+              "width": 1080,
+              "height": 757
             },
             {
               "src": "/assets/projects/portfolio/alto/05-1498.webp",
@@ -565,6 +700,11 @@
               "src": "/assets/projects/portfolio/lakeview-residence/01-720.webp",
               "width": 720,
               "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/lakeview-residence/01-1080.webp",
+              "width": 1080,
+              "height": 689
             },
             {
               "src": "/assets/projects/portfolio/lakeview-residence/01-1570.webp",
@@ -633,6 +773,11 @@
               "height": 462
             },
             {
+              "src": "/assets/projects/portfolio/lakeview-residence/04-1080.webp",
+              "width": 1080,
+              "height": 693
+            },
+            {
               "src": "/assets/projects/portfolio/lakeview-residence/04-1566.webp",
               "width": 1566,
               "height": 1005
@@ -675,6 +820,11 @@
           "sourceHeight": 1306,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/marvel/01-480.webp",
+              "width": 480,
+              "height": 520
+            },
+            {
               "src": "/assets/projects/portfolio/marvel/01-720.webp",
               "width": 720,
               "height": 780
@@ -691,6 +841,11 @@
           "sourceWidth": 1094,
           "sourceHeight": 1438,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/marvel/02-480.webp",
+              "width": 480,
+              "height": 631
+            },
             {
               "src": "/assets/projects/portfolio/marvel/02-720.webp",
               "width": 720,
@@ -709,6 +864,11 @@
           "sourceHeight": 1448,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/marvel/03-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/marvel/03-720.webp",
               "width": 720,
               "height": 960
@@ -725,6 +885,11 @@
           "sourceWidth": 1086,
           "sourceHeight": 1448,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/marvel/04-480.webp",
+              "width": 480,
+              "height": 640
+            },
             {
               "src": "/assets/projects/portfolio/marvel/04-720.webp",
               "width": 720,
@@ -783,6 +948,11 @@
               "height": 354
             },
             {
+              "src": "/assets/projects/portfolio/bcbg/02-1080.webp",
+              "width": 1080,
+              "height": 531
+            },
+            {
               "src": "/assets/projects/portfolio/bcbg/02-1600.webp",
               "width": 1600,
               "height": 786
@@ -803,6 +973,11 @@
               "src": "/assets/projects/portfolio/bcbg/03-720.webp",
               "width": 720,
               "height": 279
+            },
+            {
+              "src": "/assets/projects/portfolio/bcbg/03-1080.webp",
+              "width": 1080,
+              "height": 418
             },
             {
               "src": "/assets/projects/portfolio/bcbg/03-1600.webp",
@@ -827,6 +1002,11 @@
               "height": 507
             },
             {
+              "src": "/assets/projects/portfolio/bcbg/04-1080.webp",
+              "width": 1080,
+              "height": 760
+            },
+            {
               "src": "/assets/projects/portfolio/bcbg/04-1495.webp",
               "width": 1495,
               "height": 1052
@@ -847,9 +1027,19 @@
           "sourceHeight": 760,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/bsb/01-480.webp",
+              "width": 480,
+              "height": 176
+            },
+            {
               "src": "/assets/projects/portfolio/bsb/01-720.webp",
               "width": 720,
               "height": 264
+            },
+            {
+              "src": "/assets/projects/portfolio/bsb/01-1080.webp",
+              "width": 1080,
+              "height": 397
             },
             {
               "src": "/assets/projects/portfolio/bsb/01-1600.webp",
@@ -864,9 +1054,19 @@
           "sourceHeight": 920,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/bsb/02-480.webp",
+              "width": 480,
+              "height": 258
+            },
+            {
               "src": "/assets/projects/portfolio/bsb/02-720.webp",
               "width": 720,
               "height": 387
+            },
+            {
+              "src": "/assets/projects/portfolio/bsb/02-1080.webp",
+              "width": 1080,
+              "height": 581
             },
             {
               "src": "/assets/projects/portfolio/bsb/02-1600.webp",
@@ -881,9 +1081,19 @@
           "sourceHeight": 918,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/bsb/03-480.webp",
+              "width": 480,
+              "height": 257
+            },
+            {
               "src": "/assets/projects/portfolio/bsb/03-720.webp",
               "width": 720,
               "height": 386
+            },
+            {
+              "src": "/assets/projects/portfolio/bsb/03-1080.webp",
+              "width": 1080,
+              "height": 578
             },
             {
               "src": "/assets/projects/portfolio/bsb/03-1600.webp",
@@ -897,6 +1107,11 @@
           "sourceWidth": 1188,
           "sourceHeight": 1324,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/bsb/04-480.webp",
+              "width": 480,
+              "height": 535
+            },
             {
               "src": "/assets/projects/portfolio/bsb/04-720.webp",
               "width": 720,
@@ -923,9 +1138,19 @@
           "sourceHeight": 756,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/desigual/01-480.webp",
+              "width": 480,
+              "height": 175
+            },
+            {
               "src": "/assets/projects/portfolio/desigual/01-720.webp",
               "width": 720,
               "height": 262
+            },
+            {
+              "src": "/assets/projects/portfolio/desigual/01-1080.webp",
+              "width": 1080,
+              "height": 393
             },
             {
               "src": "/assets/projects/portfolio/desigual/01-1600.webp",
@@ -939,6 +1164,11 @@
           "sourceWidth": 1188,
           "sourceHeight": 1324,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/desigual/02-480.webp",
+              "width": 480,
+              "height": 535
+            },
             {
               "src": "/assets/projects/portfolio/desigual/02-720.webp",
               "width": 720,
@@ -957,6 +1187,11 @@
           "sourceHeight": 1315,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/desigual/03-480.webp",
+              "width": 480,
+              "height": 528
+            },
+            {
               "src": "/assets/projects/portfolio/desigual/03-720.webp",
               "width": 720,
               "height": 792
@@ -974,9 +1209,19 @@
           "sourceHeight": 919,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/desigual/04-480.webp",
+              "width": 480,
+              "height": 258
+            },
+            {
               "src": "/assets/projects/portfolio/desigual/04-720.webp",
               "width": 720,
               "height": 387
+            },
+            {
+              "src": "/assets/projects/portfolio/desigual/04-1080.webp",
+              "width": 1080,
+              "height": 580
             },
             {
               "src": "/assets/projects/portfolio/desigual/04-1600.webp",
@@ -990,6 +1235,11 @@
           "sourceWidth": 1193,
           "sourceHeight": 1318,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/desigual/05-480.webp",
+              "width": 480,
+              "height": 530
+            },
             {
               "src": "/assets/projects/portfolio/desigual/05-720.webp",
               "width": 720,
@@ -1016,9 +1266,19 @@
           "sourceHeight": 1165,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/marina-rinaldi/01-480.webp",
+              "width": 480,
+              "height": 414
+            },
+            {
               "src": "/assets/projects/portfolio/marina-rinaldi/01-720.webp",
               "width": 720,
               "height": 621
+            },
+            {
+              "src": "/assets/projects/portfolio/marina-rinaldi/01-1080.webp",
+              "width": 1080,
+              "height": 932
             },
             {
               "src": "/assets/projects/portfolio/marina-rinaldi/01-1350.webp",
@@ -1032,6 +1292,11 @@
           "sourceWidth": 1184,
           "sourceHeight": 1328,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/marina-rinaldi/02-480.webp",
+              "width": 480,
+              "height": 538
+            },
             {
               "src": "/assets/projects/portfolio/marina-rinaldi/02-720.webp",
               "width": 720,
@@ -1050,6 +1315,11 @@
           "sourceHeight": 1313,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/marina-rinaldi/03-480.webp",
+              "width": 480,
+              "height": 526
+            },
+            {
               "src": "/assets/projects/portfolio/marina-rinaldi/03-720.webp",
               "width": 720,
               "height": 789
@@ -1066,6 +1336,11 @@
           "sourceWidth": 1018,
           "sourceHeight": 1545,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/marina-rinaldi/04-480.webp",
+              "width": 480,
+              "height": 728
+            },
             {
               "src": "/assets/projects/portfolio/marina-rinaldi/04-720.webp",
               "width": 720,
@@ -1092,6 +1367,11 @@
           "sourceHeight": 1714,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/sky-offices/01-480.webp",
+              "width": 480,
+              "height": 896
+            },
+            {
               "src": "/assets/projects/portfolio/sky-offices/01-720.webp",
               "width": 720,
               "height": 1344
@@ -1109,9 +1389,19 @@
           "sourceHeight": 1104,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/sky-offices/02-480.webp",
+              "width": 480,
+              "height": 372
+            },
+            {
               "src": "/assets/projects/portfolio/sky-offices/02-720.webp",
               "width": 720,
               "height": 558
+            },
+            {
+              "src": "/assets/projects/portfolio/sky-offices/02-1080.webp",
+              "width": 1080,
+              "height": 837
             },
             {
               "src": "/assets/projects/portfolio/sky-offices/02-1424.webp",
@@ -1125,6 +1415,11 @@
           "sourceWidth": 920,
           "sourceHeight": 1709,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/sky-offices/03-480.webp",
+              "width": 480,
+              "height": 892
+            },
             {
               "src": "/assets/projects/portfolio/sky-offices/03-720.webp",
               "width": 720,
@@ -1151,6 +1446,11 @@
           "sourceHeight": 1414,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/voda/01-480.webp",
+              "width": 480,
+              "height": 610
+            },
+            {
               "src": "/assets/projects/portfolio/voda/01-720.webp",
               "width": 720,
               "height": 915
@@ -1168,6 +1468,11 @@
           "sourceHeight": 1396,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/voda/02-480.webp",
+              "width": 480,
+              "height": 595
+            },
+            {
               "src": "/assets/projects/portfolio/voda/02-720.webp",
               "width": 720,
               "height": 892
@@ -1184,6 +1489,11 @@
           "sourceWidth": 1105,
           "sourceHeight": 1423,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/voda/03-480.webp",
+              "width": 480,
+              "height": 618
+            },
             {
               "src": "/assets/projects/portfolio/voda/03-720.webp",
               "width": 720,
@@ -1242,6 +1552,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/stream-3/02-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/stream-3/02-1448.webp",
               "width": 1448,
               "height": 1086
@@ -1286,6 +1601,11 @@
               "height": 368
             },
             {
+              "src": "/assets/projects/portfolio/stream-3/04-1080.webp",
+              "width": 1080,
+              "height": 551
+            },
+            {
               "src": "/assets/projects/portfolio/stream-3/04-1600.webp",
               "width": 1600,
               "height": 817
@@ -1306,6 +1626,11 @@
               "src": "/assets/projects/portfolio/stream-3/05-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/05-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/stream-3/05-1448.webp",
@@ -1330,6 +1655,11 @@
               "height": 356
             },
             {
+              "src": "/assets/projects/portfolio/stream-3/06-1080.webp",
+              "width": 1080,
+              "height": 534
+            },
+            {
               "src": "/assets/projects/portfolio/stream-3/06-1600.webp",
               "width": 1600,
               "height": 791
@@ -1350,6 +1680,11 @@
               "src": "/assets/projects/portfolio/stream-3/07-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/07-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/stream-3/07-1448.webp",
@@ -1374,6 +1709,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/stream-3/08-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/stream-3/08-1448.webp",
               "width": 1448,
               "height": 1086
@@ -1394,6 +1734,11 @@
               "src": "/assets/projects/portfolio/stream-3/09-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/09-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/stream-3/09-1448.webp",
@@ -1462,6 +1807,11 @@
               "height": 458
             },
             {
+              "src": "/assets/projects/portfolio/stream-3/12-1080.webp",
+              "width": 1080,
+              "height": 688
+            },
+            {
               "src": "/assets/projects/portfolio/stream-3/12-1572.webp",
               "width": 1572,
               "height": 1001
@@ -1482,6 +1832,11 @@
               "src": "/assets/projects/portfolio/stream-3/13-720.webp",
               "width": 720,
               "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/stream-3/13-1080.webp",
+              "width": 1080,
+              "height": 689
             },
             {
               "src": "/assets/projects/portfolio/stream-3/13-1570.webp",
@@ -1558,6 +1913,11 @@
               "height": 458
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/02-1080.webp",
+              "width": 1080,
+              "height": 688
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/02-1572.webp",
               "width": 1572,
               "height": 1001
@@ -1578,6 +1938,11 @@
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/03-720.webp",
               "width": 720,
               "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/03-1080.webp",
+              "width": 1080,
+              "height": 720
             },
             {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/03-1600.webp",
@@ -1602,6 +1967,11 @@
               "height": 480
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/04-1080.webp",
+              "width": 1080,
+              "height": 720
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/04-1600.webp",
               "width": 1600,
               "height": 1067
@@ -1622,6 +1992,11 @@
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/05-720.webp",
               "width": 720,
               "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/05-1080.webp",
+              "width": 1080,
+              "height": 720
             },
             {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/05-1600.webp",
@@ -1646,6 +2021,11 @@
               "height": 480
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/06-1080.webp",
+              "width": 1080,
+              "height": 720
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/06-1600.webp",
               "width": 1600,
               "height": 1067
@@ -1666,6 +2046,11 @@
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/07-720.webp",
               "width": 720,
               "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/07-1080.webp",
+              "width": 1080,
+              "height": 720
             },
             {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/07-1600.webp",
@@ -1690,6 +2075,11 @@
               "height": 461
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/08-1080.webp",
+              "width": 1080,
+              "height": 691
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/08-1568.webp",
               "width": 1568,
               "height": 1003
@@ -1710,6 +2100,11 @@
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/09-720.webp",
               "width": 720,
               "height": 461
+            },
+            {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/09-1080.webp",
+              "width": 1080,
+              "height": 692
             },
             {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/09-1567.webp",
@@ -1734,6 +2129,11 @@
               "height": 463
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/10-1080.webp",
+              "width": 1080,
+              "height": 695
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/10-1564.webp",
               "width": 1564,
               "height": 1006
@@ -1756,6 +2156,11 @@
               "height": 480
             },
             {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/11-1080.webp",
+              "width": 1080,
+              "height": 720
+            },
+            {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/11-1600.webp",
               "width": 1600,
               "height": 1067
@@ -1776,6 +2181,11 @@
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/12-720.webp",
               "width": 720,
               "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/safi-al-din-gowhar/12-1080.webp",
+              "width": 1080,
+              "height": 720
             },
             {
               "src": "/assets/projects/portfolio/safi-al-din-gowhar/12-1600.webp",
@@ -1820,9 +2230,19 @@
           "sourceHeight": 1007,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-480.webp",
+              "width": 480,
+              "height": 309
+            },
+            {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-720.webp",
               "width": 720,
               "height": 464
+            },
+            {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-1080.webp",
+              "width": 1080,
+              "height": 696
             },
             {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp",
@@ -1837,9 +2257,19 @@
           "sourceHeight": 1001,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-480.webp",
+              "width": 480,
+              "height": 306
+            },
+            {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-720.webp",
               "width": 720,
               "height": 459
+            },
+            {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-1080.webp",
+              "width": 1080,
+              "height": 689
             },
             {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp",
@@ -1854,9 +2284,19 @@
           "sourceHeight": 1006,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-480.webp",
+              "width": 480,
+              "height": 309
+            },
+            {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-720.webp",
               "width": 720,
               "height": 463
+            },
+            {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-1080.webp",
+              "width": 1080,
+              "height": 695
             },
             {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp",
@@ -1871,9 +2311,19 @@
           "sourceHeight": 992,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-480.webp",
+              "width": 480,
+              "height": 300
+            },
+            {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-720.webp",
               "width": 720,
               "height": 450
+            },
+            {
+              "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-1080.webp",
+              "width": 1080,
+              "height": 676
             },
             {
               "src": "/assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp",
@@ -1896,9 +2346,19 @@
           "sourceHeight": 1019,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/01-480.webp",
+              "width": 480,
+              "height": 317
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/01-720.webp",
               "width": 720,
               "height": 475
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/01-1080.webp",
+              "width": 1080,
+              "height": 713
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/01-1543.webp",
@@ -1912,6 +2372,11 @@
           "sourceWidth": 1086,
           "sourceHeight": 1448,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/02-480.webp",
+              "width": 480,
+              "height": 640
+            },
             {
               "src": "/assets/projects/portfolio/down-town-1/02-720.webp",
               "width": 720,
@@ -1930,6 +2395,11 @@
           "sourceHeight": 1448,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/03-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/03-720.webp",
               "width": 720,
               "height": 960
@@ -1946,6 +2416,11 @@
           "sourceWidth": 1086,
           "sourceHeight": 1448,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/down-town-1/04-480.webp",
+              "width": 480,
+              "height": 640
+            },
             {
               "src": "/assets/projects/portfolio/down-town-1/04-720.webp",
               "width": 720,
@@ -1964,6 +2439,11 @@
           "sourceHeight": 1672,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/05-480.webp",
+              "width": 480,
+              "height": 853
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/05-720.webp",
               "width": 720,
               "height": 1279
@@ -1981,9 +2461,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/06-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/06-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/06-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/06-1600.webp",
@@ -1998,9 +2488,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/07-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/07-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/07-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/07-1600.webp",
@@ -2015,9 +2515,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/08-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/08-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/08-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/08-1600.webp",
@@ -2032,9 +2542,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/09-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/09-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/09-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/09-1600.webp",
@@ -2049,9 +2569,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/10-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/10-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/10-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/10-1600.webp",
@@ -2066,9 +2596,19 @@
           "sourceHeight": 4000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/11-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/11-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/11-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/11-1600.webp",
@@ -2083,9 +2623,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/12-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/12-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/12-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/12-1600.webp",
@@ -2100,9 +2650,19 @@
           "sourceHeight": 4000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/13-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/13-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/13-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/13-1600.webp",
@@ -2117,9 +2677,19 @@
           "sourceHeight": 4064,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/14-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/14-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/14-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/14-1600.webp",
@@ -2134,9 +2704,19 @@
           "sourceHeight": 4000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/15-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/15-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/15-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/15-1600.webp",
@@ -2151,9 +2731,19 @@
           "sourceHeight": 4000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/16-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/16-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/16-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/16-1600.webp",
@@ -2168,9 +2758,19 @@
           "sourceHeight": 4000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/down-town-1/17-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
               "src": "/assets/projects/portfolio/down-town-1/17-720.webp",
               "width": 720,
               "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/down-town-1/17-1080.webp",
+              "width": 1080,
+              "height": 1440
             },
             {
               "src": "/assets/projects/portfolio/down-town-1/17-1600.webp",
@@ -2193,9 +2793,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/01-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/01-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/01-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/01-1600.webp",
@@ -2209,6 +2819,11 @@
           "sourceWidth": 1030,
           "sourceHeight": 578,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/16-480.webp",
+              "width": 480,
+              "height": 269
+            },
             {
               "src": "/assets/projects/portfolio/soma-bay/16-720.webp",
               "width": 720,
@@ -2227,9 +2842,19 @@
           "sourceHeight": 1086,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/20-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/20-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/20-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/20-1448.webp",
@@ -2244,9 +2869,19 @@
           "sourceHeight": 1086,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/21-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/21-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/21-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/21-1448.webp",
@@ -2261,9 +2896,19 @@
           "sourceHeight": 715,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/17-480.webp",
+              "width": 480,
+              "height": 214
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/17-720.webp",
               "width": 720,
               "height": 322
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/17-1080.webp",
+              "width": 1080,
+              "height": 483
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/17-1600.webp",
@@ -2278,9 +2923,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/02-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/02-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/02-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/02-1600.webp",
@@ -2295,9 +2950,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/03-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/03-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/03-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/03-1600.webp",
@@ -2312,9 +2977,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/04-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/04-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/04-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/04-1600.webp",
@@ -2329,9 +3004,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/05-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/05-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/05-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/05-1600.webp",
@@ -2346,9 +3031,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/06-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/06-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/06-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/06-1600.webp",
@@ -2363,9 +3058,19 @@
           "sourceHeight": 3048,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/07-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/07-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/07-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/07-1600.webp",
@@ -2380,9 +3085,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/08-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/08-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/08-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/08-1600.webp",
@@ -2397,9 +3112,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/09-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/09-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/09-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/09-1600.webp",
@@ -2414,9 +3139,19 @@
           "sourceHeight": 3000,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/10-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/10-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/10-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/10-1600.webp",
@@ -2431,9 +3166,19 @@
           "sourceHeight": 3048,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/11-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/11-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/11-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/11-1600.webp",
@@ -2448,9 +3193,19 @@
           "sourceHeight": 720,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/12-480.webp",
+              "width": 480,
+              "height": 270
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/12-720.webp",
               "width": 720,
               "height": 405
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/12-1080.webp",
+              "width": 1080,
+              "height": 608
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/12-1280.webp",
@@ -2465,9 +3220,19 @@
           "sourceHeight": 572,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/13-480.webp",
+              "width": 480,
+              "height": 215
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/13-720.webp",
               "width": 720,
               "height": 322
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/13-1080.webp",
+              "width": 1080,
+              "height": 483
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/13-1280.webp",
@@ -2482,9 +3247,19 @@
           "sourceHeight": 720,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/14-480.webp",
+              "width": 480,
+              "height": 270
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/14-720.webp",
               "width": 720,
               "height": 405
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/14-1080.webp",
+              "width": 1080,
+              "height": 608
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/14-1280.webp",
@@ -2499,9 +3274,19 @@
           "sourceHeight": 572,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/15-480.webp",
+              "width": 480,
+              "height": 215
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/15-720.webp",
               "width": 720,
               "height": 322
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/15-1080.webp",
+              "width": 1080,
+              "height": 483
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/15-1280.webp",
@@ -2516,9 +3301,19 @@
           "sourceHeight": 1200,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/18-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/18-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/18-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/18-1600.webp",
@@ -2533,9 +3328,19 @@
           "sourceHeight": 1200,
           "variants": [
             {
+              "src": "/assets/projects/portfolio/soma-bay/19-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
               "src": "/assets/projects/portfolio/soma-bay/19-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/19-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/soma-bay/19-1600.webp",
@@ -2730,6 +3535,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/01-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/01-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2750,6 +3560,11 @@
               "src": "/assets/projects/portfolio/modern-business-innovator/02-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/02-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/modern-business-innovator/02-1448.webp",
@@ -2774,6 +3589,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/03-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/03-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2794,6 +3614,11 @@
               "src": "/assets/projects/portfolio/modern-business-innovator/04-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/04-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/modern-business-innovator/04-1448.webp",
@@ -2818,6 +3643,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/05-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/05-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2838,6 +3668,11 @@
               "src": "/assets/projects/portfolio/modern-business-innovator/06-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/06-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/modern-business-innovator/06-1448.webp",
@@ -2862,6 +3697,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/07-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/07-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2882,6 +3722,11 @@
               "src": "/assets/projects/portfolio/modern-business-innovator/08-720.webp",
               "width": 720,
               "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/modern-business-innovator/08-1080.webp",
+              "width": 1080,
+              "height": 810
             },
             {
               "src": "/assets/projects/portfolio/modern-business-innovator/08-1448.webp",
@@ -2906,6 +3751,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/09-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/09-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2928,6 +3778,11 @@
               "height": 540
             },
             {
+              "src": "/assets/projects/portfolio/modern-business-innovator/10-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
               "src": "/assets/projects/portfolio/modern-business-innovator/10-1448.webp",
               "width": 1448,
               "height": 1086
@@ -2948,9 +3803,9 @@
           "sourceHeight": 1351,
           "variants": [
             {
-              "src": "/assets/projects/portfolio/wajha-office/01-720.webp",
-              "width": 720,
-              "height": 1241
+              "src": "/assets/projects/portfolio/wajha-office/01-480.webp",
+              "width": 480,
+              "height": 827
             },
             {
               "src": "/assets/projects/portfolio/wajha-office/01-784.webp",
@@ -2964,6 +3819,11 @@
           "sourceWidth": 896,
           "sourceHeight": 1195,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/wajha-office/02-480.webp",
+              "width": 480,
+              "height": 640
+            },
             {
               "src": "/assets/projects/portfolio/wajha-office/02-720.webp",
               "width": 720,
@@ -2981,6 +3841,11 @@
           "sourceWidth": 896,
           "sourceHeight": 1195,
           "variants": [
+            {
+              "src": "/assets/projects/portfolio/wajha-office/03-480.webp",
+              "width": 480,
+              "height": 640
+            },
             {
               "src": "/assets/projects/portfolio/wajha-office/03-720.webp",
               "width": 720,

@@ -78,13 +78,20 @@ function EditorialHeader({ eyebrow, title, intro }: { eyebrow: string; title: st
   return <header className="editorial-page-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{intro ? <p className="editorial-intro">{intro}</p> : null}</header>
 }
 
+// Cards are 50vw (two columns) up to 1100px and 33vw above it, cropped to about 1.25:1. A cover wider
+// than that is scaled to the card's height, so it needs proportionally more pixels across.
+function cardImageSizes(cover: NonNullable<PortfolioProject['cover']>) {
+  const scale = Math.max(1, (cover.width ?? 3) / (cover.height ?? 2) / 1.25)
+  return `(max-width: 1100px) ${Math.round(50 * scale)}vw, ${Math.round(33 * scale)}vw`
+}
+
 function ProjectCard({ project, index }: { project: PortfolioProject; index: number }) {
   const locale = useLocale()
   const copy = useCopy()
   const description = projectWorkingDescription(project, locale, true)
   return <article className="portfolio-card" style={{ ['--card-index' as string]: index }}>
     <a className="portfolio-card-link" href={routePath(locale, 'project-detail', project.slug)} aria-label={`${copy.actions.explore}: ${project.title[locale]}`}>
-      {project.cover ? <div className="portfolio-card-image"><img src={sitePath(project.cover.src)} srcSet={project.cover.srcSet?.split(', ').map((item) => `${sitePath(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ')} sizes="(max-width: 800px) 50vw, (max-width: 1100px) 50vw, 33vw" alt={project.cover.alt[locale]} width={project.cover.width ?? 1200} height={project.cover.height ?? 800} loading="lazy" fetchPriority="low" decoding="async" style={{ objectFit: project.cover.fit ?? 'cover', objectPosition: project.cover.position ?? 'center' }} /><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div> : <div className="portfolio-card-image portfolio-card-placeholder"><div className="portfolio-card-placeholder-copy"><strong>{project.title[locale]}</strong><span>{pendingMediaLabel(project, locale)}</span></div><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div>}
+      {project.cover ? <div className="portfolio-card-image"><img src={sitePath(project.cover.src)} srcSet={project.cover.srcSet?.split(', ').map((item) => `${sitePath(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ')} sizes={cardImageSizes(project.cover)} alt={project.cover.alt[locale]} width={project.cover.width ?? 1200} height={project.cover.height ?? 800} loading="lazy" fetchPriority="low" decoding="async" style={{ objectFit: project.cover.fit ?? 'cover', objectPosition: project.cover.position ?? 'center' }} /><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div> : <div className="portfolio-card-image portfolio-card-placeholder"><div className="portfolio-card-placeholder-copy"><strong>{project.title[locale]}</strong><span>{pendingMediaLabel(project, locale)}</span></div><span className="portfolio-card-index">{String(index + 1).padStart(2, '0')}</span></div>}
       <div className="portfolio-card-meta"><span>{projectStatusLabel(project, locale)}</span><span aria-hidden="true">↗</span></div>
       <h2>{project.title[locale]}</h2>
       {description ? <p>{description}</p> : null}
@@ -206,6 +213,12 @@ function ProjectGallery({ project, locale }: { project: PortfolioProject; locale
   }, [active])
   const close = () => setActive(null)
   const step = (direction: number) => setActive((current) => current === null ? null : (current + direction + images.length) % images.length)
+  // The lightbox photo is contained in a box about 96vw wide and 75vh tall: on wide screens, and for
+  // portrait photos, its height limits it, so it needs far fewer pixels than the full viewport width.
+  const lightboxSizes = (image: PortfolioProject['gallery'][number]) => {
+    const ratio = (image.width ?? 3) / (image.height ?? 2)
+    return `(min-aspect-ratio: ${Math.round(ratio * 78)}/100) ${Math.round(ratio * 75)}vh, 96vw`
+  }
   const responsiveSrcSet = (image: PortfolioProject['gallery'][number]) => image.srcSet?.split(', ').map((item) => `${sitePath(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ')
   const carouselImages: CarouselMedia[] = images.slice(1).map((image, index) => ({
     id: `${project.id}-${index + 1}`,
@@ -227,7 +240,7 @@ function ProjectGallery({ project, locale }: { project: PortfolioProject; locale
     {images.length > 1 ? <MediaCarousel images={carouselImages} locale={locale} label={locale === 'en' ? `${project.title.en} project gallery` : `معرض صور مشروع ${project.title.ar}`} className="detail-gallery-carousel" onSelect={(index) => setActive(index + 1)} /> : null}
     <dialog ref={dialog} className="portfolio-lightbox" aria-label={copy.labels.projects} onClose={close} onClick={(event) => { if (event.target === dialog.current) close() }} onKeyDown={(event) => { if (event.key === 'ArrowRight') { event.preventDefault(); step(1) } if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1) } }}>
       <div className="lightbox-toolbar"><span>{active === null ? '' : `${String(active + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`}</span><span className="lightbox-progress" aria-hidden="true"><i style={{ transform: `scaleX(${active === null ? 0 : (active + 1) / images.length})` }} /></span><button data-magnetic type="button" onClick={close} aria-label={locale === 'en' ? 'Close gallery' : 'إغلاق المعرض'}>×</button></div>
-      {active !== null && images[active] ? <figure><img src={sitePath(images[active].src)} srcSet={responsiveSrcSet(images[active])} sizes="100vw" alt={images[active].alt[locale]} decoding="async" /><figcaption>{images[active].alt[locale]}</figcaption></figure> : null}
+      {active !== null && images[active] ? <figure><img src={sitePath(images[active].src)} srcSet={responsiveSrcSet(images[active])} sizes={lightboxSizes(images[active])} alt={images[active].alt[locale]} decoding="async" /><figcaption>{images[active].alt[locale]}</figcaption></figure> : null}
       {images.length > 1 ? <div className="lightbox-controls"><button data-magnetic type="button" onClick={() => step(-1)} aria-label={locale === 'en' ? 'Previous image' : 'الصورة السابقة'}>←</button><button data-magnetic type="button" onClick={() => step(1)} aria-label={locale === 'en' ? 'Next image' : 'الصورة التالية'}>→</button></div> : null}
     </dialog>
   </>

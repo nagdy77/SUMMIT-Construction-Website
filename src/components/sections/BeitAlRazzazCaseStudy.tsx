@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetUrl } from '../../lib/assets'
+import { projectMedia } from '../../data/project-media.generated'
 import { MediaCarousel, type CarouselMedia } from '../ui/MediaCarousel'
 
 type Locale = 'en' | 'ar'
@@ -69,12 +70,24 @@ const carpentryComparisons: Pair[] = [
 ]
 const carpentryGallery = carpentryAll.filter((_, index) => ![0, 5, 6, 7, 10].includes(index))
 
+// Photographs 1-5 come from the generated portfolio media (built from the inbox originals), so their
+// sizes always match the project data and the page's prerendered cover preload.
+const mainNorthernText: readonly (readonly [string, string])[] = [
+  ['Courtyard view of Beit Al-Razzaz', 'منظر للفناء في بيت الرزاز'],
+  ['Historic masonry and timber detail', 'تفصيل للحجر التاريخي والعناصر الخشبية'],
+  ['Interior stair and restored historic fabric', 'درج داخلي وعناصر معمارية تاريخية مرممة'],
+  ['View upward through historic timber structure', 'منظر علوي للعناصر الخشبية التاريخية'],
+  ['Restored interior stair detail', 'تفصيل لدرج داخلي مرمم'],
+]
+const mainNorthernPhotos: Photo[] = projectMedia['beit-al-razzaz'].slice(0, 5).map((image, index) => ({
+  src: image.src,
+  srcSet: image.srcSet,
+  alt: mainNorthernText[index][0],
+  altAr: mainNorthernText[index][1],
+}))
+
 const northern: Photo[] = [
-  { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/01-1203.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/01-480.webp 480w, /assets/projects/portfolio/beit-al-razzaz/northern-side/01-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/01-1203.webp 1203w', alt: 'Courtyard view of Beit Al-Razzaz', altAr: 'منظر للفناء في بيت الرزاز' },
-  { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/02-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/02-1562.webp 1562w', alt: 'Historic masonry and timber detail', altAr: 'تفصيل للحجر التاريخي والعناصر الخشبية' },
-  { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/03-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp 1570w', alt: 'Interior stair and restored historic fabric', altAr: 'درج داخلي وعناصر معمارية تاريخية مرممة' },
-  { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/04-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/04-1563.webp 1563w', alt: 'View upward through historic timber structure', altAr: 'منظر علوي للعناصر الخشبية التاريخية' },
-  { src: '/assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp', srcSet: '/assets/projects/portfolio/beit-al-razzaz/northern-side/05-720.webp 720w, /assets/projects/portfolio/beit-al-razzaz/northern-side/05-1586.webp 1586w', alt: 'Restored interior stair detail', altAr: 'تفصيل لدرج داخلي مرمم' },
+  ...mainNorthernPhotos,
   ...numberedGallery('northern-side', 9, 'Northern side architectural photograph', 'صورة معمارية للجانب الشمالي', 6),
 ]
 const northernCourtyardDuringRestoration = editorialPhoto('northern-side', '15', 'Beit Al-Razzaz courtyard during restoration, with scaffolding beside the timber mashrabiya and striped stone masonry', 'فناء بيت الرزاز أثناء أعمال الترميم، والسقالات بجوار المشربية الخشبية والبناء الحجري الأبلق')
