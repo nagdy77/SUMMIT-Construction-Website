@@ -106,6 +106,39 @@ export const projectMedia = {
       "position": "center",
       "width": 1194,
       "height": 1317
+    },
+    {
+      "src": "/assets/projects/portfolio/st-andrews-church/05-1086.webp",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/05-480.webp 480w, /assets/projects/portfolio/st-andrews-church/05-720.webp 720w, /assets/projects/portfolio/st-andrews-church/05-1086.webp 1086w",
+      "alt": "Workers placing and levelling concrete for the new floor slab inside St. Andrew’s Church",
+      "altAr": "عمال يصبون الخرسانة ويسوّونها لتنفيذ بلاطة الأرضية الجديدة داخل كنيسة سانت أندروز",
+      "label": "St Andrews Church — photograph 5",
+      "fit": "contain",
+      "position": "center",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "/assets/projects/portfolio/st-andrews-church/06-1448.webp",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/06-480.webp 480w, /assets/projects/portfolio/st-andrews-church/06-720.webp 720w, /assets/projects/portfolio/st-andrews-church/06-1080.webp 1080w, /assets/projects/portfolio/st-andrews-church/06-1448.webp 1448w",
+      "alt": "Wide view of the St. Andrew’s Church nave during floor slab concrete works, framed by Gothic arches and stained-glass windows",
+      "altAr": "منظر واسع لصحن كنيسة سانت أندروز أثناء أعمال خرسانة بلاطة الأرضية، تحيط به الأقواس القوطية والنوافذ الزجاجية المعشقة",
+      "label": "St Andrews Church — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "/assets/projects/portfolio/st-andrews-church/07-1448.webp",
+      "srcSet": "/assets/projects/portfolio/st-andrews-church/07-480.webp 480w, /assets/projects/portfolio/st-andrews-church/07-720.webp 720w, /assets/projects/portfolio/st-andrews-church/07-1080.webp 1080w, /assets/projects/portfolio/st-andrews-church/07-1448.webp 1448w",
+      "alt": "Freshly poured floor slab across the St. Andrew’s Church nave during restoration works",
+      "altAr": "بلاطة أرضية حديثة الصب تمتد عبر صحن كنيسة سانت أندروز أثناء أعمال الترميم",
+      "label": "St Andrews Church — photograph 7",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
     }
   ],
   "new-capital-administrations-district": [
@@ -210,6 +243,28 @@ export const projectMedia = {
       "position": "center",
       "width": 1571,
       "height": 1001
+    },
+    {
+      "src": "/assets/projects/portfolio/oriana-cairo-festival-city/06-1254.webp",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/06-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/06-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/06-1254.webp 1254w",
+      "alt": "Elevated view of Oriana Villas during facade and external works, with multiple villa rows under construction",
+      "altAr": "منظر علوي لفلل أوريانا أثناء أعمال الواجهات والتجهيزات الخارجية، مع صفوف متعددة من الفلل قيد الإنشاء",
+      "label": "Oriana Cairo Festival City — photograph 6",
+      "fit": "cover",
+      "position": "center",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "src": "/assets/projects/portfolio/oriana-cairo-festival-city/07-1448.webp",
+      "srcSet": "/assets/projects/portfolio/oriana-cairo-festival-city/07-480.webp 480w, /assets/projects/portfolio/oriana-cairo-festival-city/07-720.webp 720w, /assets/projects/portfolio/oriana-cairo-festival-city/07-1080.webp 1080w, /assets/projects/portfolio/oriana-cairo-festival-city/07-1448.webp 1448w",
+      "alt": "Completed Oriana Villa facade with warm terracotta accents, white framing and balcony railings under a blue sky",
+      "altAr": "واجهة مكتملة لإحدى فلل أوريانا بلمسات طينية دافئة وإطارات بيضاء ودرابزينات للشرفات تحت سماء زرقاء",
+      "label": "Oriana Cairo Festival City — photograph 7",
+      "fit": "cover",
+      "position": "center",
+      "width": 1448,
+      "height": 1086
     }
   ],
   "alto": [
@@ -1136,17 +1191,6 @@ export const projectMedia = {
   ],
   "soma-bay": [
     {
-      "src": "/assets/projects/portfolio/soma-bay/01-1600.webp",
-      "srcSet": "/assets/projects/portfolio/soma-bay/01-480.webp 480w, /assets/projects/portfolio/soma-bay/01-720.webp 720w, /assets/projects/portfolio/soma-bay/01-1080.webp 1080w, /assets/projects/portfolio/soma-bay/01-1600.webp 1600w",
-      "alt": "Soma Bay construction site with reinforced concrete work in progress",
-      "altAr": "موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ",
-      "label": "Soma Bay — photograph 1",
-      "fit": "cover",
-      "position": "center",
-      "width": 1600,
-      "height": 1200
-    },
-    {
       "src": "/assets/projects/portfolio/soma-bay/16-1030.webp",
       "srcSet": "/assets/projects/portfolio/soma-bay/16-480.webp 480w, /assets/projects/portfolio/soma-bay/16-720.webp 720w, /assets/projects/portfolio/soma-bay/16-1030.webp 1030w",
       "alt": "Architectural rendering of the Soma Bay residential buildings and landscaped walkways at dusk",
@@ -1157,6 +1201,17 @@ export const projectMedia = {
       "position": "center",
       "width": 1030,
       "height": 578
+    },
+    {
+      "src": "/assets/projects/portfolio/soma-bay/01-1600.webp",
+      "srcSet": "/assets/projects/portfolio/soma-bay/01-480.webp 480w, /assets/projects/portfolio/soma-bay/01-720.webp 720w, /assets/projects/portfolio/soma-bay/01-1080.webp 1080w, /assets/projects/portfolio/soma-bay/01-1600.webp 1600w",
+      "alt": "Soma Bay construction site with reinforced concrete work in progress",
+      "altAr": "موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ",
+      "label": "Soma Bay — photograph 1",
+      "fit": "cover",
+      "position": "center",
+      "width": 1600,
+      "height": 1200
     },
     {
       "src": "/assets/projects/portfolio/soma-bay/20-1448.webp",

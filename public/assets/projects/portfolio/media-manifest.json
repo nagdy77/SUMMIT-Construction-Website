@@ -163,7 +163,7 @@
     "st-andrews-church": {
       "category": "heritage-restoration",
       "cover": "/assets/projects/portfolio/st-andrews-church/01-1201.webp",
-      "count": 4,
+      "count": 7,
       "issues": [],
       "images": [
         {
@@ -256,6 +256,82 @@
               "src": "/assets/projects/portfolio/st-andrews-church/04-1194.webp",
               "width": 1194,
               "height": 1317
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/05-480.webp",
+              "width": 480,
+              "height": 640
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/05-720.webp",
+              "width": 720,
+              "height": 960
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/05-1086.webp",
+              "width": 1086,
+              "height": 1448
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/06-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/06-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/06-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/06-1448.webp",
+              "width": 1448,
+              "height": 1086
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/07-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/07-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/07-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
+              "src": "/assets/projects/portfolio/st-andrews-church/07-1448.webp",
+              "width": 1448,
+              "height": 1086
             }
           ]
         }
@@ -407,7 +483,7 @@
     "oriana-cairo-festival-city": {
       "category": "construction",
       "cover": "/assets/projects/portfolio/oriana-cairo-festival-city/01-1205.webp",
-      "count": 5,
+      "count": 7,
       "issues": [],
       "images": [
         {
@@ -537,6 +613,55 @@
               "src": "/assets/projects/portfolio/oriana-cairo-festival-city/05-1571.webp",
               "width": 1571,
               "height": 1001
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "sourceWidth": 1254,
+          "sourceHeight": 1254,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/06-480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/06-720.webp",
+              "width": 720,
+              "height": 720
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/06-1254.webp",
+              "width": 1254,
+              "height": 1254
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "sourceWidth": 1448,
+          "sourceHeight": 1086,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/07-480.webp",
+              "width": 480,
+              "height": 360
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/07-720.webp",
+              "width": 720,
+              "height": 540
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/07-1080.webp",
+              "width": 1080,
+              "height": 810
+            },
+            {
+              "src": "/assets/projects/portfolio/oriana-cairo-festival-city/07-1448.webp",
+              "width": 1448,
+              "height": 1086
             }
           ]
         }
@@ -2783,10 +2908,32 @@
     },
     "soma-bay": {
       "category": "construction",
-      "cover": "/assets/projects/portfolio/soma-bay/01-1600.webp",
+      "cover": "/assets/projects/portfolio/soma-bay/16-1030.webp",
       "count": 21,
       "issues": [],
       "images": [
+        {
+          "number": 16,
+          "sourceWidth": 1030,
+          "sourceHeight": 578,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/soma-bay/16-480.webp",
+              "width": 480,
+              "height": 269
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/16-720.webp",
+              "width": 720,
+              "height": 404
+            },
+            {
+              "src": "/assets/projects/portfolio/soma-bay/16-1030.webp",
+              "width": 1030,
+              "height": 578
+            }
+          ]
+        },
         {
           "number": 1,
           "sourceWidth": 4000,
@@ -2811,28 +2958,6 @@
               "src": "/assets/projects/portfolio/soma-bay/01-1600.webp",
               "width": 1600,
               "height": 1200
-            }
-          ]
-        },
-        {
-          "number": 16,
-          "sourceWidth": 1030,
-          "sourceHeight": 578,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/soma-bay/16-480.webp",
-              "width": 480,
-              "height": 269
-            },
-            {
-              "src": "/assets/projects/portfolio/soma-bay/16-720.webp",
-              "width": 720,
-              "height": 404
-            },
-            {
-              "src": "/assets/projects/portfolio/soma-bay/16-1030.webp",
-              "width": 1030,
-              "height": 578
             }
           ]
         },

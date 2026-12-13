@@ -45,6 +45,45 @@ const inboxExtraPhotographs = {
       altAr: 'حديد التسليح ممتد عبر أرضية حوض الفسقية في قصر محمد علي، مع الجزيرة الوسطى والأروقة ذات الأعمدة أثناء الترميم',
     },
   ],
+  'st-andrews-church': [
+    {
+      number: 5,
+      filename: '1000406462.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/st-andrews-church/1000406462.jpg.jpeg',
+      alt: 'Workers placing and levelling concrete for the new floor slab inside St. Andrew’s Church',
+      altAr: 'عمال يصبون الخرسانة ويسوّونها لتنفيذ بلاطة الأرضية الجديدة داخل كنيسة سانت أندروز',
+    },
+    {
+      number: 6,
+      filename: '1000406468.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/st-andrews-church/1000406468.jpg.jpeg',
+      alt: 'Wide view of the St. Andrew’s Church nave during floor slab concrete works, framed by Gothic arches and stained-glass windows',
+      altAr: 'منظر واسع لصحن كنيسة سانت أندروز أثناء أعمال خرسانة بلاطة الأرضية، تحيط به الأقواس القوطية والنوافذ الزجاجية المعشقة',
+    },
+    {
+      number: 7,
+      filename: '1000406469.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/st-andrews-church/1000406469.jpg.jpeg',
+      alt: 'Freshly poured floor slab across the St. Andrew’s Church nave during restoration works',
+      altAr: 'بلاطة أرضية حديثة الصب تمتد عبر صحن كنيسة سانت أندروز أثناء أعمال الترميم',
+    },
+  ],
+  'oriana-cairo-festival-city': [
+    {
+      number: 6,
+      filename: '1000406425.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/oriana-cairo-festival-city/1000406425.jpg.jpeg',
+      alt: 'Elevated view of Oriana Villas during facade and external works, with multiple villa rows under construction',
+      altAr: 'منظر علوي لفلل أوريانا أثناء أعمال الواجهات والتجهيزات الخارجية، مع صفوف متعددة من الفلل قيد الإنشاء',
+    },
+    {
+      number: 7,
+      filename: '1000417836.jpg.jpeg',
+      sourcePath: 'public/assets/projects/portfolio/oriana-cairo-festival-city/1000417836.jpg.jpeg',
+      alt: 'Completed Oriana Villa facade with warm terracotta accents, white framing and balcony railings under a blue sky',
+      altAr: 'واجهة مكتملة لإحدى فلل أوريانا بلمسات طينية دافئة وإطارات بيضاء ودرابزينات للشرفات تحت سماء زرقاء',
+    },
+  ],
   marvel: [
     // Added 11 December 2026 (client-enhanced). Sequence: kitchen, shower, the same bathroom's vanity wall, then the guest washroom.
     // 1000250124.jpg.jpeg is intentionally excluded: it repeats the frame of photograph 2.
@@ -290,10 +329,9 @@ const projectDefinitions = [
     // Client-enhanced source photographs (20, 21) live in the target folder beside their derivatives.
     ignoreUnconfiguredFiles: true,
     files: [
-      { number: 1, filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
-      // Added December 2026.
-      // Image 16 is a design rendering. SUMMIT has not yet confirmed that it depicts this project.
+      // Confirmed by the client as the official Soma Bay cover in December 2026.
       { number: 16, rendering: true, filename: '1000403805.png', sourcePath: 'public/assets/projects/portfolio/Somabay/New-2026-12/1000403805.png', alt: 'Architectural rendering of the Soma Bay residential buildings and landscaped walkways at dusk', altAr: 'تصور معماري لمباني سوما باي السكنية وممراتها المنسقة وقت الغروب' },
+      { number: 1, filename: '1000390018.jpg.jpeg', alt: 'Soma Bay construction site with reinforced concrete work in progress', altAr: 'موقع إنشاءات سوما باي وأعمال الخرسانة المسلحة قيد التنفيذ' },
       // Added 11 December 2026 (client-enhanced): wide site context, then the building in formwork.
       { number: 20, filename: 'IMG_20261210_145543.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/soma-bay/IMG_20261210_145543.jpg.jpeg', alt: 'Wide view of the Soma Bay site with a building in timber formwork and shoring beside a run of foundation formwork', altAr: 'منظر واسع لموقع سوما باي يظهر مبنى داخل الشدات والدعامات الخشبية بجوار امتداد شدات الأساسات' },
       { number: 21, filename: 'IMG_20261210_145618.jpg.jpeg', sourcePath: 'public/assets/projects/portfolio/soma-bay/IMG_20261210_145618.jpg.jpeg', alt: 'Soma Bay building enclosed in timber formwork and shoring, with formwork timber stacked on site', altAr: 'مبنى في سوما باي محاط بالشدات والدعامات الخشبية، مع أخشاب الشدات مرصوصة في الموقع' },
