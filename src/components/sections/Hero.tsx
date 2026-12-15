@@ -30,10 +30,7 @@ type HeroSlide = {
   imagePosition: string
   action: HeroAction
   secondaryAction: Extract<HeroAction, { type: 'route' }>
-  sketches: HeroSketchName[]
 }
-
-type HeroSketchName = 'arch' | 'blueprint' | 'compass' | 'helmet' | 'trowel'
 
 const AUTOPLAY_SECONDS = 8
 const DEFERRED_SLIDE_DELAY_MS = 1500
@@ -59,7 +56,6 @@ const slides: HeroSlide[] = [
     imagePosition: 'object-[58%_center] sm:object-center',
     action: { id: 'story', type: 'route', page: 'about' },
     secondaryAction: { id: 'projects', type: 'route', page: 'projects' },
-    sketches: ['arch', 'compass', 'trowel'],
   },
   {
     category: 'Construction',
@@ -80,7 +76,6 @@ const slides: HeroSlide[] = [
     imagePosition: 'object-[62%_center] sm:object-center',
     action: { id: 'projects', type: 'route', page: 'projects' },
     secondaryAction: { id: 'story', type: 'route', page: 'about' },
-    sketches: ['blueprint', 'compass', 'helmet'],
   },
   {
     category: 'Residential Fit-Out',
@@ -101,7 +96,6 @@ const slides: HeroSlide[] = [
     imagePosition: 'object-[67%_center] sm:object-center',
     action: { id: 'residential', type: 'route', page: 'service-detail', slug: 'renovation' },
     secondaryAction: { id: 'story', type: 'route', page: 'about' },
-    sketches: ['blueprint', 'compass', 'trowel'],
   },
   {
     category: 'Retail Fit-Out',
@@ -122,42 +116,11 @@ const slides: HeroSlide[] = [
     imagePosition: 'object-[58%_center] sm:object-center',
     action: { id: 'quote', type: 'whatsapp' },
     secondaryAction: { id: 'story', type: 'route', page: 'about' },
-    sketches: ['compass', 'blueprint', 'arch'],
   },
 ]
 
 function formatSlideNumber(index: number) {
   return String(index + 1).padStart(2, '0')
-}
-
-function HeroSketchIcon({ name }: { name: HeroSketchName }) {
-  const shared = { vectorEffect: 'non-scaling-stroke' as const }
-
-  return (
-    <svg viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false">
-      {name === 'arch' ? <>
-        <path d="M16 82h64M22 82V43C22 24 34 12 48 12s26 12 26 31v39M31 82V44c0-12 7-21 17-21s17 9 17 21v38" {...shared} />
-        <path d="M17 76h62M18 38h11m38 0h11M14 86h68" {...shared} />
-      </> : null}
-      {name === 'blueprint' ? <>
-        <path d="M20 22h51v53H20zM29 31h32v34H29zM29 42h32M41 31v34M52 42v23" {...shared} />
-        <path d="M20 75c-7 0-11-4-11-10s4-10 11-10m51-33c9 0 16 7 16 16S80 54 71 54" {...shared} />
-      </> : null}
-      {name === 'compass' ? <>
-        <circle cx="48" cy="18" r="8" {...shared} />
-        <path d="M45 26 27 82m24-56 18 56M33 63h30M48 10V4m-8 14H22m52 0H56" {...shared} />
-        <path d="M27 82h10m22 0h10M42 18h12" {...shared} />
-      </> : null}
-      {name === 'helmet' ? <>
-        <path d="M17 63c0-23 13-40 31-40s31 17 31 40M11 63h74v12H11zM48 23v40M31 28v35M65 28v35" {...shared} />
-        <path d="M20 75c6 6 15 9 28 9s22-3 28-9" {...shared} />
-      </> : null}
-      {name === 'trowel' ? <>
-        <path d="m13 76 47-20 16 16-63 4Z" {...shared} />
-        <path d="m58 58 9-9 8 8-9 9m6-12 11-11c4-4 4-9 0-13s-9-4-13 0L59 41" {...shared} />
-      </> : null}
-    </svg>
-  )
 }
 
 type HeroProps = {
@@ -696,14 +659,6 @@ export function Hero({ entranceReady = true }: HeroProps) {
               </picture>
               <div className="hero-content-contrast absolute inset-0" />
               <div className="hero-vignette absolute inset-0" />
-
-              <div className="hero-sketch-layer" aria-hidden="true">
-                {slide.sketches.map((sketch, sketchIndex) => (
-                  <span key={`${sketch}-${sketchIndex}`} className={`hero-sketch hero-sketch--${sketchIndex + 1}`}>
-                    <HeroSketchIcon name={sketch} />
-                  </span>
-                ))}
-              </div>
 
               <Container className="hero-content-shell relative z-10 flex h-full flex-col">
                 <div className="hero-copy-panel">

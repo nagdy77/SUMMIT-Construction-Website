@@ -209,7 +209,7 @@ try {
             secondaryPath: new URL(secondary.href).pathname,
             secondaryTabIndex: secondary.tabIndex,
             secondaryHit: hit(secondary),
-            visibleSketches: [...active.querySelectorAll('.hero-sketch')].filter((node) => getComputedStyle(node).display !== 'none').length,
+            sketchLayers: root.querySelectorAll('.hero-sketch-layer, .hero-sketch').length,
             overlapsNavigation: overlap(ctaRect, navigationRect),
             secondaryOverlapsNavigation: overlap(secondaryRect, navigationRect),
           }
@@ -253,7 +253,7 @@ try {
         assert.equal(metrics.secondaryLabel, expectedCta.secondaryLabel)
         assert.ok(metrics.secondaryPath.endsWith(expectedCta.secondaryPath))
         assert.equal(metrics.secondaryHit.contains, true)
-        assert.ok(metrics.visibleSketches >= 2)
+        assert.equal(metrics.sketchLayers, 0, 'Hero slides must not contain decorative sketch overlays')
         assert.equal(metrics.overlapsNavigation, false)
         assert.equal(metrics.secondaryOverlapsNavigation, false)
         if (expectedCta.path) {

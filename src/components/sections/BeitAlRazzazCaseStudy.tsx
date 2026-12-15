@@ -4,7 +4,7 @@ import { projectMedia } from '../../data/project-media.generated'
 import { MediaCarousel, type CarouselMedia } from '../ui/MediaCarousel'
 
 type Locale = 'en' | 'ar'
-type Photo = { src: string; srcSet: string; alt: string; altAr?: string }
+type Photo = { src: string; srcSet: string; alt: string; altAr?: string } & Pick<CarouselMedia, 'width' | 'height' | 'fit'>
 type Pair = { id: string; before: Photo; after: Photo }
 
 const editorialPhoto = (folder: string, stem: string, alt: string, altAr: string, largeWidth = 1200): Photo => ({
@@ -53,7 +53,18 @@ const qaitbayComparisons: Pair[] = [
     after: qaitbayAll[6],
   },
 ]
-const qaitbayGallery = qaitbayAll.filter((_, index) => ![4, 6, 8].includes(index))
+const qaitbayGallery: Photo[] = [
+  ...qaitbayAll.filter((_, index) => ![4, 6, 8].includes(index)),
+  {
+    ...editorialPhoto('qaitbay-main-hall', '18',
+      'Sunlight filtering through a lattice window behind scaffolding inside Beit Al-Razzaz',
+      'ضوء الشمس يتسلل عبر نافذة شبكية خلف السقالات داخل بيت الرزاز',
+      941),
+    width: 941,
+    height: 1672,
+    fit: 'contain',
+  },
+]
 const archiveViews = numberedGallery('archive-views', 3, 'Historic view of Beit Al-Razzaz', 'صورة تاريخية لبيت الرزاز')
 const carpentryAll = numberedGallery('carpentry-workshop', 11, 'Carpentry Workshop restoration photograph', 'صورة من ترميم ورشة النجارة')
 const carpentryComparisons: Pair[] = [
@@ -103,8 +114,9 @@ function PhotoGallery({ images, locale, label }: { images: Photo[]; locale: Loca
     src: image.src,
     srcSet: image.srcSet,
     alt: locale === 'ar' ? image.altAr ?? 'صورة توثيقية من بيت الرزاز' : image.alt,
-    width: 1400,
-    height: 933,
+    width: image.width,
+    height: image.height,
+    fit: image.fit,
   }))
   return <MediaCarousel images={carouselImages} locale={locale} label={label} className="beit-photo-carousel" />
 }

@@ -1046,17 +1046,6 @@ export const projectMedia = {
       "height": 1448
     },
     {
-      "src": "/assets/projects/portfolio/down-town-1/05-941.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/05-480.webp 480w, /assets/projects/portfolio/down-town-1/05-720.webp 720w, /assets/projects/portfolio/down-town-1/05-941.webp 941w",
-      "alt": "Sunlit interior scaffolding at the Downtown 1 Mall project",
-      "altAr": "سقالات داخلية مضاءة طبيعيًا في مشروع داون تاون 1 مول",
-      "label": "Downtown 1 Mall — photograph 5",
-      "fit": "contain",
-      "position": "center",
-      "width": 941,
-      "height": 1672
-    },
-    {
       "src": "/assets/projects/portfolio/down-town-1/06-1600.webp",
       "srcSet": "/assets/projects/portfolio/down-town-1/06-480.webp 480w, /assets/projects/portfolio/down-town-1/06-720.webp 720w, /assets/projects/portfolio/down-town-1/06-1080.webp 1080w, /assets/projects/portfolio/down-town-1/06-1600.webp 1600w",
       "alt": "Overhead building services installation at Downtown 1 Mall",

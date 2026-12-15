@@ -2462,7 +2462,7 @@
     "down-town-1": {
       "category": "construction",
       "cover": "/assets/projects/portfolio/down-town-1/01-1543.webp",
-      "count": 17,
+      "count": 16,
       "issues": [],
       "images": [
         {
@@ -2555,28 +2555,6 @@
               "src": "/assets/projects/portfolio/down-town-1/04-1086.webp",
               "width": 1086,
               "height": 1448
-            }
-          ]
-        },
-        {
-          "number": 5,
-          "sourceWidth": 941,
-          "sourceHeight": 1672,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/down-town-1/05-480.webp",
-              "width": 480,
-              "height": 853
-            },
-            {
-              "src": "/assets/projects/portfolio/down-town-1/05-720.webp",
-              "width": 720,
-              "height": 1279
-            },
-            {
-              "src": "/assets/projects/portfolio/down-town-1/05-941.webp",
-              "width": 941,
-              "height": 1672
             }
           ]
         },

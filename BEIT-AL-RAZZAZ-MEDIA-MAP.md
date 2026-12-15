@@ -38,7 +38,7 @@ The previously supplied British Embassy funding fact remains attached to the ove
 
 ### Phase 3 — Qaitbay’s Seat Main Hall
 
-Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. Its 17 photographs are preserved under the public `beit-al-razzaz/qaitbay-main-hall` derivative path and remain separate from the Northern Side and Western Wing image groups.
+Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. It displays 15 individual photographs and one comparison pair under `beit-al-razzaz/qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
 
 Public labels:
 

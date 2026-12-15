@@ -162,6 +162,8 @@ for (let index = 0; index < qaitbayExisting.length; index += 1) {
 for (let index = 0; index < qaitbayNew.length; index += 1) {
   await optimizedCopies(path.join(qaitbaySourceRoot, qaitbayNew[index]), qaitbayOutput, String(qaitbayExisting.length + index + 1).padStart(2, '0'))
 }
+// The original stays in its supplied folder. Publish this window detail only in the Main Hall.
+await optimizedCopies(path.join(portfolioRoot, 'DownTown 1', 'Sunlit Scaffold Interior in Renovation.png'), qaitbayOutput, '18')
 
 const carpentryOutput = path.join(beitRoot, 'carpentry-workshop')
 const carpentryExisting = [
@@ -190,10 +192,10 @@ for (let index = 0; index < carpentryNew.length; index += 1) {
 console.log(JSON.stringify({
   generatedComparisonDerivativePairs: { northernSide: 4, westernWing: 3 },
   publicComparisonPairs: { northernSide: 6, westernWing: 9, qaitbayMainHall: 1, carpentryWorkshop: 2 },
-  publicOrdinaryGalleryPhotos: { northernSide: 9, westernWing: 4, qaitbayMainHall: 14, carpentryWorkshop: 6, archiveViews: 3 },
+  publicOrdinaryGalleryPhotos: { northernSide: 10, westernWing: 5, qaitbayMainHall: 15, carpentryWorkshop: 6, archiveViews: 3 },
   westernWingSourcePhotos: 16,
   northernSideAdditions: northernAdditions.length + newlySuppliedNorthernGallery.length,
   archiveViews: 3,
-  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length,
+  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length + 1,
   carpentryPhotos: carpentryExisting.length + carpentryNew.length,
 }, null, 2))

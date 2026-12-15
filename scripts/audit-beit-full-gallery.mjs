@@ -61,6 +61,7 @@ const qaitbaySources = [
   'Qaitbay Main Hall / IMG_7195.JPG', 'Qaitbay Main Hall / IMG_7233.JPG',
   'Qaitbay Main Hall / IMG_7267.JPG', 'Qaitbay Main Hall / IMG_8374.JPG',
   'Qaitbay Main Hall / IMG_8941.JPG',
+  'DownTown 1 / Sunlit Scaffold Interior in Renovation.png',
 ]
 
 const archiveSources = ['1.jpg', '1970-1972.jpg', '5.jpg']
