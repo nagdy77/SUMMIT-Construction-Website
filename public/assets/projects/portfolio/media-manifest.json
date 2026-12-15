@@ -2609,8 +2609,8 @@
         },
         {
           "number": 7,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
           "variants": [
             {
               "src": "/assets/projects/portfolio/down-town-1/07-480.webp",
@@ -2623,14 +2623,9 @@
               "height": 960
             },
             {
-              "src": "/assets/projects/portfolio/down-town-1/07-1080.webp",
-              "width": 1080,
-              "height": 1440
-            },
-            {
-              "src": "/assets/projects/portfolio/down-town-1/07-1600.webp",
-              "width": 1600,
-              "height": 2133
+              "src": "/assets/projects/portfolio/down-town-1/07-1086.webp",
+              "width": 1086,
+              "height": 1448
             }
           ]
         },
@@ -2663,8 +2658,8 @@
         },
         {
           "number": 9,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
           "variants": [
             {
               "src": "/assets/projects/portfolio/down-town-1/09-480.webp",
@@ -2677,21 +2672,16 @@
               "height": 960
             },
             {
-              "src": "/assets/projects/portfolio/down-town-1/09-1080.webp",
-              "width": 1080,
-              "height": 1440
-            },
-            {
-              "src": "/assets/projects/portfolio/down-town-1/09-1600.webp",
-              "width": 1600,
-              "height": 2133
+              "src": "/assets/projects/portfolio/down-town-1/09-1086.webp",
+              "width": 1086,
+              "height": 1448
             }
           ]
         },
         {
           "number": 10,
-          "sourceWidth": 3048,
-          "sourceHeight": 4064,
+          "sourceWidth": 1086,
+          "sourceHeight": 1448,
           "variants": [
             {
               "src": "/assets/projects/portfolio/down-town-1/10-480.webp",
@@ -2704,14 +2694,9 @@
               "height": 960
             },
             {
-              "src": "/assets/projects/portfolio/down-town-1/10-1080.webp",
-              "width": 1080,
-              "height": 1440
-            },
-            {
-              "src": "/assets/projects/portfolio/down-town-1/10-1600.webp",
-              "width": 1600,
-              "height": 2133
+              "src": "/assets/projects/portfolio/down-town-1/10-1086.webp",
+              "width": 1086,
+              "height": 1448
             }
           ]
         },

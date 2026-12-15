@@ -1068,15 +1068,15 @@ export const projectMedia = {
       "height": 2133
     },
     {
-      "src": "/assets/projects/portfolio/down-town-1/07-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/07-480.webp 480w, /assets/projects/portfolio/down-town-1/07-720.webp 720w, /assets/projects/portfolio/down-town-1/07-1080.webp 1080w, /assets/projects/portfolio/down-town-1/07-1600.webp 1600w",
+      "src": "/assets/projects/portfolio/down-town-1/07-1086.webp",
+      "srcSet": "/assets/projects/portfolio/down-town-1/07-480.webp 480w, /assets/projects/portfolio/down-town-1/07-720.webp 720w, /assets/projects/portfolio/down-town-1/07-1086.webp 1086w",
       "alt": "Building services work in progress at Downtown 1 Mall",
       "altAr": "أعمال خدمات المبنى قيد التنفيذ في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 7",
       "fit": "contain",
       "position": "center",
-      "width": 1600,
-      "height": 2133
+      "width": 1086,
+      "height": 1448
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/08-1600.webp",
@@ -1090,26 +1090,26 @@ export const projectMedia = {
       "height": 2133
     },
     {
-      "src": "/assets/projects/portfolio/down-town-1/09-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/09-480.webp 480w, /assets/projects/portfolio/down-town-1/09-720.webp 720w, /assets/projects/portfolio/down-town-1/09-1080.webp 1080w, /assets/projects/portfolio/down-town-1/09-1600.webp 1600w",
+      "src": "/assets/projects/portfolio/down-town-1/09-1086.webp",
+      "srcSet": "/assets/projects/portfolio/down-town-1/09-480.webp 480w, /assets/projects/portfolio/down-town-1/09-720.webp 720w, /assets/projects/portfolio/down-town-1/09-1086.webp 1086w",
       "alt": "Interior construction progress at Downtown 1 Mall",
       "altAr": "تقدم أعمال الإنشاءات الداخلية في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 9",
       "fit": "contain",
       "position": "center",
-      "width": 1600,
-      "height": 2133
+      "width": 1086,
+      "height": 1448
     },
     {
-      "src": "/assets/projects/portfolio/down-town-1/10-1600.webp",
-      "srcSet": "/assets/projects/portfolio/down-town-1/10-480.webp 480w, /assets/projects/portfolio/down-town-1/10-720.webp 720w, /assets/projects/portfolio/down-town-1/10-1080.webp 1080w, /assets/projects/portfolio/down-town-1/10-1600.webp 1600w",
+      "src": "/assets/projects/portfolio/down-town-1/10-1086.webp",
+      "srcSet": "/assets/projects/portfolio/down-town-1/10-480.webp 480w, /assets/projects/portfolio/down-town-1/10-720.webp 720w, /assets/projects/portfolio/down-town-1/10-1086.webp 1086w",
       "alt": "Installation work along an interior passage at Downtown 1 Mall",
       "altAr": "أعمال التركيبات داخل ممر في داون تاون 1 مول",
       "label": "Downtown 1 Mall — photograph 10",
       "fit": "contain",
       "position": "center",
-      "width": 1600,
-      "height": 2133
+      "width": 1086,
+      "height": 1448
     },
     {
       "src": "/assets/projects/portfolio/down-town-1/11-1600.webp",
