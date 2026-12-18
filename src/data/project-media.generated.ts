@@ -1603,40 +1603,5 @@ export const projectMedia = {
       "width": 1448,
       "height": 1086
     }
-  ],
-  "wajha-office": [
-    {
-      "src": "/assets/projects/portfolio/wajha-office/01-784.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/01-480.webp 480w, /assets/projects/portfolio/wajha-office/01-784.webp 784w",
-      "alt": "SUMMIT team installing interior wall panels at the Wajha Development Head Office",
-      "altAr": "فريق سوميت يركّب ألواح الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
-      "label": "Wajha Development Head Office — photograph 1",
-      "fit": "contain",
-      "position": "center",
-      "width": 784,
-      "height": 1351
-    },
-    {
-      "src": "/assets/projects/portfolio/wajha-office/02-896.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/02-480.webp 480w, /assets/projects/portfolio/wajha-office/02-720.webp 720w, /assets/projects/portfolio/wajha-office/02-896.webp 896w",
-      "alt": "Interior wall insulation installation at the Wajha Development Head Office",
-      "altAr": "تركيب عزل الجدران الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
-      "label": "Wajha Development Head Office — photograph 2",
-      "fit": "contain",
-      "position": "center",
-      "width": 896,
-      "height": 1195
-    },
-    {
-      "src": "/assets/projects/portfolio/wajha-office/03-896.webp",
-      "srcSet": "/assets/projects/portfolio/wajha-office/03-480.webp 480w, /assets/projects/portfolio/wajha-office/03-720.webp 720w, /assets/projects/portfolio/wajha-office/03-896.webp 896w",
-      "alt": "Interior partition construction at the Wajha Development Head Office",
-      "altAr": "تنفيذ القواطع الداخلية في المقر الرئيسي لشركة واجهة للتطوير",
-      "label": "Wajha Development Head Office — photograph 3",
-      "fit": "contain",
-      "position": "center",
-      "width": 896,
-      "height": 1195
-    }
   ]
 } as const satisfies Record<string, readonly ProjectImage[]>

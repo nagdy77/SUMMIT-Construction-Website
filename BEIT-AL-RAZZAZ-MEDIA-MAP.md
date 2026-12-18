@@ -4,48 +4,44 @@ All supplied high-resolution photographs and raw media remain in their original 
 
 ## Confirmed project structure
 
-### Phase 1 — Northern Side
+The client confirmed this three-phase order on 18 December 2026. Public asset folders keep their earlier names, so a folder name does not indicate the phase.
 
-Public labels:
+### Phase 1 — Northern Side
 
 - English: `Phase 1 – Northern Side`
 - Arabic: `المرحلة الأولى – المنطقة الشمالية`
 
-This phase contains the three verified comparison pairs supplied in the `E3-00-27-01` documentation and the 12 distinct Northern Side photographs, including the phase lead image. Its WebP derivatives are grouped under the public Phase 1 and Northern Side asset paths. The brickwork photograph `IMG_7150.JPG` (`northern-side/16`) was supplied in the Main Hall folder; the client confirmed it belongs to this phase.
+Two comparisons (window corridor and staircase) and 7 gallery photographs: `northern-side` 02–05 and 10–12. The project hero is `northern-side` 01.
 
-### Phase 2 — Western Wing
+### Phase 2 — Western Wing and Qaitbay’s Seat
 
-Public labels:
+- English: `Phase 2 – Western Wing and Qaitbay’s Seat`
+- Arabic: `المرحلة الثانية – الجناح الغربي ومقعد قايتباي`
 
-- English: `Phase 2 – Western Wing`
-- Arabic: `المرحلة الثانية – الجناح الغربي`
+Fourteen comparisons:
 
-This phase contains the verified `E3-01-37-05` comparison, the two explicitly grouped Western Wing comparison pairs, and 16 additional Western Wing photographs. The possible pairs in `E3-01-37-03`, `E3-01-37-07`, and `E3-01-37-09` remain regular Phase 2 gallery photographs because their chronology is not confirmed. Western set 3 still has one displayable JPG and two NEF files without a confirmed matching display image. Set 4 duplicates the verified `E3-01-37-05` pair and is not repeated.
+- `phase-1-northern/comparisons` 01–04, moved from Phase 1 by the client (`E3-00-27-01` pairs and the rooftop structure).
+- Nine Western Wing pairs.
+- One Qaitbay’s Seat exterior pair.
 
-### Phase 4 — Carpentry Workshop
+Two galleries:
 
-The Carpentry Workshop remains within the Beit Al-Razzaz case study as Phase 4 and contains its existing verified comparisons and gallery photographs. Its confirmed section-level funding attribution is:
+- Western Wing, courtyard and rooftop: 5 Western Wing photographs, then `northern-side` 15, 13, 14 and 16, moved by the client. `16` is `IMG_7150.JPG`, supplied in the Main Hall folder.
+- Qaitbay’s Seat Main Hall: 14 photographs under `qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
 
-Public labels:
+Western set 3 still has one displayable JPG and two NEF files without a confirmed matching display image. Set 4 duplicates the verified `E3-01-37-05` pair and is not repeated. The former standalone Qaitbay/Madinet Masr project card and route are retired.
 
-- English: `Phase 4 – Carpentry Workshop`
-- Arabic: `المرحلة الرابعة – ورشة النجارة`
+### Phase 3 — Carpentry Workshop
+
+- English: `Phase 3 – Carpentry Workshop`
+- Arabic: `المرحلة الثالثة – ورشة النجارة`
+
+Its confirmed section-level funding attribution is:
 
 - English: `Funding Entity: Romanian Embassy`
 - Arabic: `جهة التمويل: السفارة الرومانية`
 
 The previously supplied British Embassy funding fact remains attached to the overall Beit Al-Razzaz project record and is not reused for the Carpentry Workshop section.
-
-### Phase 3 — Qaitbay’s Seat Main Hall
-
-Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. It displays 14 individual photographs and one comparison pair under `beit-al-razzaz/qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
-
-Public labels:
-
-- English: `Phase 3 – Qaitbay’s Seat Main Hall`
-- Arabic: `المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي`
-
-The former standalone Qaitbay/Madinet Masr project card and route are retired. No client, location, date, duration, or scope is published for this subsection because those details are not confirmed in the current project classification.
 
 ## Delivery
 

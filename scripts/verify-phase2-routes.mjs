@@ -10,7 +10,7 @@ const services = ['construction', 'restoration', 'renovation', 'fit-out']
 const projects = [
   'mohamed-ali-palace', 'st-andrews-church', 'beit-al-razzaz', 'new-capital-administrations-district', 'oriana-cairo-festival-city', 'alto',
   'lakeview-residence', 'marvel', 'bcbg', 'bsb', 'desigual', 'marina-rinaldi', 'sky-offices', 'voda', 'stream-3', 'safi-al-din-gowhar',
-  'down-town-1', 'soma-bay', 'la-vista-villa', 'modern-business-innovator', 'wajha-office',
+  'down-town-1', 'soma-bay', 'la-vista-villa', 'modern-business-innovator',
 ]
 const routes = locales.flatMap((locale) => [
   `/${locale}/`, ...pages.map((page) => `/${locale}/${page}/`),

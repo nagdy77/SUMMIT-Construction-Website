@@ -21,12 +21,16 @@ const numberedGallery = (folder: string, count: number, enLabel: string, arLabel
 })
 
 const northernComparisons: Pair[] = [
-  { id: 'northern-room-reconstruction', before: editorialPhoto('phase-1-northern/comparisons', '01-before', 'Northern Side room before reconstruction with exposed historic masonry', 'غرفة بالمنطقة الشمالية قبل إعادة البناء مع ظهور البناء الحجري التاريخي'), after: editorialPhoto('phase-1-northern/comparisons', '01-after', 'Northern Side room after reconstruction', 'غرفة بالمنطقة الشمالية بعد إعادة البناء') },
-  { id: 'northern-interior-wall', before: editorialPhoto('phase-1-northern/comparisons', '02-before', 'Northern Side interior wall before restoration', 'جدار داخلي بالمنطقة الشمالية قبل الترميم'), after: editorialPhoto('phase-1-northern/comparisons', '02-after', 'Northern Side interior wall after restoration', 'جدار داخلي بالمنطقة الشمالية بعد الترميم') },
-  { id: 'northern-corridor', before: editorialPhoto('phase-1-northern/comparisons', '03-before', 'Northern Side corridor during restoration', 'ممر بالمنطقة الشمالية أثناء أعمال الترميم'), after: editorialPhoto('phase-1-northern/comparisons', '03-after', 'Northern Side corridor after restoration', 'ممر بالمنطقة الشمالية بعد الترميم') },
-  { id: 'northern-rooftop-structure', before: editorialPhoto('phase-1-northern/comparisons', '04-before', 'Northern Side rooftop structure before completion', 'الهيكل العلوي بالمنطقة الشمالية قبل الاكتمال', 960), after: editorialPhoto('phase-1-northern/comparisons', '04-after', 'Northern Side rooftop structure after completion', 'الهيكل العلوي بالمنطقة الشمالية بعد الاكتمال') },
   { id: 'northern-window-corridor', before: editorialPhoto('northern-side', '09', 'Northern Side window corridor before restoration', 'ممر النوافذ بالمنطقة الشمالية قبل الترميم'), after: editorialPhoto('northern-side', '08', 'Northern Side window corridor after restoration', 'ممر النوافذ بالمنطقة الشمالية بعد الترميم') },
   { id: 'northern-staircase', before: editorialPhoto('northern-side', '07', 'Northern Side staircase before restoration', 'درج بالمنطقة الشمالية قبل الترميم'), after: editorialPhoto('northern-side', '06', 'Northern Side staircase after restoration', 'درج بالمنطقة الشمالية بعد الترميم') },
+]
+
+// Confirmed by the client as Phase 2 in December 2026. The files keep their original folder names.
+const phaseTwoComparisons: Pair[] = [
+  { id: 'phase-2-room-reconstruction', before: editorialPhoto('phase-1-northern/comparisons', '01-before', 'Beit Al-Razzaz room before reconstruction with exposed historic masonry', 'غرفة في بيت الرزاز قبل إعادة البناء مع ظهور البناء الحجري التاريخي'), after: editorialPhoto('phase-1-northern/comparisons', '01-after', 'Beit Al-Razzaz room after reconstruction', 'غرفة في بيت الرزاز بعد إعادة البناء') },
+  { id: 'phase-2-interior-wall', before: editorialPhoto('phase-1-northern/comparisons', '02-before', 'Beit Al-Razzaz interior wall before restoration', 'جدار داخلي في بيت الرزاز قبل الترميم'), after: editorialPhoto('phase-1-northern/comparisons', '02-after', 'Beit Al-Razzaz interior wall after restoration', 'جدار داخلي في بيت الرزاز بعد الترميم') },
+  { id: 'phase-2-corridor', before: editorialPhoto('phase-1-northern/comparisons', '03-before', 'Beit Al-Razzaz corridor during restoration', 'ممر في بيت الرزاز أثناء أعمال الترميم'), after: editorialPhoto('phase-1-northern/comparisons', '03-after', 'Beit Al-Razzaz corridor after restoration', 'ممر في بيت الرزاز بعد الترميم') },
+  { id: 'phase-2-rooftop-structure', before: editorialPhoto('phase-1-northern/comparisons', '04-before', 'Beit Al-Razzaz rooftop structure before completion', 'الهيكل العلوي في بيت الرزاز قبل الاكتمال', 960), after: editorialPhoto('phase-1-northern/comparisons', '04-after', 'Beit Al-Razzaz rooftop structure after completion', 'الهيكل العلوي في بيت الرزاز بعد الاكتمال') },
 ]
 
 const westernComparisons: Pair[] = [
@@ -101,10 +105,16 @@ const northern: Photo[] = [
   ...mainNorthernPhotos,
   ...numberedGallery('northern-side', 9, 'Northern side architectural photograph', 'صورة معمارية للجانب الشمالي', 6),
 ]
-const northernCourtyardDuringRestoration = editorialPhoto('northern-side', '15', 'Beit Al-Razzaz courtyard during restoration, with scaffolding beside the timber mashrabiya and striped stone masonry', 'فناء بيت الرزاز أثناء أعمال الترميم، والسقالات بجوار المشربية الخشبية والبناء الحجري الأبلق')
-// Moved from the Main Hall gallery: the client confirmed this photograph belongs to Phase 1.
-const northernBrickwork = editorialPhoto('northern-side', '16', 'Mason in a SUMMIT Construction vest working on a brick wall at the Northern Side of Beit Al-Razzaz', 'بنّاء يرتدي سترة سوميت للإنشاءات أثناء العمل على جدار من الطوب بالمنطقة الشمالية في بيت الرزاز')
-const northernGallery = [...northern.filter((_, index) => ![0, 5, 6, 7, 8].includes(index)), northernCourtyardDuringRestoration, northernBrickwork]
+const northernGallery = northern.filter((_, index) => ![0, 5, 6, 7, 8, 12, 13].includes(index))
+
+// Courtyard, rooftop and brickwork photographs confirmed by the client as Phase 2 in December 2026.
+const phaseTwoCourtyardAndRooftop: Photo[] = [
+  editorialPhoto('northern-side', '15', 'Beit Al-Razzaz courtyard during restoration, with scaffolding beside the timber mashrabiya and striped stone masonry', 'فناء بيت الرزاز أثناء أعمال الترميم، والسقالات بجوار المشربية الخشبية والبناء الحجري الأبلق'),
+  editorialPhoto('northern-side', '13', 'Restored rooftop of Beit Al-Razzaz with a timber-framed window structure', 'سطح بيت الرزاز المرمم وعليه بناء بنافذة خشبية'),
+  editorialPhoto('northern-side', '14', 'Front view of the timber-framed window structure on the rooftop of Beit Al-Razzaz', 'منظر أمامي للبناء ذي النافذة الخشبية على سطح بيت الرزاز'),
+  editorialPhoto('northern-side', '16', 'Mason in a SUMMIT Construction vest working on a brick wall at Beit Al-Razzaz', 'بنّاء يرتدي سترة سوميت للإنشاءات أثناء العمل على جدار من الطوب في بيت الرزاز'),
+]
+const phaseTwoGallery = [...westernWing, ...phaseTwoCourtyardAndRooftop]
 
 function ResponsiveImage({ image, eager = false, requested = true, locale = 'en', sizes = '(max-width: 760px) 100vw, 50vw', onLoad }: { image: Photo; eager?: boolean; requested?: boolean; locale?: Locale; sizes?: string; onLoad?: () => void }) {
   return <img src={requested ? assetUrl(image.src) : undefined} srcSet={requested ? image.srcSet.split(', ').map((item) => `${assetUrl(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ') : undefined} sizes={sizes} alt={locale === 'ar' ? image.altAr ?? 'صورة توثيقية من بيت الرزاز' : image.alt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'low'} decoding="async" draggable="false" onLoad={onLoad} />
@@ -182,9 +192,8 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
 
     <nav className="beit-phase-navigation" aria-label={isArabic ? 'أقسام مشروع بيت الرزاز' : 'Beit Al-Razzaz project sections'}>
       <a href="#beit-phase-1"><span>01</span><strong>{isArabic ? 'المرحلة الأولى – المنطقة الشمالية' : 'Phase 1 – Northern Side'}</strong></a>
-      <a href="#beit-phase-2"><span>02</span><strong>{isArabic ? 'المرحلة الثانية – الجناح الغربي' : 'Phase 2 – Western Wing'}</strong></a>
-      <a href="#beit-qaitbay"><span>03</span><strong>{isArabic ? 'المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي' : 'Phase 3 – Qaitbay’s Seat Main Hall'}</strong></a>
-      <a href="#beit-carpentry"><span>04</span><strong>{isArabic ? 'المرحلة الرابعة – ورشة النجارة' : 'Phase 4 – Carpentry Workshop'}</strong></a>
+      <a href="#beit-phase-2"><span>02</span><strong>{isArabic ? 'المرحلة الثانية – الجناح الغربي ومقعد قايتباي' : 'Phase 2 – Western Wing and Qaitbay’s Seat'}</strong></a>
+      <a href="#beit-carpentry"><span>03</span><strong>{isArabic ? 'المرحلة الثالثة – ورشة النجارة' : 'Phase 3 – Carpentry Workshop'}</strong></a>
     </nav>
 
     <section id="beit-phase-1" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-1-heading">
@@ -195,20 +204,18 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
     </section>
 
     <section id="beit-phase-2" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-2-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثانية' : 'Phase 2'}</p><h2 id="beit-phase-2-heading">{isArabic ? 'المرحلة الثانية – الجناح الغربي' : 'Phase 2 – Western Wing'}</h2><p>{isArabic ? 'مقارنات موثقة وصور الجناح الغربي.' : 'Verified comparisons and photographs from the Western Wing.'}</p></header>
-      <div className="beit-pair-grid">{westernComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
-      <h3 className="beit-subsection-heading">{isArabic ? 'صور الجناح الغربي' : 'Western Wing gallery'}</h3>
-      <PhotoGallery images={westernWing} locale={locale} label={isArabic ? 'معرض صور الجناح الغربي' : 'Western Wing gallery'} />
-    </section>
-
-    <section id="beit-qaitbay" className="beit-gallery-section" aria-labelledby="beit-qaitbay-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثالثة' : 'Phase 3'}</p><h2 id="beit-qaitbay-heading">{isArabic ? 'المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي' : 'Phase 3 – Qaitbay’s Seat Main Hall'}</h2><p>{isArabic ? 'مقارنات موثقة وصور ترميم القاعة الرئيسية.' : 'Verified comparisons and restoration photographs from the Main Hall.'}</p></header>
-      <div className="beit-pair-grid">{qaitbayComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
-      <PhotoGallery images={qaitbayGallery} locale={locale} label={isArabic ? 'معرض صور مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall gallery'} />
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثانية' : 'Phase 2'}</p><h2 id="beit-phase-2-heading">{isArabic ? 'المرحلة الثانية – الجناح الغربي ومقعد قايتباي' : 'Phase 2 – Western Wing and Qaitbay’s Seat'}</h2><p>{isArabic ? 'مقارنات موثقة وصور الجناح الغربي ومقعد قايتباي.' : 'Verified comparisons and photographs from the Western Wing and Qaitbay’s Seat.'}</p></header>
+      <div className="beit-pair-grid">{[...phaseTwoComparisons, ...westernComparisons, ...qaitbayComparisons].map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
+      <h3 className="beit-subsection-heading">{isArabic ? 'صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'}</h3>
+      <PhotoGallery images={phaseTwoGallery} locale={locale} label={isArabic ? 'معرض صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'} />
+      <section id="beit-qaitbay" className="beit-phase-section" aria-labelledby="beit-qaitbay-heading">
+        <h3 id="beit-qaitbay-heading" className="beit-subsection-heading">{isArabic ? 'صور القاعة الرئيسية بمقعد قايتباي' : 'Qaitbay’s Seat Main Hall gallery'}</h3>
+        <PhotoGallery images={qaitbayGallery} locale={locale} label={isArabic ? 'معرض صور مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall gallery'} />
+      </section>
     </section>
 
     <section id="beit-carpentry" className="beit-gallery-section" aria-labelledby="beit-carpentry-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الرابعة' : 'Phase 4'}</p><h2 id="beit-carpentry-heading">{isArabic ? 'المرحلة الرابعة – ورشة النجارة' : 'Phase 4 – Carpentry Workshop'}</h2></header>
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثالثة' : 'Phase 3'}</p><h2 id="beit-carpentry-heading">{isArabic ? 'المرحلة الثالثة – ورشة النجارة' : 'Phase 3 – Carpentry Workshop'}</h2></header>
       <dl className="beit-section-funding"><div><dt>{isArabic ? 'جهة التمويل' : 'Funding Entity'}</dt><dd>{isArabic ? 'السفارة الرومانية' : 'Romanian Embassy'}</dd></div></dl>
       <div className="beit-pair-grid">{carpentryComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <PhotoGallery images={carpentryGallery} locale={locale} label={isArabic ? 'معرض صور ورشة النجارة' : 'Carpentry Workshop gallery'} />

@@ -23,7 +23,7 @@ async function walk(directory) {
 const dist = path.resolve('dist')
 const routeFiles = [...await walk(path.join(dist, 'en')), ...await walk(path.join(dist, 'ar'))]
 const routes = routeFiles.map((file) => `/${path.relative(dist, path.dirname(file)).split(path.sep).join('/')}/`).sort()
-assert.equal(routes.length, 64, 'every localized page, including all 21 projects per language, must be generated')
+assert.equal(routes.length, 62, 'every localized page, including all 20 projects per language, must be generated')
 
 class CdpClient {
   constructor(socket) {
@@ -176,11 +176,11 @@ try {
   })
 
   await navigate('/en/projects/')
-  assert.equal(await evaluate("document.querySelectorAll('.portfolio-card').length"), 21)
+  assert.equal(await evaluate("document.querySelectorAll('.portfolio-card').length"), 20)
   await evaluate("document.querySelectorAll('.portfolio-filters button')[1].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length > 0 && document.querySelectorAll('.portfolio-card').length < 21")
+  await waitFor("document.querySelectorAll('.portfolio-card').length > 0 && document.querySelectorAll('.portfolio-card').length < 20")
   await evaluate("document.querySelectorAll('.portfolio-filters button')[0].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length === 21")
+  await waitFor("document.querySelectorAll('.portfolio-card').length === 20")
 
   await navigate('/en/projects/mohamed-ali-palace/')
   await evaluate("document.querySelector('.gallery-trigger').click(); true")

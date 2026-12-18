@@ -410,6 +410,8 @@ const projectDefinitions = [
     category: 'retail-fit-out',
     slug: 'wajha-office',
     title: 'Wajha Development Head Office',
+    // Off the website since 18 December 2026; see src/data/archived-projects.ts.
+    archived: true,
     sourceFolder: 'Wajha Office',
     ignoreUnconfiguredFiles: true,
     files: [
@@ -477,8 +479,10 @@ async function prepareProjects() {
   const generated = {}
   const manifest = { projects: {}, issues: [] }
 
-  const selected = onlySlug ? projectDefinitions.filter((project) => project.slug === onlySlug) : projectDefinitions
-  if (!selected.length) throw new Error(`Unknown project slug: ${onlySlug}`)
+  const requested = onlySlug ? projectDefinitions.filter((project) => project.slug === onlySlug) : projectDefinitions
+  if (!requested.length) throw new Error(`Unknown project slug: ${onlySlug}`)
+  // Archived projects keep their files on disk but are left out of the published data.
+  const selected = requested.filter((project) => !project.archived)
 
   for (const project of selected) {
     const sourceDirectory = project.sourceFolder
@@ -593,6 +597,10 @@ async function prepareProjects() {
     const previousData = previousSource.slice(previousSource.indexOf('{', previousSource.indexOf('export const projectMedia = ')), previousSource.lastIndexOf(' as const satisfies'))
     generatedMedia = { ...JSON.parse(previousData), ...generated }
     manifest.projects = { ...previousManifest.projects, ...manifest.projects }
+    for (const { slug } of projectDefinitions.filter((project) => project.archived)) {
+      delete generatedMedia[slug]
+      delete manifest.projects[slug]
+    }
     manifest.issues = [...previousManifest.issues.filter((issue) => !issue.startsWith(`${onlySlug}:`)), ...manifest.issues]
   }
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')

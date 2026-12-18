@@ -71,7 +71,7 @@ Summit construction was responsible for the structural repair, adaptive reuse an
 
 ### Implemented media mapping (2026-11-22)
 
-- Phase 1 is the Northern Side; Phase 2 is the Western Wing.
+- Updated by the client on 18 December 2026: Phase 1 is the Northern Side; Phase 2 is the Western Wing and Qaitbay’s Seat; Phase 3 is the Carpentry Workshop. The current phase contents are in `BEIT-AL-RAZZAZ-MEDIA-MAP.md`.
 - Five newly supplied JPG photographs were audited without modifying the originals.
 - `Golden-Hour Rooftop Glass Pavilion.png` is mapped as the completed view for the verified Phase 1 rooftop-structure comparison, paired with the archived construction view `WhatsApp Image 2025-12-30 21.jpeg`.
 - `IMG_7862.JPG.jpeg` and `IMG_7880.JPG.jpeg` are included as regular Phase 1 Northern Side gallery photographs.

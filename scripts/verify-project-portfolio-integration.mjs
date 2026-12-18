@@ -16,7 +16,7 @@ const mediaManifest = JSON.parse(await readFile(path.join(repositoryRoot, 'publi
 const projects = Object.fromEntries(Object.entries(mediaManifest.projects).map(([slug, project]) => [slug, project.count]))
 const genericProjects = Object.fromEntries(Object.entries(projects).filter(([slug]) => slug !== 'beit-al-razzaz'))
 const expectedPhotoCount = Object.values(projects).reduce((total, count) => total + count, 0)
-const categoryCounts = [4, 6, 3, 8]
+const categoryCounts = [4, 6, 3, 7]
 
 class CdpClient {
   constructor(socket) {
@@ -150,11 +150,11 @@ try {
     console.log(`Checking listing at ${width}px`)
     await client.send('Emulation.setDeviceMetricsOverride', { width, height: width < 600 ? 844 : 960, deviceScaleFactor: 1, mobile: width < 600 })
     await navigate(`${base}/en/projects/`)
-    await waitFor("document.querySelectorAll('.portfolio-card').length === 21 && document.querySelectorAll('.portfolio-category-card').length === 4")
+    await waitFor("document.querySelectorAll('.portfolio-card').length === 20 && document.querySelectorAll('.portfolio-category-card').length === 4")
     const metrics = await evaluate(`({ viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, cards: document.querySelectorAll('.portfolio-card').length, categories: document.querySelectorAll('.portfolio-category-card').length })`)
     assert.equal(metrics.viewport, width, `${width}px viewport must be emulated exactly`)
     assert.ok(metrics.documentWidth <= width, `${width}px project listing must not overflow horizontally`)
-    assert.equal(metrics.cards, 21, `${width}px listing must show all projects before filtering`)
+    assert.equal(metrics.cards, 20, `${width}px listing must show all projects before filtering`)
     assert.equal(metrics.categories, 4, `${width}px listing must show four illustrated category cards`)
     if (width === 320) {
       const loading = await evaluate(`(() => { const images = [...document.querySelectorAll('.portfolio-category-card img, .portfolio-card img')]; return { total: images.length, lazy: images.filter((image) => image.loading === 'lazy').length, loaded: images.filter((image) => image.complete && image.naturalWidth > 0).length }; })()`)
@@ -168,7 +168,7 @@ try {
     console.log(`Checking ${theme} theme`)
     await navigate(`${base}/en/projects/`)
     await evaluate(`localStorage.setItem('summit-theme', '${theme}'); location.reload(); true`)
-    await waitFor(`document.documentElement.dataset.theme === '${theme}' && document.querySelectorAll('.portfolio-card').length === 21`)
+    await waitFor(`document.documentElement.dataset.theme === '${theme}' && document.querySelectorAll('.portfolio-card').length === 20`)
     assert.ok((await waitForImages('.portfolio-category-card img, .portfolio-card img')).every(Boolean), `${theme} project listing images must decode`)
   }
 
@@ -184,7 +184,7 @@ try {
 
   await navigate(`${base}/en/projects/`)
   await evaluate("document.querySelectorAll('.portfolio-filters button')[0].click(); true")
-  await waitFor("document.querySelectorAll('.portfolio-card').length === 21")
+  await waitFor("document.querySelectorAll('.portfolio-card').length === 20")
 
   await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   for (const [slug, expectedImages] of Object.entries(genericProjects)) {
@@ -240,7 +240,7 @@ try {
     assert.equal(beit.comparisons, 18, 'Beit Al-Razzaz must expose all eighteen verified comparisons')
     assert.equal(beit.carousels, 5, 'Beit Al-Razzaz must expose five regular-photo carousels')
     assert.ok(beit.carouselDirections.every((direction) => direction === (locale === 'en' ? 'ltr' : 'rtl')), `Beit Al-Razzaz ${locale} carousel controls must follow the page direction`)
-    assert.deepEqual([beit.phase1, beit.phase2, beit.carpentry, beit.archive, beit.qaitbay], [12, 5, 6, 3, 14], 'Beit Al-Razzaz must remove comparison photographs and client-excluded photographs from ordinary gallery presentation')
+    assert.deepEqual([beit.phase1, beit.phase2, beit.carpentry, beit.archive, beit.qaitbay], [8, 23, 6, 3, 14], 'Beit Al-Razzaz must remove comparison photographs and client-excluded photographs from ordinary gallery presentation')
     assert.equal(beit.ordinarySources.filter((src) => src.endsWith('/qaitbay-main-hall/18-large.webp')).length, 1, 'The scaffold detail must appear just once in Beit Al-Razzaz')
     assert.ok(beit.comparisonStructures.every((comparison) => comparison.images === 2 && comparison.ranges === 1), 'every verified pair must use one overlaid two-image comparison with an accessible range control')
     assert.ok(beit.comparisonStructures.every((comparison) => JSON.stringify(comparison.labels) === JSON.stringify(locale === 'en' ? ['Before', 'After'] : ['قبل', 'بعد'])), `all ${locale} comparison labels must be consistent`)
@@ -249,8 +249,8 @@ try {
     assert.equal(beit.comparisonColumns, 2, `Beit Al-Razzaz ${locale} mobile comparison grids must use exactly two columns`)
     assert.equal(beit.hasQaitbaySection, true, 'Qaitbay Main Hall must be integrated into Beit Al-Razzaz')
     assert.deepEqual(beit.phaseNavigation, locale === 'en'
-      ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing', '03Phase 3 – Qaitbay’s Seat Main Hall', '04Phase 4 – Carpentry Workshop']
-      : ['01المرحلة الأولى – المنطقة الشمالية', '02المرحلة الثانية – الجناح الغربي', '03المرحلة الثالثة – القاعة الرئيسية بمقعد قايتباي', '04المرحلة الرابعة – ورشة النجارة'], `Beit Al-Razzaz ${locale} navigation must expose all four confirmed restoration phases`)
+      ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing and Qaitbay’s Seat', '03Phase 3 – Carpentry Workshop']
+      : ['01المرحلة الأولى – المنطقة الشمالية', '02المرحلة الثانية – الجناح الغربي ومقعد قايتباي', '03المرحلة الثالثة – ورشة النجارة'], `Beit Al-Razzaz ${locale} navigation must expose all three confirmed restoration phases`)
     assert.doesNotMatch(beit.visibleText, /E3-|DSC_|\.jpe?g|\.png|Group\s*\d/i, 'technical media identifiers must stay out of visible content')
     assert.ok(beit.facts.some(([label, value]) => label === (locale === 'en' ? 'Funding Entity' : 'جهة التمويل') && value === (locale === 'en' ? 'British Embassy' : 'السفارة البريطانية')), `Beit Al-Razzaz ${locale} must retain the confirmed funding fact`)
     assert.ok(beit.visibleText.includes(locale === 'en' ? 'Romanian Embassy' : 'السفارة الرومانية'), `Carpentry Workshop ${locale} must show the Romanian Embassy funding attribution`)
@@ -262,7 +262,7 @@ try {
   assert.equal(narrowComparisonLayout.columns, 2, '320px comparison layout must retain exactly two columns')
   assert.ok(narrowComparisonLayout.documentWidth <= narrowComparisonLayout.viewport, '320px comparison layout must not create horizontal page overflow')
   assert.ok(narrowComparisonLayout.widths.every((width) => width > 0 && width < narrowComparisonLayout.viewport / 2), 'each mobile comparison must fit independently within its grid cell')
-  assert.deepEqual(narrowComparisonLayout.values, ['50', '50', '50', '50', '50', '50'], 'every Phase 1 comparison must start with its own divider at 50%')
+  assert.deepEqual(narrowComparisonLayout.values, ['50', '50'], 'every Phase 1 comparison must start with its own divider at 50%')
   const initialSlider = await evaluate("document.querySelector('.beit-comparison input').value")
   await evaluate("document.querySelector('.beit-comparison input').focus(); true")
   await client.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
@@ -304,7 +304,7 @@ try {
   await navigate(`${base}/en/projects/beit-al-razzaz/`)
   await evaluate("document.querySelector('#beit-phase-1 .beit-pair-grid').scrollIntoView({ block: 'center' }); true")
   await waitFor("document.querySelector('#beit-phase-1 .beit-pair-grid').getBoundingClientRect().top >= 0")
-  await waitFor("document.querySelectorAll('#beit-phase-1 .beit-comparison.is-ready').length === 6")
+  await waitFor("document.querySelectorAll('#beit-phase-1 .beit-comparison.is-ready').length === 2")
   assert.ok((await waitForImages('#beit-phase-1 .beit-comparison img')).every(Boolean), 'desktop Phase 1 comparisons must decode before visual capture')
   await delay(500)
   const desktopCapture = await client.send('Page.captureScreenshot', { format: 'png', fromSurface: true })
@@ -393,7 +393,6 @@ try {
   const suppliedDetailProjects = [
     ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandas Construction', 'المهندس للإنشاءات'],
     ['soma-bay', 'Soma Bay', 'سوما باي', 'CSCEC International', 'CSCEC الدولية'],
-    ['wajha-office', 'Wajha Development Head Office', 'المقر الرئيسي لشركة واجهة للتطوير', 'Wajha Development Offices', 'مكاتب واجهة للتطوير'],
     ['la-vista-villa', 'La Vista Villa', null, 'Private Owner', 'مالك خاص'],
   ]
   for (const [slug, titleEn, titleAr, clientEn, clientAr] of suppliedDetailProjects) {
@@ -441,7 +440,7 @@ try {
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await navigate(`${base}/en/projects/`)
   const reducedMotion = await evaluate(`({ categoryTransition: getComputedStyle(document.querySelector('.portfolio-category-card')).transitionDuration, cardCount: document.querySelectorAll('.portfolio-card').length })`)
-  assert.equal(reducedMotion.cardCount, 21, 'reduced-motion mode must retain all projects')
+  assert.equal(reducedMotion.cardCount, 20, 'reduced-motion mode must retain all projects')
   const transitionSeconds = reducedMotion.categoryTransition.split(',').map((duration) => duration.trim().endsWith('ms') ? Number.parseFloat(duration) / 1000 : Number.parseFloat(duration))
   assert.ok(transitionSeconds.every((duration) => duration <= 0.0001), `reduced-motion mode must suppress category-card motion (${reducedMotion.categoryTransition})`)
   await client.send('Emulation.setEmulatedMedia', { features: [] })

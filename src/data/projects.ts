@@ -88,8 +88,8 @@ export const projects: readonly ProjectRecord[] = [
     },
     sourceOverview: 'SUMMIT Construction restored Beit Al-Razzaz across four consecutive phases, combining structural restoration, architectural rehabilitation and fine conservation work. The restoration began with the northeastern block of the eastern courtyard, continued to the corridor wing and Qaitbay Hall, progressed to the hall currently housing a workshop dedicated to teaching traditional Arab woodworking, and concluded with the remaining first-floor wings of the courtyard.',
     publicOverview: {
-      en: 'SUMMIT Construction restored Beit Al-Razzaz across four consecutive phases, combining structural restoration, architectural rehabilitation and fine conservation work.\n\nThe restoration began with the northeastern block of the eastern courtyard, continued to the corridor wing and Qaitbay Hall, progressed to the hall currently housing a workshop dedicated to teaching traditional Arab woodworking, and concluded with the remaining first-floor wings of the courtyard.',
-      ar: 'نفذت سوميت للإنشاءات ترميم بيت الرزاز عبر أربع مراحل متتالية، جمعت بين الترميم الإنشائي والتأهيل المعماري وأعمال الحفظ الدقيق.\n\nبدأت أعمال الترميم بالكتلة الشمالية الشرقية من الفناء الشرقي، ثم امتدت إلى جناح الممر وقاعة قايتباي، وانتقلت بعد ذلك إلى القاعة التي تضم حاليًا ورشة مخصصة لتعليم أعمال النجارة العربية التقليدية، واختُتمت بالأجنحة المتبقية في الطابق الأول من الفناء.',
+      en: 'SUMMIT Construction restored Beit Al-Razzaz across three consecutive phases, combining structural restoration, architectural rehabilitation and fine conservation work.\n\nThe restoration began with the northeastern block of the eastern courtyard, continued to the corridor wing, Qaitbay Hall and the remaining first-floor wings of the courtyard, and concluded with the hall currently housing a workshop dedicated to teaching traditional Arab woodworking.',
+      ar: 'نفذت سوميت للإنشاءات ترميم بيت الرزاز عبر ثلاث مراحل متتالية، جمعت بين الترميم الإنشائي والتأهيل المعماري وأعمال الحفظ الدقيق.\n\nبدأت أعمال الترميم بالكتلة الشمالية الشرقية من الفناء الشرقي، ثم امتدت إلى جناح الممر وقاعة قايتباي والأجنحة المتبقية في الطابق الأول من الفناء، واختُتمت بالقاعة التي تضم حاليًا ورشة مخصصة لتعليم أعمال النجارة العربية التقليدية.',
     },
     specifications: {
       client: { en: 'Ministry of Tourism and Antiquities', ar: 'وزارة السياحة والآثار' },
@@ -229,23 +229,6 @@ export const projects: readonly ProjectRecord[] = [
       projectDuration: { en: '12 months', ar: '12 شهرًا' },
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['soma-bay'],
-  },
-  {
-    id: 'wajha-office', slug: 'wajha-office', title: { en: 'Wajha Development Head Office', ar: 'المقر الرئيسي لشركة واجهة للتطوير' }, category: 'Retail Fit-Out',
-    inboxFolder: 'public/assets/projects/portfolio/Wajha Office/', historicalBackground: null,
-    sourceOverview: 'SUMMIT Construction was entrusted with the task of outfitting the offices of Wajha Development—a testament to the trust placed in our company and our expertise in the field of interior finishing.\n\nWorking with a formidable client like Wajha Development is a significant milestone for us.',
-    publicOverview: {
-      en: 'SUMMIT Construction was entrusted with fitting out the offices of Wajha Development—a testament to the trust placed in our company and to our expertise in interior finishing.\n\nWorking with a client of Wajha Development’s stature is a significant milestone for us.',
-      ar: 'كُلّفت سوميت للإنشاءات بتجهيز مكاتب شركة واجهة للتطوير وتشطيبها، بما يعكس الثقة التي حظيت بها شركتنا وخبرتنا في مجال التشطيبات الداخلية.\n\nويمثل العمل مع عميل بمكانة واجهة للتطوير محطة مهمة في مسيرتنا.',
-    },
-    specifications: {
-      // Arabic company name is a provisional translation pending official confirmation.
-      client: { en: 'Wajha Development Offices', ar: 'مكاتب واجهة للتطوير' },
-      scope: { en: 'Full finishing', ar: 'تشطيب كامل' },
-      location: { en: 'Soma Bay – Red Sea', ar: 'سوما باي – البحر الأحمر' },
-      projectDuration: { en: '2 weeks', ar: 'أسبوعان' },
-    },
-    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['wajha-office'],
   },
   {
     id: 'modern-business-innovator', slug: 'modern-business-innovator', title: { en: 'Modern Business Innovator', ar: 'مودرن بيزنس إنوفيتور' }, category: 'Retail Fit-Out',

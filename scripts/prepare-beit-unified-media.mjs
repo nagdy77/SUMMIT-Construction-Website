@@ -132,9 +132,9 @@ for (let index = 0; index < newlySuppliedNorthernGallery.length; index += 1) {
   await optimizedCopies(newlySuppliedNorthernGallery[index], northernOutput, String(index + 13).padStart(2, '0'))
 }
 // Client-enhanced photographs added 11 December 2026.
-// 15: Northern Side courtyard under scaffolding beside the mashrabiya (same courtyard as the Phase 1 hero).
+// 15: courtyard under scaffolding beside the mashrabiya (same courtyard as the project hero); shown in Phase 2.
 await optimizedCopies(path.join(beitRoot, '1000419343.jpg.jpeg'), northernOutput, '15')
-// 16: brickwork supplied in the Main Hall folder; the client confirmed it belongs to Phase 1.
+// 16: brickwork supplied in the Main Hall folder; shown in the Phase 2 courtyard and rooftop gallery.
 await optimizedCopies(path.join(qaitbaySourceRoot, 'IMG_7150.JPG'), northernOutput, '16')
 // 17: Western Wing façade during plastering (same façade as Western Wing gallery photograph 16).
 await optimizedCopies(path.join(beitRoot, '1000417565.jpg.jpeg'), path.join(beitRoot, 'phase-2-western-wing', 'gallery'), '17')
@@ -162,7 +162,7 @@ for (let index = 0; index < qaitbayExisting.length; index += 1) {
   await optimizedCopies(path.join(qaitbayExistingRoot, qaitbayExisting[index]), qaitbayOutput, String(index + 1).padStart(2, '0'))
 }
 for (let index = 0; index < qaitbayNew.length; index += 1) {
-  if (qaitbayNew[index] === 'IMG_7150.JPG') continue // Published in Phase 1 as northern-side/16.
+  if (qaitbayNew[index] === 'IMG_7150.JPG') continue // Published as northern-side/16.
   await optimizedCopies(path.join(qaitbaySourceRoot, qaitbayNew[index]), qaitbayOutput, String(qaitbayExisting.length + index + 1).padStart(2, '0'))
 }
 // The original stays in its supplied folder. Publish this window detail only in the Main Hall.
@@ -194,8 +194,8 @@ for (let index = 0; index < carpentryNew.length; index += 1) {
 
 console.log(JSON.stringify({
   generatedComparisonDerivativePairs: { northernSide: 4, westernWing: 3 },
-  publicComparisonPairs: { northernSide: 6, westernWing: 9, qaitbayMainHall: 1, carpentryWorkshop: 2 },
-  publicOrdinaryGalleryPhotos: { northernSide: 11, westernWing: 5, qaitbayMainHall: 14, carpentryWorkshop: 6, archiveViews: 3 },
+  publicComparisonPairs: { phase1: 2, phase2: 14, phase3: 2 },
+  publicOrdinaryGalleryPhotos: { phase1: 7, phase2: 23, phase3: 6, archiveViews: 3 },
   westernWingSourcePhotos: 16,
   northernSideAdditions: northernAdditions.length + newlySuppliedNorthernGallery.length,
   archiveViews: 3,

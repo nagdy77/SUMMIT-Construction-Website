@@ -64,8 +64,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'ترميم بيت الرزاز | سوميت للإنشاءات',
     },
     description: {
-      en: 'Explore SUMMIT’s four-phase structural restoration, architectural rehabilitation and conservation work at Beit Al-Razzaz in Darb Al-Ahmar, Cairo.',
-      ar: 'تعرف على أعمال سوميت لترميم بيت الرزاز وتأهيله معماريًا وصونه عبر أربع مراحل متتالية في الدرب الأحمر بالقاهرة.',
+      en: 'Explore SUMMIT’s three-phase structural restoration, architectural rehabilitation and conservation work at Beit Al-Razzaz in Darb Al-Ahmar, Cairo.',
+      ar: 'تعرف على أعمال سوميت لترميم بيت الرزاز وتأهيله معماريًا وصونه عبر ثلاث مراحل متتالية في الدرب الأحمر بالقاهرة.',
     },
   },
   'safi-al-din-gowhar': {
@@ -156,16 +156,6 @@ const projectSeoOverrides: Partial<Record<string, {
     description: {
       en: 'SUMMIT was selected to execute concrete, building, plastering and painting works at Soma Bay on the Red Sea for CSCEC International.',
       ar: 'وقع الاختيار على سوميت لتنفيذ الأعمال الخرسانية وأعمال البناء والمحارة والدهانات في سوما باي على البحر الأحمر لصالح CSCEC الدولية.',
-    },
-  },
-  'wajha-office': {
-    title: {
-      en: 'Wajha Development Head Office Fit-Out | SUMMIT',
-      ar: 'تشطيب المقر الرئيسي لشركة واجهة للتطوير | سوميت',
-    },
-    description: {
-      en: 'SUMMIT Construction was entrusted with the full finishing of the Wajha Development Head Office at Soma Bay on the Red Sea, over a two-week duration.',
-      ar: 'كُلّفت سوميت للإنشاءات بالتشطيب الكامل للمقر الرئيسي لشركة واجهة للتطوير في سوما باي على البحر الأحمر، خلال مدة تنفيذ أسبوعين.',
     },
   },
   'la-vista-villa': {
