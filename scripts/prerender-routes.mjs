@@ -192,10 +192,21 @@ try {
   function structuredData(route, details) {
     const { locale, tail, copy, title, description, currentLabel, sectionLabel } = details
     const organizationId = `${siteUrl}/#organization`
+    const websiteId = `${siteUrl}/#website`
+    // Only confirmed company facts belong here (see src/content/site.tsx).
+    // Add `address` and `sameAs` (official social profile URLs) once the
+    // company supplies them; with a confirmed address the type can become
+    // ['Organization', 'GeneralContractor'] (a LocalBusiness, which requires one).
     const graph = [{
       '@type': 'Organization', '@id': organizationId, name: 'SUMMIT Construction',
+      alternateName: ['SUMMIT', 'سوميت للإنشاءات', 'سوميت'],
       url: absolute('/en/'),
       logo: { '@type': 'ImageObject', url: assetUrl('/assets/brand/summit-logo-gold-480.webp') },
+      image: assetUrl(defaultImage),
+      description: pageSeo.en.home.description,
+      foundingDate: '2018',
+      founder: [{ '@type': 'Person', name: 'Ahmed Elesawy' }, { '@type': 'Person', name: 'Mohamed Haron' }],
+      knowsAbout: ['Construction', 'Heritage restoration', 'Residential fit-out', 'Retail fit-out', 'Finishing works'],
       email: 'Projects@Summit-constructions.com', telephone: '+20 100 966 6337',
       areaServed: { '@type': 'Country', name: 'Egypt' },
       contactPoint: {
@@ -204,6 +215,12 @@ try {
         areaServed: 'EG', availableLanguage: ['English', 'Arabic'],
       },
     }]
+    // Site-name markup (home pages): lets Google show "SUMMIT Construction" instead of the domain.
+    if (!tail.length) graph.push({
+      '@type': 'WebSite', '@id': websiteId, name: 'SUMMIT Construction',
+      alternateName: ['SUMMIT', 'سوميت للإنشاءات'], url: `${siteUrl}/`,
+      inLanguage: ['en', 'ar'], publisher: { '@id': organizationId },
+    })
     if (tail[0] === 'services' && tail[1]) graph.push({
       '@type': 'Service', '@id': `${absolute(route)}#service`, name: currentLabel, description,
       url: absolute(route), serviceType: currentLabel,

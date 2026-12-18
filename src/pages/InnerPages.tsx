@@ -316,7 +316,7 @@ export function ServiceDetailPage({ slug }: { slug?: string }) {
   return <PageFrame><article ref={root} className={`inner-page service-detail service-detail--${composition}`}><Container>
     <Breadcrumbs items={[{ label: copy.nav.home, href: routePath(locale) }, { label: copy.nav.services, href: routePath(locale, 'services') }, { label: service.title }]} />
     <header className="service-detail-hero">
-      <div className="brand-pattern-field brand-pattern-field--panel"><p className="eyebrow">{visual.number} · {copy.pages.services.eyebrow}</p><h1>{service.title}</h1><p>{service.desc}</p></div>
+      <div className="brand-pattern-field brand-pattern-field--panel"><p className="eyebrow">{visual.number} · {copy.pages.services.eyebrow}</p><h1>{service.title}<span className="sr-only">{locale === 'en' ? ' in Egypt — SUMMIT Construction' : ' في مصر — سوميت للإنشاءات'}</span></h1><p>{service.desc}</p></div>
       <figure><EditorialImageView image={visual.primary} priority /></figure>
     </header>
     <section className="service-detail-body">

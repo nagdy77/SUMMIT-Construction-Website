@@ -671,6 +671,13 @@ export function Hero({ entranceReady = true }: HeroProps) {
                     aria-label={slide.headline}
                     className="hero-headline"
                   >
+                    {index === 0 ? (
+                      <span className="sr-only">
+                        {locale === 'en'
+                          ? 'SUMMIT Construction — construction, heritage restoration and fit-out in Egypt. '
+                          : 'سوميت للإنشاءات — مقاولات وترميم وتشطيبات في مصر. '}
+                      </span>
+                    ) : null}
                     {slide.lines.map((line, lineIndex) => (
                       <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.08em]">
                         <span
