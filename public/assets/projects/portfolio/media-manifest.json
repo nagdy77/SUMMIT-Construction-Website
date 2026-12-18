@@ -2,10 +2,37 @@
   "projects": {
     "mohamed-ali-palace": {
       "category": "heritage-restoration",
-      "cover": "/assets/projects/portfolio/mohamed-ali-palace/01-1202.webp",
+      "cover": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
       "count": 6,
       "issues": [],
       "images": [
+        {
+          "number": 3,
+          "sourceWidth": 1565,
+          "sourceHeight": 1005,
+          "variants": [
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp",
+              "width": 480,
+              "height": 308
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-720.webp",
+              "width": 720,
+              "height": 462
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1080.webp",
+              "width": 1080,
+              "height": 694
+            },
+            {
+              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
+              "width": 1565,
+              "height": 1005
+            }
+          ]
+        },
         {
           "number": 1,
           "sourceWidth": 1202,
@@ -52,33 +79,6 @@
               "src": "/assets/projects/portfolio/mohamed-ali-palace/02-1566.webp",
               "width": 1566,
               "height": 1004
-            }
-          ]
-        },
-        {
-          "number": 3,
-          "sourceWidth": 1565,
-          "sourceHeight": 1005,
-          "variants": [
-            {
-              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp",
-              "width": 480,
-              "height": 308
-            },
-            {
-              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-720.webp",
-              "width": 720,
-              "height": 462
-            },
-            {
-              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1080.webp",
-              "width": 1080,
-              "height": 694
-            },
-            {
-              "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
-              "width": 1565,
-              "height": 1005
             }
           ]
         },

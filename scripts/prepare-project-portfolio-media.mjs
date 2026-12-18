@@ -23,6 +23,12 @@ const webpQuality = 76
 
 // Optional bilingual alt text for numbered inbox photographs, keyed by slug and photograph number.
 const inboxImageText = {
+  'mohamed-ali-palace': {
+    3: {
+      alt: 'Restored pool courtyard at Mohamed Ali Palace, with the marble island at its centre and colonnaded galleries around the water',
+      altAr: 'فناء حوض المياه المرمم في قصر محمد علي، تتوسطه الجزيرة الرخامية وتحيط به الأروقة ذات الأعمدة',
+    },
+  },
   'lakeview-residence': {
     // Moved from Marvel (formerly marvel/2.png): this washroom belongs to Lakeview Residence.
     5: {
@@ -30,6 +36,13 @@ const inboxImageText = {
       altAr: 'حمام في ليك فيو ريزيدنس بتكسيات جدارية بملمس حجري ومرآة دائرية بإضاءة خلفية وحوض قائم أسود معرّق',
     },
   },
+}
+
+// Cover photograph number for inbox projects whose cover is not 1.png. It is shown first; the
+// others follow in number order and every file keeps its number.
+const inboxCoverPhotograph = {
+  // Chosen by the client in December 2026: the wide view of the lake.
+  'mohamed-ali-palace': 3,
 }
 
 // Extra photographs for numbered inbox projects whose source lives outside the inbox,
@@ -123,6 +136,7 @@ const projectDefinitions = [
   slug,
   title,
   ...(inboxImageText[slug] ? { imageText: inboxImageText[slug] } : {}),
+  ...(inboxCoverPhotograph[slug] ? { coverNumber: inboxCoverPhotograph[slug] } : {}),
   ...(inboxExtraPhotographs[slug] ? { extraFiles: inboxExtraPhotographs[slug] } : {}),
 })).concat([
   {
@@ -516,6 +530,11 @@ async function prepareProjects() {
       const collidingNumbers = extraFiles.filter((image) => canonicalNumbers.has(image.number)).map((image) => image.number)
       if (collidingNumbers.length) throw new Error(`Extra photograph numbers already used in the inbox for ${project.slug}: ${collidingNumbers.join(', ')}`)
       numberedFiles = [...numberedFiles, ...extraFiles]
+      if (project.coverNumber) {
+        const cover = numberedFiles.find((image) => image.number === project.coverNumber)
+        if (!cover) throw new Error(`Configured cover photograph not found for ${project.slug}: ${project.coverNumber}`)
+        numberedFiles = [cover, ...numberedFiles.filter((image) => image !== cover)]
+      }
     }
 
     const projectIssues = unnumberedFiles.map((filename) => `Unnumbered image excluded from the ordered gallery: ${filename}`)

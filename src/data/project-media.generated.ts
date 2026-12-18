@@ -5,6 +5,17 @@ import type { ProjectImage } from './projects'
 export const projectMedia = {
   "mohamed-ali-palace": [
     {
+      "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
+      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w",
+      "alt": "Restored pool courtyard at Mohamed Ali Palace, with the marble island at its centre and colonnaded galleries around the water",
+      "altAr": "فناء حوض المياه المرمم في قصر محمد علي، تتوسطه الجزيرة الرخامية وتحيط به الأروقة ذات الأعمدة",
+      "label": "Mohamed Ali Palace — photograph 3",
+      "fit": "cover",
+      "position": "center",
+      "width": 1565,
+      "height": 1005
+    },
+    {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/01-1202.webp",
       "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/01-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/01-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/01-1202.webp 1202w",
       "alt": "Mohamed Ali Palace — project photograph 1",
@@ -23,16 +34,6 @@ export const projectMedia = {
       "position": "center",
       "width": 1566,
       "height": 1004
-    },
-    {
-      "src": "/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp",
-      "srcSet": "/assets/projects/portfolio/mohamed-ali-palace/03-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/03-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/03-1080.webp 1080w, /assets/projects/portfolio/mohamed-ali-palace/03-1565.webp 1565w",
-      "alt": "Mohamed Ali Palace — project photograph 3",
-      "label": "Mohamed Ali Palace — photograph 3",
-      "fit": "cover",
-      "position": "center",
-      "width": 1565,
-      "height": 1005
     },
     {
       "src": "/assets/projects/portfolio/mohamed-ali-palace/04-1565.webp",
