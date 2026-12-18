@@ -33,7 +33,7 @@ const westernComparisons: Pair[] = [
   { id: 'western-window-bay', before: editorialPhoto('phase-2-western-wing/comparisons', '01-before', 'Western Wing window bay before floor restoration', 'منطقة نافذة بالجناح الغربي قبل ترميم الأرضية'), after: editorialPhoto('phase-2-western-wing/comparisons', '01-after', 'Western Wing window bay after floor restoration', 'منطقة نافذة بالجناح الغربي بعد ترميم الأرضية') },
   { id: 'western-stair', before: editorialPhoto('phase-2-western-wing/comparisons', '02-before', 'Western Wing interior before restoration', 'فراغ داخلي بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/comparisons', '02-after', 'Western Wing interior after restoration', 'فراغ داخلي بالجناح الغربي بعد الترميم') },
   { id: 'western-room', before: editorialPhoto('phase-2-western-wing/comparisons', '03-before', 'Western Wing room before restoration', 'غرفة بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/comparisons', '03-after', 'Western Wing room after restoration', 'غرفة بالجناح الغربي بعد الترميم') },
-  { id: 'western-corridor-finish', before: editorialPhoto('phase-2-western-wing/gallery', '01', 'Western Wing corridor before restoration', 'ممر بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '02', 'Western Wing corridor after restoration', 'ممر بالجناح الغربي بعد الترميم') },
+  { id: 'western-corridor-finish', before: editorialPhoto('phase-2-western-wing/gallery', '02', 'Western Wing corridor before restoration', 'ممر بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '01', 'Western Wing corridor after restoration', 'ممر بالجناح الغربي بعد الترميم') },
   { id: 'western-window-wall', before: editorialPhoto('phase-2-western-wing/gallery', '03', 'Western Wing window wall before restoration', 'جدار النوافذ بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '04', 'Western Wing window wall after restoration', 'جدار النوافذ بالجناح الغربي بعد الترميم') },
   { id: 'western-timber-window', before: editorialPhoto('phase-2-western-wing/gallery', '05', 'Western Wing timber window before restoration', 'نافذة خشبية بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '06', 'Western Wing timber window after restoration', 'نافذة خشبية بالجناح الغربي بعد الترميم') },
   { id: 'western-door-wall', before: editorialPhoto('phase-2-western-wing/gallery', '07', 'Western Wing doorway before restoration', 'مدخل بالجناح الغربي قبل الترميم'), after: editorialPhoto('phase-2-western-wing/gallery', '08', 'Western Wing doorway after restoration', 'مدخل بالجناح الغربي بعد الترميم') },
@@ -54,7 +54,7 @@ const qaitbayComparisons: Pair[] = [
   },
 ]
 const qaitbayGallery: Photo[] = [
-  ...qaitbayAll.filter((_, index) => ![4, 6, 8].includes(index)),
+  ...qaitbayAll.filter((_, index) => ![4, 6, 8, 11].includes(index)),
   {
     ...editorialPhoto('qaitbay-main-hall', '18',
       'Sunlight filtering through a lattice window behind scaffolding inside Beit Al-Razzaz',
@@ -102,7 +102,9 @@ const northern: Photo[] = [
   ...numberedGallery('northern-side', 9, 'Northern side architectural photograph', 'صورة معمارية للجانب الشمالي', 6),
 ]
 const northernCourtyardDuringRestoration = editorialPhoto('northern-side', '15', 'Beit Al-Razzaz courtyard during restoration, with scaffolding beside the timber mashrabiya and striped stone masonry', 'فناء بيت الرزاز أثناء أعمال الترميم، والسقالات بجوار المشربية الخشبية والبناء الحجري الأبلق')
-const northernGallery = [...northern.filter((_, index) => ![0, 5, 6, 7, 8].includes(index)), northernCourtyardDuringRestoration]
+// Moved from the Main Hall gallery: the client confirmed this photograph belongs to Phase 1.
+const northernBrickwork = editorialPhoto('northern-side', '16', 'Mason in a SUMMIT Construction vest working on a brick wall at the Northern Side of Beit Al-Razzaz', 'بنّاء يرتدي سترة سوميت للإنشاءات أثناء العمل على جدار من الطوب بالمنطقة الشمالية في بيت الرزاز')
+const northernGallery = [...northern.filter((_, index) => ![0, 5, 6, 7, 8].includes(index)), northernCourtyardDuringRestoration, northernBrickwork]
 
 function ResponsiveImage({ image, eager = false, requested = true, locale = 'en', sizes = '(max-width: 760px) 100vw, 50vw', onLoad }: { image: Photo; eager?: boolean; requested?: boolean; locale?: Locale; sizes?: string; onLoad?: () => void }) {
   return <img src={requested ? assetUrl(image.src) : undefined} srcSet={requested ? image.srcSet.split(', ').map((item) => `${assetUrl(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ') : undefined} sizes={sizes} alt={locale === 'ar' ? image.altAr ?? 'صورة توثيقية من بيت الرزاز' : image.alt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'low'} decoding="async" draggable="false" onLoad={onLoad} />

@@ -11,7 +11,7 @@ Public labels:
 - English: `Phase 1 – Northern Side`
 - Arabic: `المرحلة الأولى – المنطقة الشمالية`
 
-This phase contains the three verified comparison pairs supplied in the `E3-00-27-01` documentation and the 12 distinct Northern Side photographs, including the phase lead image. Its WebP derivatives are grouped under the public Phase 1 and Northern Side asset paths.
+This phase contains the three verified comparison pairs supplied in the `E3-00-27-01` documentation and the 12 distinct Northern Side photographs, including the phase lead image. Its WebP derivatives are grouped under the public Phase 1 and Northern Side asset paths. The brickwork photograph `IMG_7150.JPG` (`northern-side/16`) was supplied in the Main Hall folder; the client confirmed it belongs to this phase.
 
 ### Phase 2 — Western Wing
 
@@ -38,7 +38,7 @@ The previously supplied British Embassy funding fact remains attached to the ove
 
 ### Phase 3 — Qaitbay’s Seat Main Hall
 
-Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. It displays 15 individual photographs and one comparison pair under `beit-al-razzaz/qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
+Qaitbay’s Seat Main Hall is Phase 3 within the unified Beit Al-Razzaz case study. It displays 14 individual photographs and one comparison pair under `beit-al-razzaz/qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
 
 Public labels:
 
