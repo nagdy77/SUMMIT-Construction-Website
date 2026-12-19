@@ -167,6 +167,13 @@ for (let index = 0; index < qaitbayNew.length; index += 1) {
 }
 // The original stays in its supplied folder. Publish this window detail only in the Main Hall.
 await optimizedCopies(path.join(portfolioRoot, 'DownTown 1', 'Sunlit Scaffold Interior in Renovation.png'), qaitbayOutput, '18')
+// 19 and 20: full ceiling views supplied by the owners for the Main Hall in December 2026.
+await optimizedCopies(path.join(beitRoot, 'IMG_7840.JPG.jpeg'), qaitbayOutput, '19')
+await optimizedCopies(path.join(beitRoot, 'IMG_7829.JPG.jpeg'), qaitbayOutput, '20')
+// 21 and 22: client-edited copies of DSC_9053 (09) and DSC_5768 (07) with the scaffolding digitally removed.
+const scaffoldEditRoot = path.join(repositoryRoot, 'project-inbox', 'heritage-restoration', 'qaitbay-scaffold-edit')
+await optimizedCopies(path.join(scaffoldEditRoot, 'before-no scaffold.jpg'), qaitbayOutput, '21')
+await optimizedCopies(path.join(scaffoldEditRoot, 'after-no scafold.jpg'), qaitbayOutput, '22')
 
 const carpentryOutput = path.join(beitRoot, 'carpentry-workshop')
 const carpentryExisting = [
@@ -195,10 +202,10 @@ for (let index = 0; index < carpentryNew.length; index += 1) {
 console.log(JSON.stringify({
   generatedComparisonDerivativePairs: { northernSide: 4, westernWing: 3 },
   publicComparisonPairs: { phase1: 2, phase2: 14, phase3: 2 },
-  publicOrdinaryGalleryPhotos: { phase1: 7, phase2: 23, phase3: 6, archiveViews: 3 },
+  publicOrdinaryGalleryPhotos: { phase1: 7, phase2: 25, phase3: 6, archiveViews: 3 },
   westernWingSourcePhotos: 16,
   northernSideAdditions: northernAdditions.length + newlySuppliedNorthernGallery.length,
   archiveViews: 3,
-  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length + 1,
+  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length + 3,
   carpentryPhotos: carpentryExisting.length + carpentryNew.length,
 }, null, 2))

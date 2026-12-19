@@ -22,7 +22,7 @@ function addBeitRuntimeAssets(files) {
   addVariants('phase-2-western-wing/gallery', Array.from({ length: 17 }, (_, index) => String(index + 1).padStart(2, '0')))
   addVariants('northern-side', Array.from({ length: 11 }, (_, index) => String(index + 6).padStart(2, '0')))
   addVariants('archive-views', ['01', '02', '03'])
-  addVariants('qaitbay-main-hall', Array.from({ length: 18 }, (_, index) => index + 1).filter((index) => ![5, 12].includes(index)).map((index) => String(index).padStart(2, '0')))
+  addVariants('qaitbay-main-hall', Array.from({ length: 22 }, (_, index) => index + 1).filter((index) => ![5, 7, 9, 12].includes(index)).map((index) => String(index).padStart(2, '0')))
   addVariants('carpentry-workshop', Array.from({ length: 11 }, (_, index) => index + 1).filter((index) => index !== 7).map((index) => String(index).padStart(2, '0')))
 }
 

@@ -210,7 +210,7 @@ try {
     await navigate(`${base}/${locale}/projects/beit-al-razzaz/`)
     await waitFor("document.querySelectorAll('.beit-comparison').length === 18")
     const qaitbayLoading = await evaluate(`(() => { const images = [...document.querySelectorAll('[aria-labelledby="beit-qaitbay-heading"] [data-carousel-copy="main"] img')]; return { total: images.length, lazy: images.filter((image) => image.loading === 'lazy').length, lowPriority: images.filter((image) => image.fetchPriority === 'low').length, loaded: images.filter((image) => image.complete && image.naturalWidth > 0).length }; })()`)
-    assert.deepEqual([qaitbayLoading.total, qaitbayLoading.lazy, qaitbayLoading.lowPriority], [14, 14, 14], `Beit Al-Razzaz ${locale} Qaitbay gallery must remain lazy and low-priority`)
+    assert.deepEqual([qaitbayLoading.total, qaitbayLoading.lazy, qaitbayLoading.lowPriority], [16, 16, 16], `Beit Al-Razzaz ${locale} Qaitbay gallery must remain lazy and low-priority`)
     if (locale === 'en') assert.ok(qaitbayLoading.loaded < qaitbayLoading.total, 'The uncached Beit Al-Razzaz page must not initially fetch the full Qaitbay gallery')
     await activateComparisons()
     await activateCarousels('.beit-photo-carousel')
@@ -232,6 +232,7 @@ try {
       staticComparisonImages: [...document.querySelectorAll('img')].filter((image) => /before|after|قبل|بعد/i.test(image.alt) && !image.closest('.beit-comparison')).length,
       comparisonColumns: getComputedStyle(document.querySelector('.beit-pair-grid')).gridTemplateColumns.split(' ').filter(Boolean).length,
       phaseNavigation: [...document.querySelectorAll('.beit-phase-navigation a')].map((link) => link.textContent.trim()),
+      qaitbayComparisons: document.querySelectorAll('#beit-qaitbay .beit-comparison').length,
       hasQaitbaySection: Boolean(document.querySelector('[aria-labelledby="beit-qaitbay-heading"]')),
       facts: [...document.querySelectorAll('.project-facts > div')].map((item) => [item.querySelector('dt')?.textContent?.trim(), item.querySelector('dd')?.textContent?.trim()]),
       visibleText: document.body.innerText,
@@ -240,13 +241,14 @@ try {
     assert.equal(beit.comparisons, 18, 'Beit Al-Razzaz must expose all eighteen verified comparisons')
     assert.equal(beit.carousels, 5, 'Beit Al-Razzaz must expose five regular-photo carousels')
     assert.ok(beit.carouselDirections.every((direction) => direction === (locale === 'en' ? 'ltr' : 'rtl')), `Beit Al-Razzaz ${locale} carousel controls must follow the page direction`)
-    assert.deepEqual([beit.phase1, beit.phase2, beit.carpentry, beit.archive, beit.qaitbay], [8, 23, 6, 3, 14], 'Beit Al-Razzaz must remove comparison photographs and client-excluded photographs from ordinary gallery presentation')
+    assert.deepEqual([beit.phase1, beit.phase2, beit.carpentry, beit.archive, beit.qaitbay], [8, 25, 6, 3, 16], 'Beit Al-Razzaz must remove comparison photographs and client-excluded photographs from ordinary gallery presentation')
     assert.equal(beit.ordinarySources.filter((src) => src.endsWith('/qaitbay-main-hall/18-large.webp')).length, 1, 'The scaffold detail must appear just once in Beit Al-Razzaz')
     assert.ok(beit.comparisonStructures.every((comparison) => comparison.images === 2 && comparison.ranges === 1), 'every verified pair must use one overlaid two-image comparison with an accessible range control')
     assert.ok(beit.comparisonStructures.every((comparison) => JSON.stringify(comparison.labels) === JSON.stringify(locale === 'en' ? ['Before', 'After'] : ['قبل', 'بعد'])), `all ${locale} comparison labels must be consistent`)
     assert.equal(beit.staticComparisonImages, 0, 'no verified before/after image may remain outside an interactive comparison')
     assert.deepEqual(beit.comparisonSources.filter((source) => beit.ordinarySources.includes(source)), [], 'comparison photographs must not be duplicated in ordinary galleries')
     assert.equal(beit.comparisonColumns, 2, `Beit Al-Razzaz ${locale} mobile comparison grids must use exactly two columns`)
+    assert.equal(beit.qaitbayComparisons, 1, 'The Qaitbay exterior comparison must sit inside the Qaitbay section')
     assert.equal(beit.hasQaitbaySection, true, 'Qaitbay Main Hall must be integrated into Beit Al-Razzaz')
     assert.deepEqual(beit.phaseNavigation, locale === 'en'
       ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing and Qaitbay’s Seat', '03Phase 3 – Carpentry Workshop']

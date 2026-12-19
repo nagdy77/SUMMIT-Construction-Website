@@ -22,12 +22,12 @@ Fourteen comparisons:
 
 - `phase-1-northern/comparisons` 01–04, moved from Phase 1 by the client (`E3-00-27-01` pairs and the rooftop structure).
 - Nine Western Wing pairs.
-- One Qaitbay’s Seat exterior pair.
+- One Qaitbay’s Seat exterior pair, shown inside the Qaitbay’s Seat section above its gallery. It uses client-edited copies (`21`, `22`) with the scaffolding digitally removed; the unedited photographs remain as `09` (`DSC_9053.JPG`) and `07` (`DSC_5768.JPG`).
 
 Two galleries:
 
 - Western Wing, courtyard and rooftop: 5 Western Wing photographs, then `northern-side` 15, 13, 14 and 16, moved by the client. `16` is `IMG_7150.JPG`, supplied in the Main Hall folder.
-- Qaitbay’s Seat Main Hall: 14 photographs under `qaitbay-main-hall`. The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
+- Qaitbay’s Seat Main Hall: 16 photographs under `qaitbay-main-hall`, opening with the two full ceiling views supplied by the owners in December 2026 (`19` is `IMG_7840.JPG.jpeg`, `20` is `IMG_7829.JPG.jpeg`). The lattice window and scaffolding detail (`18`) follows the related view (`17`). Its original remains at `DownTown 1/Sunlit Scaffold Interior in Renovation.png` and is excluded from the Downtown 1 gallery.
 
 Western set 3 still has one displayable JPG and two NEF files without a confirmed matching display image. Set 4 duplicates the verified `E3-01-37-05` pair and is not repeated. The former standalone Qaitbay/Madinet Masr project card and route are retired.
 

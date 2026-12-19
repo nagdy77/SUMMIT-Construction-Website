@@ -75,7 +75,7 @@ Summit construction was responsible for the structural repair, adaptive reuse an
 - Five newly supplied JPG photographs were audited without modifying the originals.
 - `Golden-Hour Rooftop Glass Pavilion.png` is mapped as the completed view for the verified Phase 1 rooftop-structure comparison, paired with the archived construction view `WhatsApp Image 2025-12-30 21.jpeg`.
 - `IMG_7862.JPG.jpeg` and `IMG_7880.JPG.jpeg` are included as regular Phase 1 Northern Side gallery photographs.
-- `IMG_7829.JPG.jpeg` and `IMG_7840.JPG.jpeg` remain unassigned because their phase and matching earlier views cannot be confirmed from the supplied evidence.
+- `IMG_7829.JPG.jpeg` and `IMG_7840.JPG.jpeg` (full painted ceiling views) were added to the Phase 2 Qaitbay’s Seat Main Hall gallery in December 2026. No matching earlier views have been supplied, so they are not presented as comparisons.
 - The full public case study audit covers 75 image records (74 unique source photographs) across the Northern Side, Western Wing, Carpentry Workshop, Qaitbay Main Hall, and historic archive sections. The completed rooftop pavilion was the one cross-section duplicate.
 - Ten additional verified pairs are now presented through the shared interactive comparison component: a Northern Side corridor and staircase, six Western Wing locations, one Qaitbay Main Hall exterior, and one Carpentry Workshop ceiling.
 - Photographs used in those comparisons are excluded from the corresponding ordinary carousel. The completed rooftop pavilion is also excluded from the Qaitbay carousel because it is already the verified Northern Side rooftop AFTER photograph.

@@ -53,11 +53,18 @@ const qaitbayAll = numberedGallery('qaitbay-main-hall', 17, 'Qaitbay’s Seat Ma
 const qaitbayComparisons: Pair[] = [
   {
     id: 'qaitbay-exterior-restoration',
-    before: qaitbayAll[8],
-    after: qaitbayAll[6],
+    // Client-edited copies of photographs 09 and 07 with the scaffolding digitally removed.
+    before: editorialPhoto('qaitbay-main-hall', '21', 'Qaitbay’s Seat exterior before restoration, scaffolding digitally removed', 'الواجهة الخارجية لمقعد قايتباي قبل الترميم، مع إزالة السقالات رقميًا'),
+    after: editorialPhoto('qaitbay-main-hall', '22', 'Qaitbay’s Seat exterior after restoration, scaffolding digitally removed', 'الواجهة الخارجية لمقعد قايتباي بعد الترميم، مع إزالة السقالات رقميًا'),
   },
 ]
+// Full ceiling views supplied by the owners in December 2026. They are not before/after pairs.
+const qaitbayCeilings: Photo[] = [
+  editorialPhoto('qaitbay-main-hall', '19', 'Painted timber ceiling with a central floral panel and dark green borders in Qaitbay’s Seat Main Hall at Beit Al-Razzaz', 'سقف خشبي ملوّن تتوسطه لوحة بزخارف نباتية وتحيط به إطارات خضراء داكنة في القاعة الرئيسية بمقعد قايتباي في بيت الرزاز'),
+  editorialPhoto('qaitbay-main-hall', '20', 'Painted timber ceiling with a large circular design beside coloured-glass windows in Qaitbay’s Seat Main Hall at Beit Al-Razzaz', 'سقف خشبي ملوّن يتوسطه تصميم دائري كبير بجوار نوافذ الزجاج الملوّن في القاعة الرئيسية بمقعد قايتباي في بيت الرزاز'),
+]
 const qaitbayGallery: Photo[] = [
+  ...qaitbayCeilings,
   ...qaitbayAll.filter((_, index) => ![4, 6, 8, 11].includes(index)),
   {
     ...editorialPhoto('qaitbay-main-hall', '18',
@@ -133,7 +140,7 @@ function PhotoGallery({ images, locale, label }: { images: Photo[]; locale: Loca
   return <MediaCarousel images={carouselImages} locale={locale} label={label} className="beit-photo-carousel" />
 }
 
-function Comparison({ item, locale }: { item: Pair; locale: Locale }) {
+function Comparison({ item, locale, sizes = '(max-width: 760px) 48vw, 31vw' }: { item: Pair; locale: Locale; sizes?: string }) {
   const figureRef = useRef<HTMLElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
   const rangeRef = useRef<HTMLInputElement>(null)
@@ -168,7 +175,7 @@ function Comparison({ item, locale }: { item: Pair; locale: Locale }) {
   const markLoaded = useCallback(() => setLoaded((count) => Math.min(2, count + 1)), [])
   const ready = loaded === 2
   return <figure ref={figureRef} className={`beit-comparison${ready ? ' is-ready' : ' is-loading'}`} dir="ltr" aria-busy={!ready}>
-    <div ref={imageRef} className="beit-comparison-image" style={{ '--comparison-position': '50%' } as CSSProperties} onPointerDown={(event) => { pointerBoundsRef.current = event.currentTarget.getBoundingClientRect(); event.currentTarget.setPointerCapture(event.pointerId); setFromPointer(event) }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) setFromPointer(event) }} onPointerUp={(event) => { pointerBoundsRef.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={(event) => { pointerBoundsRef.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}><ResponsiveImage image={before} requested={requested} locale={locale} sizes="(max-width: 760px) 48vw, 31vw" onLoad={markLoaded} /><div className="beit-comparison-after"><ResponsiveImage image={after} requested={requested} locale={locale} sizes="(max-width: 760px) 48vw, 31vw" onLoad={markLoaded} /></div><span className="beit-photo-label beit-photo-label--before">{labels.before}</span><span className="beit-photo-label beit-photo-label--after">{labels.after}</span><span className="beit-comparison-divider" aria-hidden="true" /></div>
+    <div ref={imageRef} className="beit-comparison-image" style={{ '--comparison-position': '50%' } as CSSProperties} onPointerDown={(event) => { pointerBoundsRef.current = event.currentTarget.getBoundingClientRect(); event.currentTarget.setPointerCapture(event.pointerId); setFromPointer(event) }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) setFromPointer(event) }} onPointerUp={(event) => { pointerBoundsRef.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={(event) => { pointerBoundsRef.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}><ResponsiveImage image={before} requested={requested} locale={locale} sizes={sizes} onLoad={markLoaded} /><div className="beit-comparison-after"><ResponsiveImage image={after} requested={requested} locale={locale} sizes={sizes} onLoad={markLoaded} /></div><span className="beit-photo-label beit-photo-label--before">{labels.before}</span><span className="beit-photo-label beit-photo-label--after">{labels.after}</span><span className="beit-comparison-divider" aria-hidden="true" /></div>
     <input ref={rangeRef} aria-label={labels.compare} aria-valuetext="50%" type="range" min="0" max="100" step="1" defaultValue="50" onInput={(event) => applyPosition(Number(event.currentTarget.value))} />
   </figure>
 }
@@ -205,11 +212,13 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
 
     <section id="beit-phase-2" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-2-heading">
       <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثانية' : 'Phase 2'}</p><h2 id="beit-phase-2-heading">{isArabic ? 'المرحلة الثانية – الجناح الغربي ومقعد قايتباي' : 'Phase 2 – Western Wing and Qaitbay’s Seat'}</h2><p>{isArabic ? 'مقارنات موثقة وصور الجناح الغربي ومقعد قايتباي.' : 'Verified comparisons and photographs from the Western Wing and Qaitbay’s Seat.'}</p></header>
-      <div className="beit-pair-grid">{[...phaseTwoComparisons, ...westernComparisons, ...qaitbayComparisons].map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
+      <div className="beit-pair-grid">{[...phaseTwoComparisons, ...westernComparisons].map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <h3 className="beit-subsection-heading">{isArabic ? 'صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'}</h3>
       <PhotoGallery images={phaseTwoGallery} locale={locale} label={isArabic ? 'معرض صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'} />
       <section id="beit-qaitbay" className="beit-phase-section" aria-labelledby="beit-qaitbay-heading">
-        <h3 id="beit-qaitbay-heading" className="beit-subsection-heading">{isArabic ? 'صور القاعة الرئيسية بمقعد قايتباي' : 'Qaitbay’s Seat Main Hall gallery'}</h3>
+        <h3 id="beit-qaitbay-heading" className="beit-subsection-heading">{isArabic ? 'مقعد قايتباي' : 'Qaitbay’s Seat'}</h3>
+        <div className="beit-pair-grid beit-pair-grid--single">{qaitbayComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} sizes="(max-width: 760px) 92vw, 46rem" /></article>)}</div>
+        <h4 className="beit-subsection-heading">{isArabic ? 'صور القاعة الرئيسية بمقعد قايتباي' : 'Qaitbay’s Seat Main Hall gallery'}</h4>
         <PhotoGallery images={qaitbayGallery} locale={locale} label={isArabic ? 'معرض صور مقعد قايتباي – القاعة الرئيسية' : 'Qaitbay’s Seat Main Hall gallery'} />
       </section>
     </section>

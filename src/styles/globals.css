@@ -680,6 +680,7 @@ button.media-carousel__frame:hover img, button.media-carousel__frame:focus-visib
 .beit-phase-copy h4 { margin: 0 0 .65rem; color: var(--color-accent); font: 700 .59rem/1.5 var(--font-body); letter-spacing: .13em; text-transform: uppercase; }
 .beit-phase-copy p { margin: 0; color: var(--color-muted); font: .84rem/1.8 var(--font-body); }
 .beit-pair-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) 1.25rem; }
+.beit-pair-grid.beit-pair-grid--single { grid-template-columns: minmax(0, 46rem); }
 .beit-photo-pair { min-width: 0; }
 .beit-editorial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .beit-editorial-grid figure { min-width: 0; margin: 0; }
