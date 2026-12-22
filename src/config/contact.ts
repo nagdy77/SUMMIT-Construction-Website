@@ -8,6 +8,9 @@ export const OFFICE_PHONES = [
   { display: '+20 10 0043 1271', href: 'tel:+201000431271' },
 ] as const
 export const COMPANY_ADDRESS = '13 Said Zakria, Safrat District, Cairo, Egypt'
+/** From the commercial register extract of 10 December 2026 and the VAT registration certificate. */
+export const COMMERCIAL_REGISTER_NUMBER = '122873'
+export const TAX_REGISTRATION_NUMBER = '731-363-787'
 
 export type ContactLocale = 'en' | 'ar'
 export type WhatsAppIntent = 'quote' | 'general' | 'project'
