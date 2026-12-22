@@ -56,6 +56,11 @@ for (const slug of projects.filter((item) => item !== 'beit-al-razzaz')) {
 }
 
 await assert.rejects(access(path.join(dist, 'assets/downloads/summit-company-profile.pdf')), 'the company profile PDF must not be publicly served')
+const portfolioPdf = 'assets/company/SUMMIT-Construction-Portfolio.pdf'
+assert.equal((await readFile(path.join(dist, portfolioPdf))).subarray(0, 5).toString(), '%PDF-', 'the corporate portfolio must be downloadable')
+for (const locale of locales) for (const page of ['projects', 'about']) {
+  assert.ok((await readFile(path.join(dist, locale, page, 'index.html'), 'utf8')).includes(`${portfolioPdf}"`), `/${locale}/${page}/ must link to the corporate portfolio`)
+}
 await access(path.resolve('SUMMIT Profile new 2025 final (1).pdf'))
 console.log(`Verified ${routes.length} localized static routes${previewBase ? ' over HTTP' : ''}, all ${projects.length} published projects, exact gallery photo counts, public PDF removal, and preservation of the internal profile source.`)
 

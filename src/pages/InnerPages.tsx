@@ -9,6 +9,7 @@ import { useCopy, useHomeCopy, useLocale } from '../content/site'
 import { privacyPolicyContent } from '../content/privacy'
 import { routePath, sitePath } from '../lib/routes'
 import { NotFoundPage } from './NotFoundPage'
+import { PortfolioDownload } from '../components/ui/PortfolioDownload'
 import { COMPANY_ADDRESS, COMPANY_EMAIL, OFFICE_PHONES, PHONE_HREF, WHATSAPP_DISPLAY_NUMBER } from '../config/contact'
 import { WhatsAppAction } from '../components/contact/WhatsAppAction'
 import { EnquiryForm } from '../components/contact/EnquiryForm'
@@ -281,6 +282,7 @@ export function AboutPage() {
       {commitments.map((item, index) => <article key={item.label} data-reveal><span>0{index + 1}</span><p className="eyebrow">{item.label}</p><h2>{item.title}</h2><p>{item.body}</p></article>)}
     </section>
     <InnerCta title={isEnglish ? 'See the work behind the story.' : 'شاهد الأعمال وراء الحكاية.'} href={routePath(locale, 'projects')} label={copy.nav.projects} />
+    <PortfolioDownload className="portfolio-download--after-cta" />
   </Container></article></PageFrame>
 }
 

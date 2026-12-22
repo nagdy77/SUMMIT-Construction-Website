@@ -581,6 +581,10 @@ button:disabled { cursor: default; }
 .portfolio-card h2 { margin: .75rem 0 0; font: 500 clamp(1.5rem, 2.3vw, 2.2rem)/1.08 var(--font-display); letter-spacing: -.035em; }
 .portfolio-card h2, .portfolio-card-placeholder-copy strong, .detail-heading h1, .detail-media-placeholder strong { overflow-wrap: anywhere; }
 .portfolio-card p { max-width: 34rem; margin: .75rem 0 0; color: var(--color-muted); font: .82rem/1.7 var(--font-body); }
+.portfolio-download { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; margin: 2rem 0 0; }
+.portfolio-download a { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; }
+.portfolio-download__meta { color: var(--color-muted); font: 400 .8rem/1.5 var(--font-body); }
+[dir="rtl"] .portfolio-download a { letter-spacing: 0; font-size: .85rem; }
 .portfolio-contact { display: grid; grid-template-columns: 1fr 2fr auto; align-items: end; gap: 2rem; margin-top: clamp(5rem, 11vw, 10rem); border-top: 1px solid var(--color-border); padding-top: 2rem; }
 .portfolio-contact h2 { max-width: 16ch; margin: 0; font: 500 clamp(2rem, 4.5vw, 4.5rem)/1 var(--font-display); letter-spacing: -.045em; }
 .text-link { display: inline-flex; align-items: center; gap: 1.25rem; min-height: 2.9rem; border: 1px solid transparent; border-bottom-color: var(--color-accent); border-radius: var(--radius-control) var(--radius-control) .15rem .15rem; padding-inline: .35rem; color: var(--color-ink); font: 700 .67rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }

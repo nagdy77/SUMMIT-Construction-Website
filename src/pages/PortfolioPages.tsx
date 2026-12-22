@@ -10,6 +10,7 @@ import { routePath, sitePath } from '../lib/routes'
 import { NotFoundPage as SharedNotFoundPage } from './NotFoundPage'
 import { BeitAlRazzazCaseStudy } from '../components/sections/BeitAlRazzazCaseStudy'
 import { MediaCarousel, type CarouselMedia } from '../components/ui/MediaCarousel'
+import { PortfolioDownload } from '../components/ui/PortfolioDownload'
 import { WhatsAppAction } from '../components/contact/WhatsAppAction'
 
 const categoryLabels: Record<'en' | 'ar', Record<ProjectCategory, string>> = {
@@ -69,8 +70,8 @@ function PageFrame({ children }: { children: ReactNode }) {
   return <div className="site-shell page-shell flex min-h-screen flex-col bg-[var(--color-page)] text-[var(--color-ink)]"><a className="skip-link" href="#main-content">{useCopy().actions.skip}</a><Header /><main id="main-content" className="w-full flex-1">{children}</main><Footer /></div>
 }
 
-function EditorialHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
-  return <header className="editorial-page-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{intro ? <p className="editorial-intro">{intro}</p> : null}</header>
+function EditorialHeader({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
+  return <header className="editorial-page-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{intro ? <p className="editorial-intro">{intro}</p> : null}{children}</header>
 }
 
 // Cards are 50vw (two columns) up to 1100px and 33vw above it, cropped to about 1.25:1. A cover wider
@@ -117,7 +118,7 @@ export function ProjectsPage() {
     return () => media.revert()
   }, [filter])
   return <PageFrame><section ref={pageRef} className="portfolio-page"><Container>
-    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={`${copy.pages.projects.intro} ${locale === 'en' ? `${publishedProjects.length} selected projects are shown here, out of more than 80 completed.` : `نعرض هنا ${publishedProjects.length} مشروعًا مختارًا من بين أكثر من 80 مشروعًا منجزًا.`}`} />
+    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={`${copy.pages.projects.intro} ${locale === 'en' ? `${publishedProjects.length} selected projects are shown here, out of more than 80 completed.` : `نعرض هنا ${publishedProjects.length} مشروعًا مختارًا من بين أكثر من 80 مشروعًا منجزًا.`}`}><PortfolioDownload /></EditorialHeader>
     <section className="portfolio-category-showcase" aria-labelledby="portfolio-category-heading">
       <div className="portfolio-category-intro"><p className="eyebrow">{locale === 'en' ? 'Explore by discipline' : 'استكشف حسب التخصص'}</p><h2 id="portfolio-category-heading">{locale === 'en' ? 'Four disciplines. One standard of execution.' : 'أربعة تخصصات. معيار واحد للتنفيذ.'}</h2></div>
       <div className="portfolio-category-grid">{categoryCards.map((card, index) => <button key={card.category} type="button" className="portfolio-category-card" aria-pressed={filter === card.category} aria-controls="project-grid" onClick={() => chooseFilter(card.category)}>

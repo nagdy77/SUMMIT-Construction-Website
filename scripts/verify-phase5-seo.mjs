@@ -183,6 +183,12 @@ for (const [route, file] of routes) {
     const url = new URL(href, `${siteUrl}${route}`)
     const localPath = localOutputPath(url.href)
     assert.ok(localPath, `${route} contains an invalid internal link: ${href}`)
+    // Downloads (the corporate portfolio) are files, not pages: the file itself must be in the build.
+    if (localPath.startsWith('/assets/')) {
+      await assert.doesNotReject(access(path.join(dist, localPath)), `${route} links to a missing file: ${href}`)
+      internalLinkCount += 1
+      continue
+    }
     const routePath = localPath.endsWith('/') ? localPath : `${localPath}/`
     assert.ok(routes.has(routePath), `${route} contains a broken internal route: ${href}`)
     if (url.hash && routePath === route) assert.ok(ids.includes(url.hash.slice(1)), `${route} contains a broken fragment link: ${href}`)
