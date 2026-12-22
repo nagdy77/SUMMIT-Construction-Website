@@ -13,10 +13,12 @@ gsap.registerPlugin(ScrollTrigger)
 type Service = {
   slug: 'restoration' | 'residential-fit-out' | 'retail-fit-out' | 'construction'
   icon: IconName
-  image: string
-  srcSet: string
-  alt: string
-  imagePosition: string
+  /** Line drawing shared with the category cards on the Projects page. */
+  drawing: string
+  /** Part of the drawing kept in view when the card is narrower than it. */
+  drawingPosition: string
+  /** Grey behind the drawing, matched so its edges do not show. */
+  ground: string
   width: number
   height: number
 }
@@ -25,42 +27,38 @@ const services: Service[] = [
   {
     slug: 'restoration',
     icon: 'restoration',
-    image: '/assets/projects/portfolio/mohamed-ali-palace/01-1202.webp',
-    srcSet: '/assets/projects/portfolio/mohamed-ali-palace/01-480.webp 480w, /assets/projects/portfolio/mohamed-ali-palace/01-720.webp 720w, /assets/projects/portfolio/mohamed-ali-palace/01-1202.webp 1202w',
-    alt: 'Restored interior at Mohamed Ali Palace',
-    imagePosition: 'object-center',
-    width: 1202,
-    height: 1309,
+    drawing: '/assets/projects/categories/optimized/heritage-restoration',
+    drawingPosition: 'object-center',
+    ground: '#6f6e70',
+    width: 1400,
+    height: 961,
   },
   {
     slug: 'residential-fit-out',
     icon: 'renovation',
-    image: '/assets/projects/portfolio/lakeview-residence/03-1206.webp',
-    srcSet: '/assets/projects/portfolio/lakeview-residence/03-480.webp 480w, /assets/projects/portfolio/lakeview-residence/03-720.webp 720w, /assets/projects/portfolio/lakeview-residence/03-1206.webp 1206w',
-    alt: 'Completed residential interior at Lakeview Residence',
-    imagePosition: 'object-center',
-    width: 1206,
-    height: 1304,
+    drawing: '/assets/projects/categories/optimized/residential-fit-out',
+    drawingPosition: 'object-right',
+    ground: '#717173',
+    width: 1400,
+    height: 713,
   },
   {
     slug: 'retail-fit-out',
     icon: 'renovation',
-    image: '/assets/projects/portfolio/bcbg/01-1231.webp',
-    srcSet: '/assets/projects/portfolio/bcbg/01-480.webp 480w, /assets/projects/portfolio/bcbg/01-720.webp 720w, /assets/projects/portfolio/bcbg/01-1231.webp 1231w',
-    alt: 'Completed BCBG retail storefront and interior',
-    imagePosition: 'object-center',
-    width: 1231,
-    height: 1277,
+    drawing: '/assets/projects/categories/optimized/retail-fit-out',
+    drawingPosition: 'object-center',
+    ground: '#787879',
+    width: 1400,
+    height: 853,
   },
   {
     slug: 'construction',
     icon: 'construction',
-    image: '/assets/projects/portfolio/new-capital-administrations-district/01-1312.webp',
-    srcSet: '/assets/projects/portfolio/new-capital-administrations-district/01-480.webp 480w, /assets/projects/portfolio/new-capital-administrations-district/01-720.webp 720w, /assets/projects/portfolio/new-capital-administrations-district/01-1312.webp 1312w',
-    alt: 'Administrative building under construction in the New Capital Administrations District',
-    imagePosition: 'object-center',
-    width: 1312,
-    height: 1199,
+    drawing: '/assets/projects/categories/optimized/construction',
+    drawingPosition: 'object-center',
+    ground: '#717175',
+    width: 1400,
+    height: 711,
   },
 ]
 
@@ -146,19 +144,19 @@ export function Services() {
               className="home-service-card group"
             >
               <a href={routePath(locale, 'service-detail', service.slug)} className="home-service-card__link" aria-label={copy.cards[index].name}>
-              <div className="absolute inset-0 overflow-hidden bg-summit-black" aria-hidden="true">
+              <div className="absolute inset-0 overflow-hidden home-service-card__drawing" style={{ backgroundColor: service.ground }} aria-hidden="true">
                 <div data-service-reveal className="size-full">
                   <div data-service-image-motion className="size-full">
                     <img
-                      src={assetUrl(service.image)}
-                      srcSet={assetSrcSet(service.srcSet)}
-                      sizes="(max-width: 767px) 50vw, (max-width: 1199px) 50vw, 25vw"
+                      src={assetUrl(`${service.drawing}-1400.webp`)}
+                      srcSet={assetSrcSet(`${service.drawing}-720.webp 720w, ${service.drawing}-1400.webp 1400w`)}
+                      sizes="(max-width: 1199px) 66vw, 34vw"
                       width={service.width}
                       height={service.height}
-                      alt={service.alt}
+                      alt=""
                       loading="lazy"
                       decoding="async"
-                      className={`size-full object-cover transition-transform duration-700 ease-summit group-hover:scale-[1.055] ${service.imagePosition}`}
+                      className={`home-service-card__drawing-image transition-transform duration-700 ease-summit group-hover:scale-[1.055] ${service.drawingPosition}`}
                     />
                   </div>
                 </div>

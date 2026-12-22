@@ -184,8 +184,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'تشطيبات سكنية في كمبوند مارفل | سوميت',
     },
     description: {
-      en: 'Explore SUMMIT’s turnkey interior finishing work for a residential fit-out project at Marvel Compound in the Fifth Settlement, New Cairo.',
-      ar: 'تعرف على أعمال سوميت في تنفيذ التشطيبات الداخلية بنظام تسليم المفتاح لمشروع سكني في كمبوند مارفل بالتجمع الخامس.',
+      en: 'Explore SUMMIT’s design and turnkey interior finishing work for a residential fit-out project at Marvel Compound in New Cairo.',
+      ar: 'تعرف على أعمال سوميت في تصميم وتنفيذ التشطيبات الداخلية بنظام تسليم المفتاح لمشروع سكني في كمبوند مارفل بالتجمع الخامس.',
     },
   },
   bcbg: {

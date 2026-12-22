@@ -470,6 +470,7 @@ button:disabled { cursor: default; }
 .home-services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 2.4vw, 1.25rem); }
 .home-service-card { position: relative; min-width: 0; overflow: hidden; aspect-ratio: .72; background: #171816; clip-path: polygon(0 0,100% 0,100% 95%,92% 100%,0 100%); }
 .home-service-card__link { position: relative; display: block; width: 100%; height: 100%; color: inherit; }
+.home-service-card__drawing-image { display: block; width: 100%; height: 47%; margin-top: 21%; object-fit: cover; }
 .home-service-card__content { position: relative; z-index: 10; display: flex; height: 100%; flex-direction: column; justify-content: space-between; padding: clamp(.8rem, 2.5vw, 1.6rem); }
 .home-service-card__index { display: flex; align-items: center; gap: .55rem; color: var(--color-summit-gold); font: 700 clamp(.52rem, 1.5vw, .64rem)/1 var(--font-body); letter-spacing: .16em; }
 .home-service-card__brand { position: absolute; z-index: 2; inset-block-start: clamp(.7rem, 2vw, 1.4rem); inset-inline-end: clamp(.65rem, 2vw, 1.35rem); width: clamp(2.6rem, 7vw, 5.25rem); opacity: .38; transition: opacity .45s ease, transform .7s var(--ease-summit); }
@@ -519,6 +520,8 @@ button:disabled { cursor: default; }
 @media (min-width: 600px) {
   .home-service-card__description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
   .home-service-card__scope { display: block; }
+  /* The description and scope are visible here: keep the whole drawing in the space above them. */
+  .home-service-card__drawing-image { height: 34%; margin-top: 23%; object-fit: contain; }
 }
 @media (min-width: 768px) {
   .home-services-grid { gap: clamp(1rem, 2vw, 1.5rem); }
@@ -527,6 +530,11 @@ button:disabled { cursor: default; }
 @media (min-width: 1200px) {
   .home-services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
   .home-service-card { aspect-ratio: .69; }
+  .home-service-card__title { font-size: clamp(1.75rem, 2.2vw, 2.55rem); }
+  .home-service-card__drawing-image { height: 30%; margin-top: 19%; }
+  .home-service-card__brand { width: 3rem; }
+  [dir="rtl"] .home-service-card__title { font-size: clamp(1.6rem, 2vw, 2.2rem); }
+  [dir="rtl"] .home-service-card__drawing-image { height: 27%; margin-top: 17%; }
 }
 
 /* Bilingual portfolio pages share the existing SUMMIT editorial palette. */
