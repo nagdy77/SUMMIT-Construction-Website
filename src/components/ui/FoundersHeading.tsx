@@ -24,7 +24,7 @@ export function FoundersHeading({ locale, id, className = '', level = 2 }: Found
     <span className="founders-editorial-heading__line" data-founders-heading-line aria-hidden="true" />
     <Heading id={id} className="founders-editorial-heading__title" aria-label={copy.full}>
       {level === 1 ? <span className="sr-only">{brandLead[locale]}</span> : null}
-      <span className="founders-editorial-heading__lead" data-founders-heading-part>{copy.lead}</span>
+      <span className="founders-editorial-heading__lead" data-founders-heading-part>{copy.lead}</span>{' '}
       <span className="founders-editorial-heading__emphasis" data-founders-heading-part>{copy.emphasis}</span>
     </Heading>
   </div>

@@ -94,7 +94,7 @@ const slides: HeroSlide[] = [
       height: 1001,
     },
     imagePosition: 'object-[67%_center] sm:object-center',
-    action: { id: 'residential', type: 'route', page: 'service-detail', slug: 'renovation' },
+    action: { id: 'residential', type: 'route', page: 'service-detail', slug: 'residential-fit-out' },
     secondaryAction: { id: 'story', type: 'route', page: 'about' },
   },
   {

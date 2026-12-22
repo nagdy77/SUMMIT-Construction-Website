@@ -25,8 +25,8 @@ const projectFilters: ProjectFilter[] = ['all', 'Heritage Restoration', 'Constru
 const projectServiceSlugs: Record<ProjectCategory, string> = {
   'Heritage Restoration': 'restoration',
   Construction: 'construction',
-  'Residential Fit-Out': 'renovation',
-  'Retail Fit-Out': 'fit-out',
+  'Residential Fit-Out': 'residential-fit-out',
+  'Retail Fit-Out': 'retail-fit-out',
 }
 
 const categoryCards: Array<{ category: ProjectCategory; image: string; srcSet: string }> = [
@@ -56,11 +56,6 @@ function projectWorkingDescription(project: PortfolioProject, locale: 'en' | 'ar
   if (brief && project.summary) return project.summary[locale]
   if (project.description) return project.description[locale]
   if (project.detailsNote) return project.detailsNote[locale]
-  if (project.state === 'awaiting-client-correction') {
-    return locale === 'en'
-      ? 'The supplied project overview is awaiting client correction before publication.'
-      : 'وصف المشروع المقدم بانتظار تصحيح العميل قبل النشر.'
-  }
   return locale === 'en'
     ? 'Replacement project photography is pending.'
     : 'صور المشروع البديلة قيد الاستكمال.'
@@ -122,7 +117,7 @@ export function ProjectsPage() {
     return () => media.revert()
   }, [filter])
   return <PageFrame><section ref={pageRef} className="portfolio-page"><Container>
-    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={copy.pages.projects.intro} />
+    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={`${copy.pages.projects.intro} ${locale === 'en' ? `${publishedProjects.length} selected projects are shown here, out of more than 80 completed.` : `نعرض هنا ${publishedProjects.length} مشروعًا مختارًا من بين أكثر من 80 مشروعًا منجزًا.`}`} />
     <section className="portfolio-category-showcase" aria-labelledby="portfolio-category-heading">
       <div className="portfolio-category-intro"><p className="eyebrow">{locale === 'en' ? 'Explore by discipline' : 'استكشف حسب التخصص'}</p><h2 id="portfolio-category-heading">{locale === 'en' ? 'Four disciplines. One standard of execution.' : 'أربعة تخصصات. معيار واحد للتنفيذ.'}</h2></div>
       <div className="portfolio-category-grid">{categoryCards.map((card, index) => <button key={card.category} type="button" className="portfolio-category-card" aria-pressed={filter === card.category} aria-controls="project-grid" onClick={() => chooseFilter(card.category)}>
@@ -162,7 +157,7 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     project.client ? { label: factLabels.client, value: project.client[locale] } : null,
     project.partner ? { label: factLabels.partner, value: project.partner[locale] } : null,
     project.location?.[locale] ? { label: factLabels.location, value: project.location[locale] } : null,
-    isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy' : 'السفارة البريطانية' } : null,
+    isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy · Phase 3 (Carpentry Workshop): Romanian Embassy' : 'السفارة البريطانية · المرحلة الثالثة (ورشة النجارة): السفارة الرومانية' } : null,
     project.duration ? { label: project.slug === 'modern-business-innovator' ? factLabels.executionDuration : factLabels.duration, value: project.duration[locale] } : null,
     project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' || project.slug === 'modern-business-innovator' ? factLabels.area : factLabels.bua, value: project.bua[locale] } : null,
     project.year ? { label: factLabels.year, value: project.year } : null,
@@ -172,7 +167,6 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     <header className="detail-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{projectStatusLabel(project, locale)}</p><h1>{project.title[locale]}</h1>{project.location ? <p className="detail-location">{project.location[locale]}</p> : null}{!project.detailsNote && description ? <div className="detail-overview"><p className="eyebrow">{overviewLabel}</p><div className="detail-overview-copy">{description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div> : null}</header>
     {isBeit ? <BeitAlRazzazCaseStudy locale={locale} /> : <ProjectGallery project={project} locale={locale} />}
     {project.detailsNote ? <section className="detail-project-note brand-pattern-field brand-pattern-field--metadata" aria-labelledby={`project-details-${project.id}`}><p id={`project-details-${project.id}`} className="eyebrow">{locale === 'en' ? 'Project details' : 'تفاصيل المشروع'}</p><p>{project.detailsNote[locale]}</p></section> : null}
-    {project.state === 'awaiting-client-correction' && project.contentStatus !== 'awaiting-project-details' ? <aside className="project-review-status" role="note"><strong>{locale === 'en' ? 'Source record under review' : 'سجل المصدر قيد المراجعة'}</strong><p>{locale === 'en' ? 'Some supplied project information is awaiting client confirmation. Unverified statements are withheld and this page remains excluded from search indexing.' : 'بعض معلومات المشروع المقدمة بانتظار تأكيد العميل. تم حجب البيانات غير المؤكدة وتظل هذه الصفحة مستبعدة من فهرسة البحث.'}</p></aside> : null}
     {project.historicalBackground && !isBeit ? <section className="detail-story"><p className="eyebrow">{locale === 'en' ? 'Historical background' : 'الخلفية التاريخية'}</p><div>{project.historicalBackground[locale].split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section> : null}
     {facts.length ? <dl className="project-facts">{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl> : null}
     {project.scope?.[locale]?.length ? <section className="detail-scope brand-pattern-field brand-pattern-field--metadata"><p className="eyebrow">{copy.labels.scope}</p><ul>{project.scope[locale].map((item) => <li key={item}>{item}</li>)}</ul></section> : null}

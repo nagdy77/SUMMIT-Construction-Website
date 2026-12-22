@@ -118,6 +118,11 @@ try {
     features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }],
   })
   const waitForIntro = (pathSuffix) => waitFor(`location.pathname.endsWith(${JSON.stringify(pathSuffix)}) && document.querySelector('#root')?.dataset.clientReady === 'true' && Boolean(document.querySelector('[data-skip-intro]'))`, 10000)
+  const staysWithoutIntro = async (pathSuffix) => {
+    const ready = await waitFor(`location.pathname.endsWith(${JSON.stringify(pathSuffix)}) && document.querySelector('#root')?.dataset.clientReady === 'true'`)
+    await delay(400)
+    return ready && evaluate("!document.querySelector('.entrance-intro') && document.documentElement.style.overflow !== 'hidden'")
+  }
   const completeIntro = async () => {
     const appeared = await waitFor("Boolean(document.querySelector('[data-skip-intro]'))", 3000)
     if (appeared) await evaluate("document.querySelector('[data-skip-intro]').click();true")
@@ -133,18 +138,15 @@ try {
   check(await completeIntro(), 'Entry animation can be skipped and restores scrolling')
 
   await client.send('Page.reload', { ignoreCache: true })
-  check(await waitForIntro('/en/about/'), 'Entry animation appears again after refresh')
-  check(await completeIntro(), 'Refreshed entry animation completes cleanly')
+  check(await staysWithoutIntro('/en/about/'), 'Entry animation does not repeat after refresh')
 
   await evaluate("document.querySelector('.site-header a[href$=\"/en/services/\"]')?.click();true")
-  check(await waitForIntro('/en/services/'), 'Entry animation appears after internal page navigation')
-  check(await completeIntro(), 'Page-navigation entry animation completes cleanly')
+  check(await staysWithoutIntro('/en/services/'), 'Entry animation does not repeat on internal navigation')
 
   await evaluate("document.querySelector('.language-switch')?.click();true")
-  check(await waitForIntro('/ar/services/'), 'Entry animation appears after language-route navigation')
-  check(await completeIntro(), 'Language-route entry animation completes cleanly')
+  check(await staysWithoutIntro('/ar/services/'), 'Entry animation does not repeat after a language change')
 
-  check((await evaluate("sessionStorage.getItem('summit-intro-seen')")) === null, 'No session-storage gate suppresses later entrances')
+  check((await evaluate("localStorage.getItem('summit-intro-seen')")) === '1', 'The first visit is remembered in the browser')
 
   await setReducedMotion(true)
   await client.send('Page.reload', { ignoreCache: true })

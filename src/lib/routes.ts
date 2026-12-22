@@ -12,8 +12,10 @@ export function resolveRoute(input: string): RouteInfo {
   if (BASE_PATH && pathname.startsWith(`${BASE_PATH}/`)) pathname = pathname.slice(BASE_PATH.length)
   if (pathname === BASE_PATH || pathname === '/') pathname = '/en/'
   const segments = pathname.split('/').filter(Boolean)
+  if (segments[segments.length - 1] === 'index.html') segments.pop()
   const locale: Locale = segments[0] === 'ar' ? 'ar' : 'en'
   const tail = segments.slice(1)
+  if (segments.length && segments[0] !== 'ar' && segments[0] !== 'en') return { locale, page: 'not-found' }
   if (!tail.length) return { locale, page: 'home' }
   if (tail[0] === 'projects' && tail[1]) return { locale, page: 'project-detail', slug: tail[1] }
   if (tail[0] === 'services' && tail[1]) return { locale, page: 'service-detail', slug: tail[1] }

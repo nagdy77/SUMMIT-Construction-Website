@@ -16,17 +16,17 @@ const expected = {
     alt: 'Black-and-white portrait of SUMMIT founders Ahmed Elesawy on the left and Mohamed Haron on the right',
     translationStatus: '',
     founders: [
-      ['Ahmed Elesawy', 'Summit Company will be one of the most important emerging companies in the field of restoration and contracting because we do what we love, so the results become wonderful.\nOur passion is to build civilization with the spirit of heritage.'],
-      ['Mohamed Haron', 'Power without thinking does not mean anything.\nAt Summit, we care about strength and intelligence\nSo we are growing faster than any other company'],
+      ['Ahmed Elesawy', 'Our passion is to build civilization with the spirit of heritage.'],
+      ['Mohamed Haron', 'Power without thinking means nothing. At SUMMIT, we care about both strength and intelligence.'],
     ],
   },
   ar: {
     heading: 'تعرّف إلى المؤسسين',
     alt: 'صورة بالأبيض والأسود لمؤسسي سوميت، أحمد العيسوي على اليسار ومحمد هارون على اليمين',
-    translationStatus: 'الترجمة العربية للمقولتين قيد اعتماد العميل قبل النشر.',
+    translationStatus: '',
     founders: [
-      ['أحمد العيسوي', 'ستكون شركة سوميت واحدة من أهم الشركات الناشئة في مجال الترميم والمقاولات لأننا نفعل ما نحبه، فتكون النتائج رائعة.\nشغفنا هو أن نبني الحضارة بروح التراث.'],
-      ['محمد هارون', 'القوة من دون تفكير لا تعني شيئًا.\nفي سوميت، نهتم بالقوة والذكاء\nلذلك ننمو أسرع من أي شركة أخرى'],
+      ['أحمد العيسوي', 'شغفنا أن نبني الحضارة بروح التراث.'],
+      ['محمد هارون', 'القوة بلا تفكير لا تعني شيئًا. وفي سوميت نهتم بالقوة والذكاء معًا.'],
     ],
   },
 }

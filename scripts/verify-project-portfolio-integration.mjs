@@ -87,8 +87,9 @@ const browser = spawn(edgePath, [
   `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank',
 ], { stdio: 'ignore', windowsHide: true })
 
+let client
 try {
-  const client = await connect(port)
+  client = await connect(port)
   await Promise.all([client.send('Page.enable'), client.send('Runtime.enable'), client.send('Log.enable')])
   const evaluate = async (expression) => {
     const response = await client.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
@@ -254,7 +255,7 @@ try {
       ? ['01Phase 1 – Northern Side', '02Phase 2 – Western Wing and Qaitbay’s Seat', '03Phase 3 – Carpentry Workshop']
       : ['01المرحلة الأولى – المنطقة الشمالية', '02المرحلة الثانية – الجناح الغربي ومقعد قايتباي', '03المرحلة الثالثة – ورشة النجارة'], `Beit Al-Razzaz ${locale} navigation must expose all three confirmed restoration phases`)
     assert.doesNotMatch(beit.visibleText, /E3-|DSC_|\.jpe?g|\.png|Group\s*\d/i, 'technical media identifiers must stay out of visible content')
-    assert.ok(beit.facts.some(([label, value]) => label === (locale === 'en' ? 'Funding Entity' : 'جهة التمويل') && value === (locale === 'en' ? 'British Embassy' : 'السفارة البريطانية')), `Beit Al-Razzaz ${locale} must retain the confirmed funding fact`)
+    assert.ok(beit.facts.some(([label, value]) => label === (locale === 'en' ? 'Funding Entity' : 'جهة التمويل') && value.includes(locale === 'en' ? 'British Embassy' : 'السفارة البريطانية') && value.includes(locale === 'en' ? 'Phase 3 (Carpentry Workshop): Romanian Embassy' : 'السفارة الرومانية')), `Beit Al-Razzaz ${locale} must state which embassy funded which part`)
     assert.ok(beit.visibleText.includes(locale === 'en' ? 'Romanian Embassy' : 'السفارة الرومانية'), `Carpentry Workshop ${locale} must show the Romanian Embassy funding attribution`)
   }
 
@@ -459,7 +460,9 @@ try {
 
   console.log(`Verified ${Object.keys(genericProjects).length + 5} horizontal carousels, eighteen independent before/after comparisons, all ${Object.keys(projects).length} project galleries and ${expectedPhotoCount} photographs, autoplay/pause/looping, mouse drag, trackpad scroll, touch swipe, RTL controls, two-column mobile comparisons, lightbox controls, reduced motion, no console errors, and 320–1440px layouts in Edge.`)
 } finally {
+  // Close Edge fully first: it keeps the temporary profile locked, and a cleanup error would hide the test result.
+  await Promise.race([client?.send('Browser.close').catch(() => {}), delay(2000)])
   browser.kill()
-  await delay(250)
-  await rm(profile, { recursive: true, force: true })
+  await delay(500)
+  await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }).catch(() => {})
 }

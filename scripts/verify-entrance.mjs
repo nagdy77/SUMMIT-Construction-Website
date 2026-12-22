@@ -191,7 +191,7 @@ async function runScenario({
           const storyImage = story?.querySelector('img[data-story-field]');
           const storyForeground = story?.querySelector('img[data-story-foreground-image]');
           const contactImage = contact?.querySelector('img[data-contact-image]');
-          const mailto = contact?.querySelector('a[href="mailto:Projects@Summit-constructions.com"]');
+          const mailto = contact?.querySelector('a[href="mailto:projects@summit-constructions.com"]');
           const heroImages = performance.getEntriesByType('resource')
             .filter((entry) => entry.name.includes('/assets/projects/featured/real-media/hero-'))
             .map((entry) => ({ name: entry.name.split('/').pop(), startTime: Math.round(entry.startTime), bytes: entry.transferSize }));

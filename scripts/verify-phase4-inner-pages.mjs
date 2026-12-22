@@ -69,8 +69,9 @@ assert.ok(path.resolve(profile).startsWith(path.resolve(os.tmpdir())))
 const port = await freePort()
 const browser = spawn(edgePath, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true })
 
+let client
 try {
-  const client = await connect(port)
+  client = await connect(port)
   await Promise.all([client.send('Page.enable'), client.send('Runtime.enable')])
   const evaluate = async (expression) => {
     const response = await client.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
@@ -91,7 +92,7 @@ try {
     await delay(120)
   }
 
-  const routes = ['about', 'services', 'services/construction', 'services/restoration', 'services/renovation', 'services/fit-out', 'clients', 'contact', 'privacy']
+  const routes = ['about', 'services', 'services/construction', 'services/restoration', 'services/residential-fit-out', 'services/retail-fit-out', 'clients', 'contact', 'privacy']
   for (const width of [390, 1440]) {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: 1, mobile: width === 390 })
     for (const locale of ['en', 'ar']) {
@@ -123,18 +124,18 @@ try {
 
   await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false })
   await navigate(`${base}/en/about/`)
-  assert.deepEqual(await evaluate(`(() => ({ facts: document.querySelectorAll('.company-facts > div').length, principles: document.querySelectorAll('.principles article').length }))()`), { facts: 3, principles: 3 })
+  assert.deepEqual(await evaluate(`(() => ({ facts: document.querySelectorAll('.company-facts > div').length, principles: document.querySelectorAll('.principles article').length }))()`), { facts: 3, principles: 6 })
 
   await navigate(`${base}/en/services/`)
   assert.equal(await evaluate("document.querySelectorAll('.service-index-row').length"), 4)
   const expectedServiceImages = {
     construction: ['/assets/projects/portfolio/new-capital-administrations-district/01-', '/assets/projects/portfolio/oriana-cairo-festival-city/02-'],
     restoration: ['/assets/projects/portfolio/mohamed-ali-palace/01-', '/assets/projects/portfolio/beit-al-razzaz/northern-side/01-'],
-    renovation: ['/assets/projects/portfolio/lakeview-residence/03-', '/assets/projects/portfolio/lakeview-residence/01-'],
-    'fit-out': ['/assets/projects/portfolio/bcbg/01-', '/assets/projects/portfolio/sky-offices/02-'],
+    'residential-fit-out': ['/assets/projects/portfolio/lakeview-residence/03-', '/assets/projects/portfolio/lakeview-residence/01-'],
+    'retail-fit-out': ['/assets/projects/portfolio/bcbg/01-', '/assets/projects/portfolio/sky-offices/02-'],
   }
   const compositions = {}
-  for (const slug of ['construction', 'restoration', 'renovation', 'fit-out']) {
+  for (const slug of ['construction', 'restoration', 'residential-fit-out', 'retail-fit-out']) {
     await navigate(`${base}/en/services/${slug}/`)
     compositions[slug] = await evaluate("document.querySelector('.service-detail').className")
     assert.ok(await evaluate("document.querySelectorAll('.service-detail-body li').length > 0"), `${slug} needs verified scope items`)
@@ -151,20 +152,22 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('.client-logo-groups a').length"), 0)
   await navigate(`${base}/en/contact/`)
   await delay(1600)
-  assert.equal(await evaluate("document.querySelectorAll('form').length"), 0)
+  assert.equal(await evaluate("document.querySelectorAll('.enquiry-form').length"), 1)
   assert.equal(await evaluate("document.querySelector('.whatsapp-primary-action').dataset.whatsappConfigured"), 'true')
   assert.equal(await evaluate("document.querySelector('.whatsapp-primary-action').tagName"), 'A')
   assert.match(await evaluate("document.querySelector('.whatsapp-primary-action').getAttribute('href')"), /^https:\/\/wa\.me\/201009666337\?text=/)
   assert.equal(await evaluate("document.querySelector('.contact-whatsapp-number').textContent.trim()"), '+20 100 966 6337')
-  assert.equal(await evaluate("document.querySelector('.contact-direct').getAttribute('href')"), 'mailto:Projects@Summit-constructions.com')
+  assert.equal(await evaluate("document.querySelector('.contact-direct').getAttribute('href')"), 'mailto:projects@summit-constructions.com')
 
   await client.send('Emulation.setEmulatedMedia', { media: '', features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await navigate(`${base}/en/about/`)
   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-reveal]')).opacity"), '1')
 
-  console.log('Verified 36 responsive EN/AR inner-page renders, four distinct service compositions, eight carousel clients, two static partners, display-only logos, form removal, safe WhatsApp state, image loading, RTL and reduced motion in Edge.')
+  console.log('Verified 36 responsive EN/AR inner-page renders, four distinct service compositions, eight carousel clients, two static partners, display-only logos, enquiry form, safe WhatsApp state, image loading, RTL and reduced motion in Edge.')
 } finally {
+  // Close Edge fully first: it keeps the temporary profile locked, and a cleanup error would hide the test result.
+  await Promise.race([client?.send('Browser.close').catch(() => {}), delay(2000)])
   browser.kill()
-  await delay(250)
-  await rm(profile, { recursive: true, force: true })
+  await delay(500)
+  await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }).catch(() => {})
 }

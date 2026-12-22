@@ -9,8 +9,9 @@ import { useCopy, useHomeCopy, useLocale } from '../content/site'
 import { privacyPolicyContent } from '../content/privacy'
 import { routePath, sitePath } from '../lib/routes'
 import { NotFoundPage } from './NotFoundPage'
-import { COMPANY_EMAIL, WHATSAPP_DISPLAY_NUMBER } from '../config/contact'
+import { COMPANY_ADDRESS, COMPANY_EMAIL, OFFICE_PHONES, PHONE_HREF, WHATSAPP_DISPLAY_NUMBER } from '../config/contact'
 import { WhatsAppAction } from '../components/contact/WhatsAppAction'
+import { EnquiryForm } from '../components/contact/EnquiryForm'
 import { portfolioProjects, type ProjectCategory } from '../data/portfolio'
 import { clientOrganisations, partnerOrganisations } from '../data/organisations'
 import { OrganisationCarousel, OrganisationGrid } from '../components/ui/OrganisationCarousel'
@@ -81,68 +82,65 @@ const images = {
   workmanship: {
     src: '/assets/projects/featured/real-media/about-workmanship-portrait-1122.webp',
     srcSet: '/assets/projects/featured/real-media/about-workmanship-portrait-640.webp 640w, /assets/projects/featured/real-media/about-workmanship-portrait-960.webp 960w, /assets/projects/featured/real-media/about-workmanship-portrait-1122.webp 1122w',
-    alt: { en: 'Craft workmanship documented on a SUMMIT project', ar: 'أعمال حرفية موثقة في أحد مشروعات سوميت' },
+    alt: { en: 'SUMMIT worker fitting insulation in a partition wall on site', ar: 'أحد عمال سوميت أثناء تركيب العزل داخل قاطع في الموقع' },
   },
   contact: {
     src: '/assets/projects/featured/real-media/contact-work-wide-1914.webp',
     srcSet: '/assets/projects/featured/real-media/contact-work-wide-960.webp 960w, /assets/projects/featured/real-media/contact-work-wide-1440.webp 1440w, /assets/projects/featured/real-media/contact-work-wide-1914.webp 1914w',
-    alt: { en: 'SUMMIT project team working on site', ar: 'فريق مشروع سوميت أثناء العمل في الموقع' },
+    alt: { en: 'Stone staircase and masonry walls during SUMMIT restoration works', ar: 'سلم حجري وجدران من الحجر أثناء أعمال ترميم تنفذها سوميت' },
   },
 } satisfies Record<string, EditorialImage>
 
 const serviceVisuals: Record<string, { primary: EditorialImage; secondary: EditorialImage; number: string }> = {
   restoration: { primary: images.restoration, secondary: images.restorationWide, number: '01' },
-  renovation: { primary: images.renovation, secondary: images.renovationWide, number: '02' },
-  'fit-out': { primary: images.fitout, secondary: images.fitoutDetail, number: '03' },
+  'residential-fit-out': { primary: images.renovation, secondary: images.renovationWide, number: '02' },
+  'retail-fit-out': { primary: images.fitout, secondary: images.fitoutDetail, number: '03' },
   construction: { primary: images.construction, secondary: images.constructionWide, number: '04' },
 }
 
 const serviceProjectCategories: Record<string, ProjectCategory> = {
   construction: 'Construction',
   restoration: 'Heritage Restoration',
-  renovation: 'Residential Fit-Out',
-  'fit-out': 'Retail Fit-Out',
+  'residential-fit-out': 'Residential Fit-Out',
+  'retail-fit-out': 'Retail Fit-Out',
 }
 
 const foundersPresentation = {
   en: {
     eyebrow: 'Leadership',
     portraitAlt: 'Black-and-white portrait of SUMMIT founders Ahmed Elesawy on the left and Mohamed Haron on the right',
-    translationStatus: null,
     founders: [
       {
         id: 'ahmed',
         name: 'Ahmed Elesawy',
-        quote: 'Summit Company will be one of the most important emerging companies in the field of restoration and contracting because we do what we love, so the results become wonderful.\nOur passion is to build civilization with the spirit of heritage.',
+        quote: 'Our passion is to build civilization with the spirit of heritage.',
       },
       {
         id: 'mohamed',
         name: 'Mohamed Haron',
-        quote: 'Power without thinking does not mean anything.\nAt Summit, we care about strength and intelligence\nSo we are growing faster than any other company',
+        quote: 'Power without thinking means nothing. At SUMMIT, we care about both strength and intelligence.',
       },
     ],
   },
   ar: {
     eyebrow: 'القيادة',
     portraitAlt: 'صورة بالأبيض والأسود لمؤسسي سوميت، أحمد العيسوي على اليسار ومحمد هارون على اليمين',
-    translationStatus: 'الترجمة العربية للمقولتين قيد اعتماد العميل قبل النشر.',
     founders: [
       {
         id: 'ahmed',
         name: 'أحمد العيسوي',
-        quote: 'ستكون شركة سوميت واحدة من أهم الشركات الناشئة في مجال الترميم والمقاولات لأننا نفعل ما نحبه، فتكون النتائج رائعة.\nشغفنا هو أن نبني الحضارة بروح التراث.',
+        quote: 'شغفنا أن نبني الحضارة بروح التراث.',
       },
       {
         id: 'mohamed',
         name: 'محمد هارون',
-        quote: 'القوة من دون تفكير لا تعني شيئًا.\nفي سوميت، نهتم بالقوة والذكاء\nلذلك ننمو أسرع من أي شركة أخرى',
+        quote: 'القوة بلا تفكير لا تعني شيئًا. وفي سوميت نهتم بالقوة والذكاء معًا.',
       },
     ],
   },
 } satisfies Record<Locale, {
   eyebrow: string
   portraitAlt: string
-  translationStatus: string | null
   founders: Array<{ id: 'ahmed' | 'mohamed'; name: string; quote: string }>
 }>
 
@@ -184,7 +182,6 @@ function useEditorialMotion<T extends HTMLElement>() {
           const eyebrow = foundersStory.querySelector<HTMLElement>('[data-founders-eyebrow]')
           const headingLine = foundersStory.querySelector<HTMLElement>('[data-founders-heading-line]')
           const headingParts = [...foundersStory.querySelectorAll<HTMLElement>('[data-founders-heading-part]')]
-          const translationStatus = foundersStory.querySelector<HTMLElement>('.founders-translation-status')
           const imageFrame = foundersStory.querySelector<HTMLElement>('[data-founders-image]')
           const image = imageFrame?.querySelector<HTMLElement>('img')
           const quotes = [...foundersStory.querySelectorAll<HTMLElement>('[data-founder-quote]')]
@@ -192,7 +189,6 @@ function useEditorialMotion<T extends HTMLElement>() {
           if (eyebrow) timeline.from(eyebrow, { y: 12, autoAlpha: 0, duration: .55, ease: 'power3.out', clearProps: 'opacity,visibility,transform' })
           if (headingLine) timeline.from(headingLine, { scaleX: 0, duration: .7, ease: 'power3.inOut', clearProps: 'transform' }, '-=.25')
           if (headingParts.length) timeline.from(headingParts, { yPercent: 82, autoAlpha: 0, duration: .86, stagger: .11, ease: 'power4.out', clearProps: 'opacity,visibility,transform' }, '-=.36')
-          if (translationStatus) timeline.from(translationStatus, { y: 12, autoAlpha: 0, duration: .55, ease: 'power3.out', clearProps: 'opacity,visibility,transform' }, '-=.38')
           if (imageFrame) timeline.from(imageFrame, { y: 30, autoAlpha: 0, clipPath: 'inset(8% 0 8% 0 round var(--radius-media))', duration: 1.12, ease: 'power3.out', clearProps: 'clip-path,opacity,visibility,transform' }, '-=.18')
           if (image) timeline.from(image, { scale: 1.045, duration: 1.45, ease: 'power3.out', clearProps: 'transform' }, '<')
           if (quotes.length) timeline.from(quotes, { y: 24, autoAlpha: 0, duration: .82, stagger: .16, ease: 'power3.out', clearProps: 'opacity,visibility,transform' }, '-=.42')
@@ -226,12 +222,23 @@ export function AboutPage() {
       { label: 'المهمة', title: 'الإنشاء والترميم بقيمة تدوم.', body: 'تقديم خدمات إنشائية وترميم متميزة للقطاعات السكنية والتجارية والصناعية.' },
       { label: 'القيم', title: 'الخامات. التنفيذ. الاستدامة.', body: 'الاهتمام بالخامات والتنفيذ والاستدامة.' },
     ]
+  // Condensed from "Why choose us" in the company profile; no claims beyond it.
+  const commitments = isEnglish
+    ? [
+      { label: 'Safety', title: 'A secure, compliant site.', body: 'Safety protocols that protect our workforce and your investment, in line with regulatory requirements.' },
+      { label: 'Quality', title: 'Detail, materials and method.', body: 'Close attention to detail, premium materials and best practice, for durable and well-finished results.' },
+      { label: 'Delivery', title: 'On time and within budget.', body: 'Project management focused on meeting the agreed deadline and budget.' },
+    ]
+    : [
+      { label: 'السلامة', title: 'موقع آمن وملتزم بالاشتراطات.', body: 'إجراءات سلامة تحمي فريق العمل واستثمارك، وفق المتطلبات التنظيمية.' },
+      { label: 'الجودة', title: 'التفاصيل والخامات وأسلوب التنفيذ.', body: 'عناية بالتفاصيل وخامات عالية الجودة وأفضل الممارسات، لنتائج متينة ومتقنة.' },
+      { label: 'التسليم', title: 'في الموعد وضمن الميزانية.', body: 'إدارة للمشروع تركز على الالتزام بالموعد والميزانية المتفق عليهما.' },
+    ]
   return <PageFrame><article ref={root} className="inner-page about-editorial"><Container>
     <section className="founders-story" aria-labelledby="founders-heading" data-founders-story>
       <header className="founders-heading">
         <p className="eyebrow" data-founders-eyebrow>{founders.eyebrow}</p>
         <FoundersHeading locale={locale} id="founders-heading" level={1} />
-        {founders.translationStatus ? <p className="founders-translation-status" role="note">{founders.translationStatus}</p> : null}
       </header>
       <div className="founders-stage">
         <figure className="founders-image" data-founders-image>
@@ -264,11 +271,14 @@ export function AboutPage() {
     </header>
     <dl className="company-facts" data-reveal>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     <section className="editorial-photo-strip" aria-label={isEnglish ? 'SUMMIT project workmanship' : 'أعمال من مشروعات سوميت'}>
-      <figure className="editorial-photo-strip__portrait" data-image-reveal><EditorialImageView image={images.workmanship} sizes="(max-width: 760px) 72vw, 34vw" /><figcaption><span>01</span>{isEnglish ? 'Workmanship / authentic project record' : 'الحرفية / توثيق أصلي للمشروع'}</figcaption></figure>
-      <figure className="editorial-photo-strip__wide" data-image-reveal><div data-parallax><EditorialImageView image={images.restorationWide} sizes="(max-width: 760px) 100vw, 58vw" /></div><figcaption><span>02</span>{isEnglish ? 'Heritage fabric / authentic project record' : 'النسيج التراثي / توثيق أصلي للمشروع'}</figcaption></figure>
+      <figure className="editorial-photo-strip__portrait" data-image-reveal><EditorialImageView image={images.workmanship} sizes="(max-width: 760px) 72vw, 34vw" /><figcaption><span>01</span>{isEnglish ? 'Insulation being fitted in a partition wall' : 'تركيب العزل داخل أحد القواطع'}</figcaption></figure>
+      <figure className="editorial-photo-strip__wide" data-image-reveal><div data-parallax><EditorialImageView image={images.restorationWide} sizes="(max-width: 760px) 100vw, 58vw" /></div><figcaption><span>02</span>{isEnglish ? 'Restored courtyard at Beit Al-Razzaz, Cairo' : 'الفناء المرمم في بيت الرزاز بالقاهرة'}</figcaption></figure>
     </section>
     <section className="principles" aria-label={isEnglish ? 'Vision, mission and values' : 'الرؤية والمهمة والقيم'}>
       {principles.map((item, index) => <article key={item.label} data-reveal><span>0{index + 1}</span><p className="eyebrow">{item.label}</p><h2>{item.title}</h2><p>{item.body}</p></article>)}
+    </section>
+    <section className="principles principles--commitments" aria-label={isEnglish ? 'Safety and quality' : 'السلامة والجودة'}>
+      {commitments.map((item, index) => <article key={item.label} data-reveal><span>0{index + 1}</span><p className="eyebrow">{item.label}</p><h2>{item.title}</h2><p>{item.body}</p></article>)}
     </section>
     <InnerCta title={isEnglish ? 'See the work behind the story.' : 'شاهد الأعمال وراء الحكاية.'} href={routePath(locale, 'projects')} label={copy.nav.projects} />
   </Container></article></PageFrame>
@@ -285,8 +295,8 @@ export function ServicesPage() {
       <div className="formal-disciplines-heading" data-reveal><p className="eyebrow">{locale === 'en' ? 'Main services' : 'الخدمات الرئيسية'}</p><h2 id="formal-disciplines-title">{locale === 'en' ? 'Four connected disciplines' : 'أربعة تخصصات مترابطة'}</h2></div>
       <div className="formal-disciplines-grid">{home.services.cards.map((discipline, index) => <article key={discipline.name} data-reveal><span>0{index + 1}</span><h3>{discipline.name}</h3><p>{discipline.description}</p></article>)}</div>
     </section>
-    <figure className="editorial-panorama" data-image-reveal><div data-parallax><EditorialImageView image={images.constructionWide} sizes="100vw" /></div><figcaption><span>01 / 04</span>{locale === 'en' ? 'Construction in progress / authentic SUMMIT photography' : 'أعمال إنشاء قيد التنفيذ / تصوير أصلي لسوميت'}</figcaption></figure>
-    <div className="service-landing-label" data-reveal><p className="eyebrow">{locale === 'en' ? 'Dedicated service pages' : 'صفحات الخدمات المخصصة'}</p><p>{locale === 'en' ? 'Four focused landing pages aligned with the agreed website scope.' : 'أربع صفحات متخصصة متوافقة مع نطاق الموقع المتفق عليه.'}</p></div>
+    <figure className="editorial-panorama" data-image-reveal><div data-parallax><EditorialImageView image={images.constructionWide} sizes="100vw" /></div><figcaption><span>01 / 04</span>{locale === 'en' ? 'Oriana Villas, Cairo Festival City: external finishing for 12 villas' : 'فلل أوريانا، كايرو فيستيفال سيتي: التشطيبات الخارجية لعدد 12 فيلا'}</figcaption></figure>
+    <div className="service-landing-label" data-reveal><p className="eyebrow">{locale === 'en' ? 'Our services in detail' : 'خدماتنا بالتفصيل'}</p><p>{locale === 'en' ? 'See the scope of each service and the projects we have delivered.' : 'تعرّف على نطاق كل خدمة والمشروعات التي نفذناها.'}</p></div>
     <div className="services-index-list">{copy.serviceDetails.map((service) => {
       const visual = serviceVisuals[service.slug]
       return <a className={`service-index-row service-index-row--${service.slug}`} key={service.slug} href={routePath(locale, 'service-detail', service.slug)} data-reveal>
@@ -309,7 +319,7 @@ export function ServiceDetailPage({ slug }: { slug?: string }) {
   if (!service || !slug) return <NotFoundPage />
   const visual = serviceVisuals[slug]
   const next = copy.serviceDetails[(index + 1) % copy.serviceDetails.length]
-  const composition = slug === 'restoration' ? 'wide' : slug === 'renovation' ? 'offset' : slug === 'fit-out' ? 'mosaic' : 'split'
+  const composition = slug === 'restoration' ? 'wide' : slug === 'residential-fit-out' ? 'offset' : slug === 'retail-fit-out' ? 'mosaic' : 'split'
   const relatedProjects = portfolioProjects
     .filter((project) => project.state === 'published' && project.category === serviceProjectCategories[slug] && (locale === 'en' || project.hasApprovedArabic))
     .slice(0, 3)
@@ -344,13 +354,11 @@ export function ClientsPage() {
 
   return <PageFrame><section ref={root} className="inner-page clients-editorial"><Container>
     <header className="clients-heading brand-pattern-field brand-pattern-field--intro"><p className="eyebrow">{copy.pages.clients.eyebrow}</p><h1>{copy.pages.clients.title}</h1><p>{copy.pages.clients.body}</p></header>
-    <p className="profile-source-note" data-reveal>{locale === 'en' ? 'Confirmed organisations, presented with the latest logo files supplied by SUMMIT.' : 'الجهات المؤكدة معروضة باستخدام أحدث ملفات الشعارات المقدمة من سوميت.'}</p>
     <div className="client-logo-groups">
       <section className="client-logo-group" aria-labelledby="clients-category-heading" data-reveal>
         <header className="client-logo-group-heading">
-          <p className="eyebrow">{locale === 'en' ? 'Confirmed classification' : 'التصنيف المؤكد'}</p>
           <h2 id="clients-category-heading">{locale === 'en' ? 'Clients' : 'العملاء'}</h2>
-          <p>{locale === 'en' ? 'Confirmed client organisations.' : 'الجهات المصنفة كعملاء.'}</p>
+          <p>{locale === 'en' ? 'Organisations that have appointed SUMMIT to carry out their works.' : 'جهات أسندت إلى سوميت تنفيذ أعمالها.'}</p>
         </header>
         <OrganisationCarousel
           organisations={clientOrganisations}
@@ -361,9 +369,8 @@ export function ClientsPage() {
       </section>
       <section className="client-logo-group" aria-labelledby="partners-category-heading" data-reveal>
         <header className="client-logo-group-heading">
-          <p className="eyebrow">{locale === 'en' ? 'Confirmed classification' : 'التصنيف المؤكد'}</p>
           <h2 id="partners-category-heading">{locale === 'en' ? 'Partners' : 'الشركاء'}</h2>
-          <p>{locale === 'en' ? 'Confirmed partner organisations.' : 'الجهات المصنفة كشركاء.'}</p>
+          <p>{locale === 'en' ? 'Companies that work alongside SUMMIT to deliver projects.' : 'شركات تعمل إلى جانب سوميت في تنفيذ المشروعات.'}</p>
         </header>
         <div className="partner-showcase">
           <SpecialPartnerFeature locale={locale} placement="page" />
@@ -387,14 +394,23 @@ export function ContactPage() {
         <h2>{locale === 'en' ? 'Start with WhatsApp.' : 'ابدأ عبر واتساب.'}</h2>
         <p>{locale === 'en' ? 'A direct line to the SUMMIT team for project requirements and quotation requests.' : 'تواصل مباشر مع فريق سوميت لمناقشة متطلبات المشروع وطلبات عروض الأسعار.'}</p>
         <WhatsAppAction intent="general" showStatus className="whatsapp-primary-action">{locale === 'en' ? 'Contact Us on WhatsApp' : 'تواصل معنا عبر واتساب'}</WhatsAppAction>
-        <span className="contact-whatsapp-number" dir="ltr">{WHATSAPP_DISPLAY_NUMBER}</span>
+        <a className="contact-whatsapp-number" dir="ltr" href={PHONE_HREF}>{WHATSAPP_DISPLAY_NUMBER}</a>
+        <div className="contact-email-option">
+          <span>{locale === 'en' ? 'Phone' : 'الهاتف'}</span>
+          <p className="contact-phones">{OFFICE_PHONES.map((phone) => <a key={phone.href} dir="ltr" href={phone.href}>{phone.display}</a>)}</p>
+        </div>
         <div className="contact-email-option">
           <span>{locale === 'en' ? 'Email' : 'البريد الإلكتروني'}</span>
           <a data-magnetic className="contact-direct" href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL} <span aria-hidden="true">↗</span></a>
         </div>
+        <div className="contact-email-option">
+          <span>{locale === 'en' ? 'Office' : 'المكتب'}</span>
+          <address className="contact-address" dir="ltr">{COMPANY_ADDRESS}</address>
+        </div>
       </section>
     </div>
-    <figure className="contact-photo-band" data-image-reveal><div data-parallax><EditorialImageView image={images.contact} sizes="100vw" /></div><figcaption><span>SUMMIT / 01</span>{locale === 'en' ? 'From the client-supplied project archive' : 'من أرشيف المشروعات المقدم من العميل'}</figcaption></figure>
+    <EnquiryForm />
+    <figure className="contact-photo-band" data-image-reveal><div data-parallax><EditorialImageView image={images.contact} sizes="100vw" /></div><figcaption><span>SUMMIT / 01</span>{locale === 'en' ? 'Stone staircase and masonry during restoration works' : 'سلم حجري وجدران حجرية أثناء أعمال الترميم'}</figcaption></figure>
   </Container></section></PageFrame>
 }
 
@@ -414,7 +430,6 @@ export function PrivacyPage() {
             <div className="privacy-header-copy" data-reveal>
               <p>{policy.introduction}</p>
               <dl className="privacy-meta">
-                <div><dt>{policy.statusLabel}</dt><dd>{policy.status}</dd></div>
                 <div><dt>{policy.updatedLabel}</dt><dd>{policy.updated}</dd></div>
               </dl>
             </div>
@@ -448,7 +463,6 @@ export function PrivacyPage() {
                   </div>
                 </section>
               ))}
-              <aside className="privacy-review-note" role="note" data-reveal><p>{policy.reviewNotice}</p></aside>
             </article>
           </div>
         </Container>

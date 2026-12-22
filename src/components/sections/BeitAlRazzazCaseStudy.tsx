@@ -204,14 +204,14 @@ export function BeitAlRazzazCaseStudy({ locale }: { locale: Locale }) {
     </nav>
 
     <section id="beit-phase-1" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-1-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الأولى' : 'Phase 1'}</p><h2 id="beit-phase-1-heading">{isArabic ? 'المرحلة الأولى – المنطقة الشمالية' : 'Phase 1 – Northern Side'}</h2><p>{isArabic ? 'مقارنات موثقة وصور المنطقة الشمالية.' : 'Verified comparisons and photographs from the Northern Side.'}</p></header>
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الأولى' : 'Phase 1'}</p><h2 id="beit-phase-1-heading">{isArabic ? 'المرحلة الأولى – المنطقة الشمالية' : 'Phase 1 – Northern Side'}</h2><p>{isArabic ? 'مقارنات قبل الترميم وبعده وصور من المنطقة الشمالية.' : 'Before-and-after comparisons and photographs from the Northern Side.'}</p></header>
       <div className="beit-pair-grid">{northernComparisons.map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <h3 className="beit-subsection-heading">{isArabic ? 'صور المنطقة الشمالية' : 'Northern Side gallery'}</h3>
       <PhotoGallery images={northernGallery} locale={locale} label={isArabic ? 'معرض صور المنطقة الشمالية' : 'Northern Side gallery'} />
     </section>
 
     <section id="beit-phase-2" className="beit-gallery-section beit-phase-section" aria-labelledby="beit-phase-2-heading">
-      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثانية' : 'Phase 2'}</p><h2 id="beit-phase-2-heading">{isArabic ? 'المرحلة الثانية – الجناح الغربي ومقعد قايتباي' : 'Phase 2 – Western Wing and Qaitbay’s Seat'}</h2><p>{isArabic ? 'مقارنات موثقة وصور الجناح الغربي ومقعد قايتباي.' : 'Verified comparisons and photographs from the Western Wing and Qaitbay’s Seat.'}</p></header>
+      <header className="beit-section-heading"><p className="eyebrow">{isArabic ? 'المرحلة الثانية' : 'Phase 2'}</p><h2 id="beit-phase-2-heading">{isArabic ? 'المرحلة الثانية – الجناح الغربي ومقعد قايتباي' : 'Phase 2 – Western Wing and Qaitbay’s Seat'}</h2><p>{isArabic ? 'مقارنات قبل الترميم وبعده وصور من الجناح الغربي ومقعد قايتباي.' : 'Before-and-after comparisons and photographs from the Western Wing and Qaitbay’s Seat.'}</p></header>
       <div className="beit-pair-grid">{[...phaseTwoComparisons, ...westernComparisons].map((item) => <article className="beit-photo-pair" key={item.id}><Comparison item={item} locale={locale} /></article>)}</div>
       <h3 className="beit-subsection-heading">{isArabic ? 'صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'}</h3>
       <PhotoGallery images={phaseTwoGallery} locale={locale} label={isArabic ? 'معرض صور الجناح الغربي والفناء والسطح' : 'Western Wing, courtyard and rooftop gallery'} />

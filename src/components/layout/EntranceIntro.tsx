@@ -6,6 +6,7 @@ const ESSENTIAL_ASSET_WAIT_MS = 1200
 const MINIMUM_INTRO_MS = 1050
 
 type EntranceIntroProps = {
+  locale: 'en' | 'ar'
   onRevealHero: () => void
   onComplete: () => void
 }
@@ -37,7 +38,7 @@ function waitForImage(image: HTMLImageElement | null, timeoutMs: number): Promis
   })
 }
 
-export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) {
+export function EntranceIntro({ locale, onRevealHero, onComplete }: EntranceIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const logoRef = useRef<HTMLImageElement>(null)
   const revealedRef = useRef(false)
@@ -183,7 +184,7 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
 
         <span data-intro-horizon className="mt-5 h-px w-28 bg-summit-gold/80 sm:w-36" aria-hidden="true" />
         <p data-intro-label className="mt-5 text-center font-body text-[0.56rem] font-semibold uppercase tracking-[0.3em] text-summit-stone sm:text-[0.625rem]">
-          Construction · Restoration · Renovation
+          {locale === 'en' ? 'Construction · Restoration · Fit-out' : 'إنشاءات · ترميم · تشطيبات'}
         </p>
       </div>
 
@@ -192,7 +193,7 @@ export function EntranceIntro({ onRevealHero, onComplete }: EntranceIntroProps) 
         type="button"
         className="absolute bottom-6 right-5 min-h-11 border-b border-white/35 px-2 py-2 font-body text-[0.625rem] font-bold uppercase tracking-[0.16em] text-summit-ivory transition-colors hover:border-summit-gold hover:text-summit-gold sm:bottom-8 sm:right-8"
       >
-        Skip intro
+        {locale === 'en' ? 'Skip intro' : 'تخطي المقدمة'}
       </button>
     </div>
   )

@@ -10,12 +10,9 @@ type PrivacyPolicyContent = {
   eyebrow: string
   title: string
   introduction: string
-  statusLabel: string
-  status: string
   updatedLabel: string
   updated: string
   contentsLabel: string
-  reviewNotice: string
   emailPrompt: string
   sections: PrivacyPolicySection[]
 }
@@ -25,21 +22,18 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
     eyebrow: 'Privacy at SUMMIT',
     title: 'Privacy Policy',
     introduction: 'This policy explains how the SUMMIT Construction website handles information when you browse the site or contact us.',
-    statusLabel: 'Policy status',
-    status: 'Draft for client and legal review',
     updatedLabel: 'Last updated',
-    updated: 'To be added after approval',
+    updated: '22 December 2026',
     contentsLabel: 'Contents',
-    reviewNotice: 'This draft should be reviewed and approved by the client and legal adviser before publication as final legal content.',
     emailPrompt: 'Privacy questions and requests may be sent to:',
     sections: [
       {
         id: 'information-we-collect',
         title: 'Information We Collect',
         paragraphs: [
-          'The website does not contain an enquiry form and does not collect contact details through website input fields. If you contact SUMMIT through WhatsApp or email, the relevant service and SUMMIT receive the information you choose to include in that message.',
+          'The enquiry form on the contact page only prepares a message in your own email application or in WhatsApp. The website does not send, store or receive what you type in it. If you contact SUMMIT through WhatsApp or email, the relevant service and SUMMIT receive the information you choose to include in that message.',
           'Selecting a WhatsApp contact action prepares a message on the WhatsApp service. The website does not send that message or receive its contents.',
-          'The website stores your selected dark or light appearance in local browser storage. Hosting and service providers may also process standard connection information, such as IP address, browser type, device information, and access time, as part of delivering their services.',
+          'The website stores your selected dark or light appearance, and whether you have already seen the opening animation, in local browser storage. Hosting and service providers may also process standard connection information, such as IP address, browser type, device information, and access time, as part of delivering their services.',
         ],
       },
       {
@@ -79,7 +73,7 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
         id: 'data-retention-and-security',
         title: 'Data Retention and Security',
         paragraphs: [
-          'The public website does not maintain its own enquiry database. Enquiry messages may be retained within WhatsApp or email services according to the relevant business purpose, applicable legal obligations, and provider practices. No fixed retention period is stated in this draft.',
+          'The public website does not maintain its own enquiry database. Enquiry messages may be retained within WhatsApp or email services according to the relevant business purpose, applicable legal obligations, and provider practices. This policy does not set a fixed retention period.',
           'The website limits the information requested and is intended to be served over HTTPS. No method of online transmission or storage can be guaranteed to be completely secure.',
         ],
       },
@@ -104,21 +98,18 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
     eyebrow: 'الخصوصية لدى سوميت',
     title: 'سياسة الخصوصية',
     introduction: 'توضح هذه السياسة كيفية تعامل موقع سوميت للإنشاءات مع المعلومات عند تصفح الموقع أو التواصل معنا.',
-    statusLabel: 'حالة السياسة',
-    status: 'مسودة لمراجعة العميل والمستشار القانوني',
     updatedLabel: 'آخر تحديث',
-    updated: 'يُضاف بعد الاعتماد',
+    updated: '22 ديسمبر 2026',
     contentsLabel: 'المحتويات',
-    reviewNotice: 'يجب مراجعة هذه المسودة واعتمادها من العميل والمستشار القانوني قبل نشرها باعتبارها محتوى قانونيًا نهائيًا.',
     emailPrompt: 'يمكن إرسال أسئلة وطلبات الخصوصية إلى:',
     sections: [
       {
         id: 'information-we-collect',
         title: 'المعلومات التي نجمعها',
         paragraphs: [
-          'لا يتضمن الموقع نموذج استفسار ولا يجمع بيانات التواصل عبر حقول إدخال. وإذا تواصلت مع سوميت عبر واتساب أو البريد الإلكتروني، فإن الخدمة المعنية وسوميت تتلقيان المعلومات التي تختار إدراجها في رسالتك.',
+          'يقتصر نموذج الاستفسار في صفحة التواصل على تجهيز رسالة في تطبيق البريد الإلكتروني لديك أو في واتساب. ولا يرسل الموقع ما تكتبه فيه ولا يحفظه ولا يتلقاه. وإذا تواصلت مع سوميت عبر واتساب أو البريد الإلكتروني، فإن الخدمة المعنية وسوميت تتلقيان المعلومات التي تختار إدراجها في رسالتك.',
           'عند اختيار التواصل عبر واتساب، يُجهّز الموقع رسالة داخل خدمة واتساب. ولا يرسل الموقع هذه الرسالة ولا يتلقى محتواها.',
-          'يحفظ الموقع اختيارك للمظهر الداكن أو الفاتح في مساحة التخزين المحلية للمتصفح. وقد يعالج مزودو الاستضافة والخدمات معلومات اتصال تقنية معتادة، مثل عنوان بروتوكول الإنترنت ونوع المتصفح ومعلومات الجهاز ووقت الوصول، كجزء من تقديم خدماتهم.',
+          'يحفظ الموقع اختيارك للمظهر الداكن أو الفاتح، وما إذا كنت قد شاهدت المقدمة المتحركة، في مساحة التخزين المحلية للمتصفح. وقد يعالج مزودو الاستضافة والخدمات معلومات اتصال تقنية معتادة، مثل عنوان بروتوكول الإنترنت ونوع المتصفح ومعلومات الجهاز ووقت الوصول، كجزء من تقديم خدماتهم.',
         ],
       },
       {
@@ -158,7 +149,7 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
         id: 'data-retention-and-security',
         title: 'الاحتفاظ بالبيانات وأمنها',
         paragraphs: [
-          'لا يحتفظ الموقع العام بقاعدة بيانات مستقلة للاستفسارات. وقد تُحفظ رسائل الاستفسار لدى واتساب أو خدمات البريد الإلكتروني وفق غرض العمل ذي الصلة والالتزامات القانونية المطبقة وممارسات المزود. ولا تحدد هذه المسودة مدة احتفاظ ثابتة.',
+          'لا يحتفظ الموقع العام بقاعدة بيانات مستقلة للاستفسارات. وقد تُحفظ رسائل الاستفسار لدى واتساب أو خدمات البريد الإلكتروني وفق غرض العمل ذي الصلة والالتزامات القانونية المطبقة وممارسات المزود. ولا تحدد هذه السياسة مدة احتفاظ ثابتة.',
           'يحد الموقع من المعلومات المطلوبة، ومن المقرر تقديمه عبر اتصال HTTPS. ومع ذلك، لا يمكن ضمان الأمان الكامل لأي وسيلة نقل أو تخزين عبر الإنترنت.',
         ],
       },

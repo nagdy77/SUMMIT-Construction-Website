@@ -52,7 +52,6 @@ export function CompanyStatistics() {
     ref={sectionRef}
     className="company-statistics"
     aria-labelledby="company-statistics-heading"
-    data-provisional-statistics
   >
     <Container>
       <header className="company-statistics__heading">
@@ -72,6 +71,7 @@ export function CompanyStatistics() {
             {statistic.unit[locale] ? <small>{statistic.unit[locale]}</small> : null}
           </p>
           <p className="company-statistic__label">{statistic.label[locale]}</p>
+          {statistic.note ? <p className="company-statistic__note">{statistic.note[locale]}</p> : null}
           <span className="sr-only">{numberFormatter.format(statistic.value)}{statistic.suffix} {statistic.unit[locale]} — {statistic.label[locale]}</span>
         </article>)}
       </div>

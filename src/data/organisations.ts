@@ -44,7 +44,7 @@ export const clientOrganisations: readonly ProfileOrganisation[] = [
     category: 'client',
   },
   { name: 'Hampikian', logo: '/assets/clients/hampikian.webp', mark: 'compact', category: 'client' },
-  { name: 'Megawera', logo: '/assets/clients/Megawera.webp', mark: 'square', category: 'client' },
+  { name: 'Megawra – Built Environment Collective', logo: '/assets/clients/megawra.webp', mark: 'square', category: 'client' },
   { name: 'ROWAD Modern Engineering', logo: '/assets/clients/rowad-640.webp', srcSet: '/assets/clients/rowad-320.webp 320w, /assets/clients/rowad-640.webp 640w', sizes: '(max-width: 767px) 176px, 240px', width: 640, height: 221, mark: 'wide', category: 'client' },
   { name: 'CSCEC', logo: '/assets/clients/CSCEC.webp', mark: 'square', category: 'client' },
   { name: 'Egyptian Heritage Rescue Foundation', logo: '/assets/clients/egyptian-heritage-rescue-foundation.webp', mark: 'square', category: 'client' },

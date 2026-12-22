@@ -7,7 +7,8 @@ import path from 'node:path'
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const base = (process.argv[2] ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const outputDirectory = path.resolve('references', 'qa', 'phase-6')
-const widths = [320, 375, 390, 430, 768, 1440]
+// SUMMIT_WIDTHS=320,375 checks only those widths, so the widths can be split over parallel runs.
+const widths = process.env.SUMMIT_WIDTHS?.split(',').map(Number) ?? [320, 375, 390, 430, 768, 1440]
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const results = {
   startedAt: new Date().toISOString(),
@@ -31,7 +32,8 @@ async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const fullPath = path.join(directory, entry.name)
     if (entry.isDirectory()) files.push(...await walk(fullPath))
-    else if (entry.name === 'index.html') files.push(fullPath)
+    // Old addresses are small redirect pages, not pages of the site.
+    else if (entry.name === 'index.html' && !(await readFile(fullPath, 'utf8')).includes('http-equiv="refresh"')) files.push(fullPath)
   }
   return files
 }
@@ -120,7 +122,7 @@ const routeFiles = [
 const routes = routeFiles
   .map((file) => `/${path.relative(path.resolve('dist'), path.dirname(file)).split(path.sep).join('/')}/`)
   .sort()
-check(routes.length === 64, 'The production build contains all 64 localized route files', routes.length)
+check(routes.length === 62, 'The production build contains all 62 localized route files', routes.length)
 
 for (const route of routes) {
   const response = await fetch(`${base}${route}`)
@@ -285,8 +287,9 @@ try {
     await evaluate("localStorage.setItem('summit-theme','dark');document.documentElement.dataset.theme='dark';true")
     await evaluate("document.querySelector('.site-header button[aria-label^=\"Switch to\"]')?.click();true")
     check(await waitFor("document.documentElement.dataset.theme === 'light'"), `Theme switches to light at ${width}px`)
+    await evaluate('window.beforeReload = true')
     await client.send('Page.reload', { ignoreCache: true })
-    check(await waitFor("document.querySelector('#root')?.dataset.clientReady === 'true' && document.documentElement.dataset.theme === 'light'"), `Light theme persists after refresh at ${width}px`)
+    check(await waitFor("!window.beforeReload && document.querySelector('#root')?.dataset.clientReady === 'true' && document.documentElement.dataset.theme === 'light'"), `Light theme persists after refresh at ${width}px`)
     await evaluate("document.querySelector('.site-header button[aria-label^=\"Switch to\"]')?.click();true")
     check(await waitFor("document.documentElement.dataset.theme === 'dark'"), `Theme switches back to dark at ${width}px`)
     const headerAtTop = await evaluate("(() => { const node=document.querySelector('.site-header'); scrollTo(0,0); return { top:node.getBoundingClientRect().top, height:node.getBoundingClientRect().height }; })()")
@@ -352,12 +355,12 @@ try {
 
   await navigate('/en/contact/')
   await delay(1600)
-  check((await evaluate("document.querySelectorAll('form').length")) === 0, 'Contact page contains no inquiry form')
+  check((await evaluate("document.querySelectorAll('.enquiry-form').length")) === 1, 'Contact page contains the enquiry form')
   check((await evaluate("document.querySelector('.whatsapp-primary-action').dataset.whatsappConfigured")) === 'true', 'Final build reports the configured WhatsApp state truthfully')
   check((await evaluate("document.querySelector('.whatsapp-primary-action').tagName")) === 'A', 'Configured WhatsApp action is a working link')
   check((await evaluate("document.querySelector('.whatsapp-primary-action').getAttribute('href')"))?.startsWith('https://wa.me/201009666337?text='), 'Configured WhatsApp action uses the official business number')
   check((await evaluate("document.querySelector('.contact-whatsapp-number').textContent.trim()")) === '+20 100 966 6337', 'Contact page displays the readable international number')
-  check((await evaluate("document.querySelector('.contact-direct').getAttribute('href')")) === 'mailto:Projects@Summit-constructions.com', 'Secondary email uses the verified destination')
+  check((await evaluate("document.querySelector('.contact-direct').getAttribute('href')")) === 'mailto:projects@summit-constructions.com', 'Secondary email uses the verified destination')
 
   await setReducedMotion(true)
   await navigate('/ar/about/')
@@ -411,7 +414,7 @@ try {
     routeViewportChecks: results.routeChecks.length,
     runtimeErrors: results.errors.length,
   }
-  await writeFile(path.join(outputDirectory, 'browser-results.json'), `${JSON.stringify(results, null, 2)}\n`, 'utf8')
+  await writeFile(path.join(outputDirectory, `browser-results${process.env.SUMMIT_WIDTHS ? `-${widths.join('-')}` : ''}.json`), `${JSON.stringify(results, null, 2)}\n`, 'utf8')
   if (client) {
     try { await client.send('Browser.close') } catch { /* The browser may already be closed. */ }
   }

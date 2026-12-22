@@ -11,7 +11,6 @@ type StructureCopy = {
   leadership: string
   founders: Array<{ name: string; role: string }>
   departments: Department[]
-  shared: { heading: string; status: string; note: string; services: string[] }
 }
 
 // Official company hierarchy. Roles within a department are listed without
@@ -35,12 +34,6 @@ const structure: Record<Locale, StructureCopy> = {
         roles: [{ title: 'Project Manager' }, { title: 'Technical Office Engineer' }, { title: 'Site Supervisor' }, { title: 'Restoration Craftsmen' }],
       },
     ],
-    shared: {
-      heading: 'Shared Services',
-      status: 'Proposed',
-      note: 'Proposed to support both departments',
-      services: ['Contracts & Quantity Surveying', 'Procurement & Warehouses', 'Accounting & Finance', 'HSE & Quality'],
-    },
   },
   ar: {
     eyebrow: 'كيف ننظّم أعمالنا',
@@ -60,12 +53,6 @@ const structure: Record<Locale, StructureCopy> = {
         roles: [{ title: 'مدير المشروع' }, { title: 'مهندس المكتب الفني' }, { title: 'مشرف الموقع' }, { title: 'حرفيو الترميم' }],
       },
     ],
-    shared: {
-      heading: 'الخدمات المشتركة',
-      status: 'مقترحة',
-      note: 'خدمات مقترحة لدعم الإدارتين',
-      services: ['العقود وحصر الكميات', 'المشتريات والمخازن', 'الحسابات والشؤون المالية', 'السلامة والصحة المهنية والبيئة والجودة'],
-    },
   },
 }
 
@@ -104,7 +91,7 @@ export function OrganisationStructure({ locale }: { locale: Locale }) {
         <h3 className="org-leadership__label">{copy.leadership}</h3>
         <ul className="org-founders">
           {copy.founders.map((founder) => <li key={founder.name}>
-            <strong>{founder.name}</strong>
+            <strong>{founder.name}</strong>{' '}
             <span>{founder.role}</span>
           </li>)}
         </ul>
@@ -122,17 +109,6 @@ export function OrganisationStructure({ locale }: { locale: Locale }) {
             </li>)}
           </ul>
         </div>)}
-      </div>
-
-      <span className="org-link org-link--support" aria-hidden="true" data-org-reveal />
-
-      <div className="org-shared" data-org-reveal>
-        <div className="org-shared__title">
-          <h3>{copy.shared.heading}</h3>
-          <span>{copy.shared.status}</span>
-        </div>
-        <p>{copy.shared.note}</p>
-        <ul>{copy.shared.services.map((service) => <li key={service}>{service}</li>)}</ul>
       </div>
     </div>
   </section>

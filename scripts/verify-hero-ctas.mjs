@@ -102,8 +102,8 @@ try {
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
     await client.send('Page.navigate', { url: `${base}/${locale}/` })
     await waitFor("document.readyState === 'complete' && document.querySelector('#root')?.dataset.clientReady === 'true'")
-    await waitFor("Boolean(document.querySelector('[data-skip-intro]'))")
-    await evaluate("document.querySelector('[data-skip-intro]').click(); true")
+    // The intro plays only on a browser's first visit.
+    await evaluate("document.querySelector('[data-skip-intro]')?.click(); true")
     await waitFor("!document.querySelector('[data-skip-intro]')")
     await evaluate('document.fonts.ready', true)
     await waitFor("document.querySelector('#top')?.dataset.transitionState === 'idle' && document.querySelector('#summit-first-hero-image')?.dataset.ready === 'true'")
@@ -120,13 +120,13 @@ try {
     en: [
       { id: 'story', label: 'Discover Our Story', path: '/en/about/', secondaryLabel: 'Explore Our Projects', secondaryPath: '/en/projects/' },
       { id: 'projects', label: 'Explore Our Projects', path: '/en/projects/', secondaryLabel: 'Discover Our Story', secondaryPath: '/en/about/' },
-      { id: 'residential', label: 'Explore Residential Fit-Out', path: '/en/services/renovation/', secondaryLabel: 'Discover Our Story', secondaryPath: '/en/about/' },
+      { id: 'residential', label: 'Explore Residential Fit-Out', path: '/en/services/residential-fit-out/', secondaryLabel: 'Discover Our Story', secondaryPath: '/en/about/' },
       { id: 'quote', label: 'Request a Quote', message: 'Hello SUMMIT Construction, I would like to request a quotation for my project.', secondaryLabel: 'Discover Our Story', secondaryPath: '/en/about/' },
     ],
     ar: [
       { id: 'story', label: 'اكتشف قصتنا', path: '/ar/about/', secondaryLabel: 'استكشف مشاريعنا', secondaryPath: '/ar/projects/' },
       { id: 'projects', label: 'استكشف مشاريعنا', path: '/ar/projects/', secondaryLabel: 'اكتشف قصتنا', secondaryPath: '/ar/about/' },
-      { id: 'residential', label: 'استكشف التشطيبات السكنية', path: '/ar/services/renovation/', secondaryLabel: 'اكتشف قصتنا', secondaryPath: '/ar/about/' },
+      { id: 'residential', label: 'استكشف التشطيبات السكنية', path: '/ar/services/residential-fit-out/', secondaryLabel: 'اكتشف قصتنا', secondaryPath: '/ar/about/' },
       { id: 'quote', label: 'اطلب عرض سعر', message: 'مرحبًا سوميت، أرغب في طلب عرض سعر لمشروعي.', secondaryLabel: 'اكتشف قصتنا', secondaryPath: '/ar/about/' },
     ],
   }

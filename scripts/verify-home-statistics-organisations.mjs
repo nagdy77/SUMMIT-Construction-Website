@@ -175,8 +175,8 @@ try {
     await waitFor(`${JSON.stringify(expectedValues)}.every((value, index) => document.querySelectorAll('.company-statistic__value strong')[index].textContent === value)`, 6000)
     const labels = await evaluate("[...document.querySelectorAll('.company-statistic__label')].map((node) => node.textContent.trim())")
     assert.deepEqual(labels, locale === 'en'
-      ? ['Years of Experience', 'Completed Projects', 'Area Delivered']
-      : ['سنوات من الخبرة', 'مشروعًا منجزًا', 'متر مربع من الأعمال المنفذة'])
+      ? ['Years of combined founders’ experience', 'Completed Projects', 'Area Delivered']
+      : ['عامًا من خبرة المؤسسين مجتمعةً', 'مشروعًا منجزًا', 'متر مربع من الأعمال المنفذة'])
     assertions += 2
 
     await evaluate("document.querySelector('.home-organisations').scrollIntoView({ block: 'center' }); true")

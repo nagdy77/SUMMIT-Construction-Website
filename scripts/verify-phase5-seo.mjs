@@ -62,7 +62,23 @@ async function requireAsset(urlValue, label, route) {
   await access(path.join(dist, localPath.replace(/^\//, '')))
 }
 
-const routeFiles = [...await walk(path.join(dist, 'en')), ...await walk(path.join(dist, 'ar'))]
+const redirectedServices = { renovation: 'residential-fit-out', 'fit-out': 'retail-fit-out' }
+const redirectFiles = new Set()
+for (const locale of ['en', 'ar']) {
+  for (const [from, to] of Object.entries(redirectedServices)) {
+    const file = path.join(dist, locale, 'services', from, 'index.html')
+    const html = await readFile(file, 'utf8')
+    assert.ok(html.includes(`url=/${locale}/services/${to}/`), `${locale}/services/${from} must redirect to ${to}`)
+    assert.ok(html.includes(`<link rel="canonical" href="${siteUrl}/${locale}/services/${to}/"`), `${locale}/services/${from} must canonicalize to ${to}`)
+    redirectFiles.add(file)
+  }
+}
+const notFoundHtml = await readFile(path.join(dist, '404.html'), 'utf8')
+assert.match(notFoundHtml, /<meta name="robots" content="noindex,follow"/, '404 page must not be indexed')
+assert.match(notFoundHtml, /<h1>Page not found\.<\/h1>/, '404 page must use the site design')
+
+const internalCopy = /awaiting client|client correction|under review|client-supplied|authentic project record|confirmed classification|agreed website scope|draft for client|قيد اعتماد|بانتظار تصحيح|قيد المراجعة|التصنيف المؤكد|المقدم من العميل|مسودة/i
+const routeFiles = [...await walk(path.join(dist, 'en')), ...await walk(path.join(dist, 'ar'))].filter((file) => !redirectFiles.has(file))
 const routes = new Map(routeFiles.map((file) => [routeForFile(file), file]))
 const routeResults = new Map()
 const indexedTitles = new Set()
@@ -78,6 +94,7 @@ assert.equal([...routes.keys()].filter((route) => route.startsWith('/en/')).leng
 for (const [route, file] of routes) {
   const html = await readFile(file, 'utf8')
   const locale = route.startsWith('/ar/') ? 'ar' : 'en'
+  assert.doesNotMatch(stripMarkup(html), internalCopy, `${route} must not publish internal review notes`)
   const alternateLocale = locale === 'ar' ? 'en' : 'ar'
   const alternateRoute = localeRoute(route, alternateLocale)
   const title = one(html, /<title>([^<]+)<\/title>/, 'a title', route)
@@ -117,7 +134,7 @@ for (const [route, file] of routes) {
   const organization = graph.find((item) => item['@type'] === 'Organization')
   assert.equal(organization.name, 'SUMMIT Construction', `${route} requires the verified organization name`)
   assert.equal(organization.telephone, '+20 100 966 6337', `${route} requires the verified organization telephone`)
-  assert.equal(organization.email, 'Projects@Summit-constructions.com', `${route} requires the verified organization email`)
+  assert.equal(organization.email, 'projects@summit-constructions.com', `${route} requires the verified organization email`)
   assert.equal(organization.areaServed?.name, 'Egypt', `${route} requires the verified service area`)
   if (!/^\/(?:en|ar)\/$/.test(route)) {
     assert.ok(types.includes('BreadcrumbList'), `${route} requires Breadcrumb structured data`)

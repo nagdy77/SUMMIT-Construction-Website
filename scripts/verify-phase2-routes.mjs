@@ -6,7 +6,7 @@ const dist = path.resolve('dist')
 const previewBase = process.argv[2]?.replace(/\/$/, '') ?? null
 const locales = ['en', 'ar']
 const pages = ['about', 'services', 'projects', 'clients', 'contact', 'privacy']
-const services = ['construction', 'restoration', 'renovation', 'fit-out']
+const services = ['construction', 'restoration', 'residential-fit-out', 'retail-fit-out']
 const projects = [
   'mohamed-ali-palace', 'st-andrews-church', 'beit-al-razzaz', 'new-capital-administrations-district', 'oriana-cairo-festival-city', 'alto',
   'lakeview-residence', 'marvel', 'bcbg', 'bsb', 'desigual', 'marina-rinaldi', 'sky-offices', 'voda', 'stream-3', 'safi-al-din-gowhar',

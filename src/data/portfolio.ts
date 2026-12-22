@@ -74,8 +74,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'نظام خفض المياه بقبة صفي الدين جوهر | سوميت',
     },
     description: {
-      en: 'Explore SUMMIT’s specialist dewatering system for the historic Safi Al-Din Jawhar dome on Al-Saliba Street in Cairo.',
-      ar: 'تعرف على تنفيذ سوميت لنظام خفض منسوب المياه بقبة صفي الدين جوهر التاريخية في شارع الصليبة بالقاهرة.',
+      en: 'Explore SUMMIT’s specialist dewatering system for the historic Safi Al-Din Jawhar dome off Al-Saliba Street in Cairo.',
+      ar: 'تعرف على تنفيذ سوميت لنظام خفض منسوب المياه بقبة صفي الدين جوهر التاريخية بالقرب من شارع الصليبة بالقاهرة.',
     },
   },
   'st-andrews-church': {
@@ -150,8 +150,8 @@ const projectSeoOverrides: Partial<Record<string, {
   },
   'soma-bay': {
     title: {
-      en: 'Soma Bay Integrated Construction Works | SUMMIT',
-      ar: 'أعمال إنشائية متكاملة في سوما باي | سوميت',
+      en: 'Soma Bay Concrete, Building & Finishing Works | SUMMIT',
+      ar: 'أعمال الخرسانة والبناء والدهانات في سوما باي | سوميت',
     },
     description: {
       en: 'SUMMIT was selected to execute concrete, building, plastering and painting works at Soma Bay on the Red Sea for CSCEC International.',
@@ -175,7 +175,7 @@ const projectSeoOverrides: Partial<Record<string, {
     },
     description: {
       en: 'Explore the 350 m² Modern Business Innovator project in SUMMIT Construction’s portfolio, with an execution duration of six weeks.',
-      ar: 'تعرّف على مشروع مودرن بيزنس إنوفيتور بمساحة ٣٥٠ مترًا مربعًا ضمن محفظة مشروعات سوميت للإنشاءات، ومدة تنفيذ ٦ أسابيع.',
+      ar: 'تعرّف على مشروع مودرن بيزنس إنوفيتور بمساحة 350 مترًا مربعًا ضمن محفظة مشروعات سوميت للإنشاءات، ومدة تنفيذ 6 أسابيع.',
     },
   },
   marvel: {
@@ -184,21 +184,33 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'تشطيبات سكنية في كمبوند مارفل | سوميت',
     },
     description: {
-      en: 'Explore SUMMIT’s design and turnkey interior finishing work for a residential fit-out project at Marvel Compound in the Fifth Settlement.',
-      ar: 'تعرف على أعمال سوميت لتصميم وتنفيذ التشطيبات الداخلية بنظام تسليم المفتاح لمشروع سكني في كمبوند مارفل بالتجمع الخامس.',
+      en: 'Explore SUMMIT’s turnkey interior finishing work for a residential fit-out project at Marvel Compound in the Fifth Settlement, New Cairo.',
+      ar: 'تعرف على أعمال سوميت في تنفيذ التشطيبات الداخلية بنظام تسليم المفتاح لمشروع سكني في كمبوند مارفل بالتجمع الخامس.',
     },
   },
   bcbg: {
-    title: { en: 'BCBG Retail Fit-Out | SUMMIT Construction' },
-    description: { en: 'SUMMIT delivered full finishing and MEP works for the BCBG retail project at Mall of Arabia in collaboration with Fashion International Group.' },
+    title: { en: 'BCBG Retail Fit-Out | SUMMIT Construction', ar: 'تشطيبات متجر بي سي بي جي | سوميت للإنشاءات' },
+    description: { en: 'SUMMIT delivered full finishing and MEP works for the BCBG retail project at Mall of Arabia for Fashion International Group.', ar: 'نفذت سوميت التشطيبات الكاملة والأعمال الكهروميكانيكية لمتجر بي سي بي جي في مول العرب لصالح Fashion International Group.' },
+  },
+  bsb: {
+    title: { en: 'BSB Store Fit-Out, City Stars | SUMMIT Construction', ar: 'تجهيز متجر بي إس بي في سيتي ستارز | سوميت' },
+    description: { en: 'SUMMIT delivered the 140 m² BSB store at City Stars, Cairo, including full finishing, MEP works and furniture, in seven weeks.', ar: 'نفذت سوميت تجهيز متجر بي إس بي في سيتي ستارز بالقاهرة بمساحة 140 م²، شاملًا الأعمال الكهروميكانيكية والأثاث، خلال سبعة أسابيع.' },
+  },
+  'marina-rinaldi': {
+    title: { en: 'Marina Rinaldi Store Fit-Out | SUMMIT Construction', ar: 'تشطيبات متجر مارينا رينالدي | سوميت للإنشاءات' },
+    description: { en: 'SUMMIT delivered full finishing, MEP works and imported Italian furniture for the Marina Rinaldi store at City Stars, Cairo.', ar: 'نفذت سوميت التشطيبات الكاملة والأعمال الكهروميكانيكية وتركيب الأثاث الإيطالي لمتجر مارينا رينالدي في سيتي ستارز بالقاهرة.' },
+  },
+  'sky-offices': {
+    title: { en: 'Sky Offices Fit-Out, Park Street | SUMMIT Construction', ar: 'تجهيز سكاي أوفيسز في بارك ستريت | سوميت' },
+    description: { en: 'SUMMIT completed the 230 m² Sky Offices fit-out at Park Street in 2024: full finishing, MEP works and furniture in eight weeks.', ar: 'أنجزت سوميت تجهيز سكاي أوفيسز في بارك ستريت عام 2024 بمساحة 230 م²، شاملًا التشطيبات والأعمال الكهروميكانيكية والأثاث.' },
   },
   desigual: {
-    title: { en: 'Desigual Retail Fit-Out | SUMMIT Construction' },
-    description: { en: 'SUMMIT delivered a fully furnished turnkey Desigual retail fit-out, including imported furniture and cladding, within a seven-week programme.' },
+    title: { en: 'Desigual Retail Fit-Out | SUMMIT Construction', ar: 'تشطيبات متجر ديسيغوال | سوميت للإنشاءات' },
+    description: { en: 'SUMMIT delivered a fully furnished turnkey Desigual retail fit-out, including imported furniture and cladding, within a seven-week programme.', ar: 'نفذت سوميت متجر ديسيغوال بنظام تسليم المفتاح، شاملًا الأثاث والتكسيات المستوردة من إسبانيا، خلال سبعة أسابيع.' },
   },
   voda: {
-    title: { en: 'Voda Retail Fit-Out | SUMMIT Construction' },
-    description: { en: 'SUMMIT completed full finishing and MEP works for the Voda retail project in Alexandria in 2019, covering a 30 m² area in four weeks.' },
+    title: { en: 'Voda Retail Fit-Out | SUMMIT Construction', ar: 'تشطيبات مشروع فودا بالإسكندرية | سوميت' },
+    description: { en: 'SUMMIT completed full finishing and MEP works for the Voda retail project in Alexandria in 2019, covering a 30 m² area in four weeks.', ar: 'أنجزت سوميت التشطيبات الكاملة والأعمال الكهروميكانيكية لمشروع فودا في الإسكندرية عام 2019 بمساحة 30 م² خلال أربعة أسابيع.' },
   },
 }
 
@@ -219,8 +231,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
   } : null)
   const mediaOnly = Boolean(project.publishWithMediaOnly && (project.images.length || project.pendingMedia))
   const correctionPending = project.contentStatus !== 'source-supplied' && !localizedDescription && !mediaOnly
-  const pendingDescription = 'Project information is awaiting client correction before publication.'
-  const descriptionEn = localizedSummary?.en ?? project.detailsNote?.en ?? pendingDescription
+  const descriptionEn = localizedSummary?.en ?? project.detailsNote?.en ?? `${project.title.en} in the SUMMIT Construction project portfolio.`
   const gallery = project.images.map((image) => ({
     src: image.src,
     srcSet: image.srcSet,

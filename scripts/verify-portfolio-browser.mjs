@@ -74,8 +74,9 @@ const browser = spawn(edgePath, [
   `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank',
 ], { stdio: 'ignore', windowsHide: true })
 
+let client
 try {
-  const client = await connect(port)
+  client = await connect(port)
   await Promise.all([client.send('Page.enable'), client.send('Runtime.enable')])
   const evaluate = async (expression) => {
     const response = await client.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
@@ -100,8 +101,8 @@ try {
     'قصر محمد علي', 'بيت الرزاز', 'صفي الدين جوهر', 'كنيسة سانت أندروز',
     'وزارة النقل', 'ستريم 3', 'فلل أوريانا', 'أب تاون كايرو – ألتو', 'داون تاون 1 مول',
     'سوما باي', 'مودرن بيزنس إنوفيتور', 'فيلا لا فيستا',
-    'ليك فيو ريزيدنس', 'مارفل', 'بي سي بي جي', 'بي إس بي', 'ديسيغوال', 'مارينا رينالدي',
-    'سكاي أوفيسز', 'فودا',
+    'ليك فيو ريزيدنس', 'مارفل', 'بي إس بي', 'ديسيغوال', 'مارينا رينالدي', 'سكاي أوفيسز',
+    'بي سي بي جي', 'فودا',
   ]
 
   for (const width of widths) {
@@ -190,7 +191,9 @@ try {
 
   console.log('Verified 20 project cards, two-up mobile rows, compact EN/AR Selected Projects composition, Arabic project titles, RTL mirroring, image loading, and 320–1440px layouts in Edge.')
 } finally {
+  // Close Edge fully first: it keeps the temporary profile locked, and a cleanup error would hide the test result.
+  await Promise.race([client?.send('Browser.close').catch(() => {}), delay(2000)])
   browser.kill()
-  await delay(250)
-  await rm(profile, { recursive: true, force: true })
+  await delay(500)
+  await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }).catch(() => {})
 }

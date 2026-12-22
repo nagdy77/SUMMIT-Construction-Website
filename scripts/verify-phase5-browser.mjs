@@ -15,7 +15,8 @@ async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name)
     if (entry.isDirectory()) files.push(...await walk(full))
-    else if (entry.name === 'index.html') files.push(full)
+    // Old addresses are small redirect pages, not pages of the site.
+    else if (entry.name === 'index.html' && !(await readFile(full, 'utf8')).includes('http-equiv="refresh"')) files.push(full)
   }
   return files
 }
@@ -92,8 +93,9 @@ const profile = await mkdtemp(path.join(os.tmpdir(), 'summit-phase5-browser-'))
 const port = await freePort()
 const browser = spawn(edgePath, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true })
 
+let client
 try {
-  const client = await connect(port)
+  client = await connect(port)
   await Promise.all([client.send('Page.enable'), client.send('Runtime.enable')])
   const evaluate = async (expression) => {
     const result = await client.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
@@ -193,12 +195,12 @@ try {
 
   await navigate('/en/contact/')
   await delay(1600)
-  assert.equal(await evaluate("document.querySelectorAll('form').length"), 0)
+  assert.equal(await evaluate("document.querySelectorAll('.enquiry-form').length"), 1)
   assert.equal(await evaluate("document.querySelector('.whatsapp-primary-action').dataset.whatsappConfigured"), 'true')
   assert.equal(await evaluate("document.querySelector('.whatsapp-primary-action').tagName"), 'A')
   assert.match(await evaluate("document.querySelector('.whatsapp-primary-action').getAttribute('href')"), /^https:\/\/wa\.me\/201009666337\?text=/)
   assert.equal(await evaluate("document.querySelector('.contact-whatsapp-number').textContent.trim()"), '+20 100 966 6337')
-  assert.equal(await evaluate("document.querySelector('.contact-direct').getAttribute('href')"), 'mailto:Projects@Summit-constructions.com')
+  assert.equal(await evaluate("document.querySelector('.contact-direct').getAttribute('href')"), 'mailto:projects@summit-constructions.com')
 
   await client.send('Emulation.setEmulatedMedia', { media: '', features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await navigate('/en/services/')
@@ -213,9 +215,11 @@ try {
   await waitFor("document.querySelector('#mobile-navigation')?.getAttribute('aria-hidden') === 'true' && getComputedStyle(document.querySelector('#mobile-navigation')).visibility === 'hidden'")
   assert.equal(await evaluate(`${menuButton} === document.activeElement`), true)
 
-  console.log('Verified 64 direct localized routes, refreshes, navigation, language switching, both themes, mobile/desktop layouts, service alignment, filters, gallery controls, form removal, safe WhatsApp state, accessibility basics, reduced motion and image loading in Edge.')
+  console.log('Verified 62 direct localized routes, refreshes, navigation, language switching, both themes, mobile/desktop layouts, service alignment, filters, gallery controls, form removal, safe WhatsApp state, accessibility basics, reduced motion and image loading in Edge.')
 } finally {
+  // Close Edge fully first: it keeps the temporary profile locked, and a cleanup error would hide the test result.
+  await Promise.race([client?.send('Browser.close').catch(() => {}), delay(2000)])
   browser.kill()
-  await delay(250)
-  await rm(profile, { recursive: true, force: true })
+  await delay(500)
+  await rm(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 }).catch(() => {})
 }

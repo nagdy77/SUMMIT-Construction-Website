@@ -1,6 +1,13 @@
-export const COMPANY_EMAIL = 'Projects@Summit-constructions.com'
+export const COMPANY_EMAIL = 'projects@summit-constructions.com'
 export const WHATSAPP_NUMBER = '201009666337'
 export const WHATSAPP_DISPLAY_NUMBER = '+20 100 966 6337'
+export const PHONE_HREF = `tel:+${WHATSAPP_NUMBER}`
+/** Office lines and address, confirmed by SUMMIT for the December 2026 corporate portfolio. */
+export const OFFICE_PHONES = [
+  { display: '+20 10 6007 1448', href: 'tel:+201060071448' },
+  { display: '+20 10 0043 1271', href: 'tel:+201000431271' },
+] as const
+export const COMPANY_ADDRESS = '13 Said Zakria, Safrat District, Cairo, Egypt'
 
 export type ContactLocale = 'en' | 'ar'
 export type WhatsAppIntent = 'quote' | 'general' | 'project'
@@ -36,8 +43,11 @@ export function whatsappMessage(intent: WhatsAppIntent, locale: ContactLocale, p
     : `مرحبًا سوميت، أرغب في مناقشة مشروع ${title} وطلب عرض سعر.`
 }
 
-export function whatsappHref(intent: WhatsAppIntent, locale: ContactLocale, projectTitle?: string) {
+export function whatsappTextHref(text: string) {
   const number = normalizedWhatsAppNumber(WHATSAPP_NUMBER)
-  if (!number) return null
-  return `https://wa.me/${number}?text=${encodeURIComponent(whatsappMessage(intent, locale, projectTitle))}`
+  return number ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : null
+}
+
+export function whatsappHref(intent: WhatsAppIntent, locale: ContactLocale, projectTitle?: string) {
+  return whatsappTextHref(whatsappMessage(intent, locale, projectTitle))
 }

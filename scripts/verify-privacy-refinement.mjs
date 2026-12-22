@@ -69,14 +69,12 @@ async function connect(port) {
 const expected = {
   en: {
     title: 'Privacy Policy',
-    status: 'Draft for client and legal review',
-    updated: 'To be added after approval',
+    updated: '22 December 2026',
     headings: ['Information We Collect', 'How We Use Information', 'Contact Enquiries', 'Cookies and Analytics', 'Third-Party Services', 'Data Retention and Security', 'Your Privacy Rights', 'Contact Information'],
   },
   ar: {
     title: 'سياسة الخصوصية',
-    status: 'مسودة لمراجعة العميل والمستشار القانوني',
-    updated: 'يُضاف بعد الاعتماد',
+    updated: '22 ديسمبر 2026',
     headings: ['المعلومات التي نجمعها', 'كيفية استخدام المعلومات', 'استفسارات التواصل', 'ملفات الارتباط والتحليلات', 'خدمات الجهات الخارجية', 'الاحتفاظ بالبيانات وأمنها', 'حقوقك المتعلقة بالخصوصية', 'بيانات التواصل'],
   },
 }
@@ -157,7 +155,7 @@ try {
         assert.equal(metrics.dir, locale === 'ar' ? 'rtl' : 'ltr')
         assert.equal(metrics.title, expected[locale].title)
         assert.deepEqual(metrics.headings, expected[locale].headings)
-        assert.deepEqual(metrics.meta, [expected[locale].status, expected[locale].updated])
+        assert.deepEqual(metrics.meta, [expected[locale].updated])
         assert.equal(metrics.contentsLinks, 8)
         assert.equal(metrics.headerPrivacyLinks, 0)
         assert.equal(metrics.footerPrivacyLinks, 1)

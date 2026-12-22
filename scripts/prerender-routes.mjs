@@ -12,7 +12,7 @@ const server = await createServer({ configFile: path.join(root, 'vite.config.ts'
 
 try {
   const { renderRoute } = await server.ssrLoadModule('/src/entry-server.tsx')
-  const { staticRoutePaths, indexableRoutePaths } = await server.ssrLoadModule('/src/lib/static-routes.ts')
+  const { staticRoutePaths, indexableRoutePaths, redirectedRoutes } = await server.ssrLoadModule('/src/lib/static-routes.ts')
   const { siteCopy } = await server.ssrLoadModule('/src/content/site.tsx')
   const { publishedProjects } = await server.ssrLoadModule('/src/data/portfolio.ts')
   const template = await readFile(path.join(outputRoot, 'index.html'), 'utf8')
@@ -21,8 +21,8 @@ try {
   const serviceImages = {
     construction: '/assets/projects/portfolio/new-capital-administrations-district/02-1564.webp',
     restoration: '/assets/projects/portfolio/mohamed-ali-palace/03-1565.webp',
-    renovation: '/assets/projects/portfolio/lakeview-residence/01-1570.webp',
-    'fit-out': '/assets/projects/portfolio/desigual/01-1600.webp',
+    'residential-fit-out': '/assets/projects/portfolio/lakeview-residence/01-1570.webp',
+    'retail-fit-out': '/assets/projects/portfolio/desigual/01-1600.webp',
   }
   const pageImages = {
     about: '/assets/projects/portfolio/beit-al-razzaz/northern-side/03-1570.webp',
@@ -53,7 +53,7 @@ try {
       },
       clients: {
         title: 'Clients & Partners | SUMMIT Construction',
-        description: 'View SUMMIT Construction clients and partners, presented according to their confirmed classification.',
+        description: 'Meet the contractors, institutions and companies SUMMIT Construction works for in Egypt, and its delivery partners.',
       },
       contact: {
         title: 'Contact SUMMIT Construction | Request a Quote',
@@ -83,7 +83,7 @@ try {
       },
       clients: {
         title: 'عملاء وشركاء سوميت للإنشاءات',
-        description: 'شاهد عملاء وشركاء سوميت للإنشاءات وفق تصنيفهم المؤكد.',
+        description: 'تعرف على المقاولين والمؤسسات والشركات التي تعمل سوميت للإنشاءات لصالحها في مصر، وعلى شركائها في التنفيذ.',
       },
       contact: {
         title: 'تواصل مع سوميت للإنشاءات | اطلب عرض سعر',
@@ -106,11 +106,11 @@ try {
         title: 'Heritage Restoration in Egypt | SUMMIT Construction',
         description: 'SUMMIT provides heritage restoration in Egypt, including marble restoration, structural repair, adaptive reuse and rehabilitation.',
       },
-      renovation: {
+      'residential-fit-out': {
         title: 'Residential Fit-Out in Egypt | SUMMIT Construction',
         description: 'SUMMIT delivers residential finishing and turnkey fit-out services in Egypt, with coordinated execution and attention to detail.',
       },
-      'fit-out': {
+      'retail-fit-out': {
         title: 'Retail Fit-Out in Egypt | SUMMIT Construction',
         description: 'SUMMIT delivers retail fit-out in Egypt, including finishing works and coordinated MEP scope for stores and commercial interiors.',
       },
@@ -124,11 +124,11 @@ try {
         title: 'ترميم المباني التراثية في مصر | سوميت للإنشاءات',
         description: 'تقدم سوميت خدمات ترميم المباني التراثية في مصر، بما يشمل ترميم الرخام والإصلاح الإنشائي وإعادة الاستخدام والتأهيل.',
       },
-      renovation: {
+      'residential-fit-out': {
         title: 'التشطيبات السكنية في مصر | سوميت للإنشاءات',
         description: 'تنفذ سوميت أعمال التشطيبات السكنية والتسليم المتكامل في مصر مع تنسيق مراحل التنفيذ والعناية بالتفاصيل.',
       },
-      'fit-out': {
+      'retail-fit-out': {
         title: 'التشطيبات التجارية في مصر | سوميت للإنشاءات',
         description: 'تنفذ سوميت أعمال التشطيبات التجارية في مصر، بما يشمل تشطيب المتاجر وتنسيق الأعمال الكهروميكانيكية.',
       },
@@ -194,9 +194,7 @@ try {
     const organizationId = `${siteUrl}/#organization`
     const websiteId = `${siteUrl}/#website`
     // Only confirmed company facts belong here (see src/content/site.tsx).
-    // Add `address` and `sameAs` (official social profile URLs) once the
-    // company supplies them; with a confirmed address the type can become
-    // ['Organization', 'GeneralContractor'] (a LocalBusiness, which requires one).
+    // Add `sameAs` (official social profile URLs) once the company supplies them.
     const graph = [{
       '@type': 'Organization', '@id': organizationId, name: 'SUMMIT Construction',
       alternateName: ['SUMMIT', 'سوميت للإنشاءات', 'سوميت'],
@@ -207,11 +205,12 @@ try {
       foundingDate: '2018',
       founder: [{ '@type': 'Person', name: 'Ahmed Elesawy' }, { '@type': 'Person', name: 'Mohamed Haron' }],
       knowsAbout: ['Construction', 'Heritage restoration', 'Residential fit-out', 'Retail fit-out', 'Finishing works'],
-      email: 'Projects@Summit-constructions.com', telephone: '+20 100 966 6337',
+      email: 'projects@summit-constructions.com', telephone: '+20 100 966 6337',
+      address: { '@type': 'PostalAddress', streetAddress: '13 Said Zakria, Safrat District', addressLocality: 'Cairo', addressCountry: 'EG' },
       areaServed: { '@type': 'Country', name: 'Egypt' },
       contactPoint: {
         '@type': 'ContactPoint', contactType: 'customer service',
-        telephone: '+20 100 966 6337', email: 'Projects@Summit-constructions.com',
+        telephone: '+20 100 966 6337', email: 'projects@summit-constructions.com',
         areaServed: 'EG', availableLanguage: ['English', 'Arabic'],
       },
     }]
@@ -290,6 +289,37 @@ try {
     await writeRoute(route, filePath)
   }
   await writeRoute('/en/', path.join(outputRoot, 'index.html'))
+
+  // GitHub Pages serves 404.html for every unknown address. It is rendered again
+  // in the browser (not hydrated) because the visitor's language is only known there.
+  const notFoundFile = path.join(outputRoot, '404.html')
+  await writeRoute('/en/404/', notFoundFile)
+  const notFoundHtml = await readFile(notFoundFile, 'utf8')
+  await writeFile(notFoundFile, notFoundHtml
+    .replace(/<title>[^<]*<\/title>/, '<title>Page not found | SUMMIT Construction</title>')
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .replace(/\s*<meta property="og:url"[^>]*>/, '')
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
+    .replace(' data-prerendered="true"', ''))
+
+  // GitHub Pages cannot send HTTP redirects; an instant refresh plus canonical is
+  // the static equivalent that search engines treat as a permanent move.
+  for (const { from, to } of redirectedRoutes) {
+    const target = escapeHtml(absolute(to))
+    const filePath = path.join(outputRoot, from.replace(/^\//, ''), 'index.html')
+    await mkdir(path.dirname(filePath), { recursive: true })
+    await writeFile(filePath, `<!doctype html>
+<html lang="${from.startsWith('/ar/') ? 'ar' : 'en'}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=${escapeHtml(to)}" />
+    <link rel="canonical" href="${target}" />
+    <title>SUMMIT Construction</title>
+  </head>
+  <body><a href="${escapeHtml(to)}">${target}</a></body>
+</html>
+`)
+  }
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexableRoutePaths.map((route) => {
     const enRoute = localeRoute(route, 'en')

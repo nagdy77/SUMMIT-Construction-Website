@@ -11,7 +11,7 @@ import { routePath } from '../../lib/routes'
 gsap.registerPlugin(ScrollTrigger)
 
 type Service = {
-  slug: 'restoration' | 'renovation' | 'fit-out' | 'construction'
+  slug: 'restoration' | 'residential-fit-out' | 'retail-fit-out' | 'construction'
   icon: IconName
   image: string
   srcSet: string
@@ -33,7 +33,7 @@ const services: Service[] = [
     height: 1309,
   },
   {
-    slug: 'renovation',
+    slug: 'residential-fit-out',
     icon: 'renovation',
     image: '/assets/projects/portfolio/lakeview-residence/03-1206.webp',
     srcSet: '/assets/projects/portfolio/lakeview-residence/03-480.webp 480w, /assets/projects/portfolio/lakeview-residence/03-720.webp 720w, /assets/projects/portfolio/lakeview-residence/03-1206.webp 1206w',
@@ -43,7 +43,7 @@ const services: Service[] = [
     height: 1304,
   },
   {
-    slug: 'fit-out',
+    slug: 'retail-fit-out',
     icon: 'renovation',
     image: '/assets/projects/portfolio/bcbg/01-1231.webp',
     srcSet: '/assets/projects/portfolio/bcbg/01-480.webp 480w, /assets/projects/portfolio/bcbg/01-720.webp 720w, /assets/projects/portfolio/bcbg/01-1231.webp 1231w',
