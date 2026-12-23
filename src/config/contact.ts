@@ -11,6 +11,13 @@ export const COMPANY_ADDRESS = '13 Said Zakria, Safrat District, Cairo, Egypt'
 /** From the commercial register extract of 10 December 2026 and the VAT registration certificate. */
 export const COMMERCIAL_REGISTER_NUMBER = '122873'
 export const TAX_REGISTRATION_NUMBER = '731-363-787'
+/** Official profiles supplied by SUMMIT. Keep in step with `sameAs` in scripts/prerender-routes.mjs. */
+export const SOCIAL_LINKS = [
+  { network: 'facebook', href: 'https://www.facebook.com/people/Summit-Construction/61595298212601/' },
+  { network: 'instagram', href: 'https://www.instagram.com/summit_construction_/' },
+  { network: 'linkedin', href: 'https://www.linkedin.com/company/summit-constructions-egypt/' },
+] as const
+export type SocialNetwork = (typeof SOCIAL_LINKS)[number]['network']
 
 export type ContactLocale = 'en' | 'ar'
 export type WhatsAppIntent = 'quote' | 'general' | 'project'

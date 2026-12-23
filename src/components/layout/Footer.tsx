@@ -4,6 +4,7 @@ import { useCopy, useLocale } from '../../content/site'
 import { routePath } from '../../lib/routes'
 import { COMMERCIAL_REGISTER_NUMBER, COMPANY_ADDRESS, COMPANY_EMAIL, OFFICE_PHONES, TAX_REGISTRATION_NUMBER } from '../../config/contact'
 import { WhatsAppAction } from '../contact/WhatsAppAction'
+import { SocialLinks } from './SocialLinks'
 
 export function Footer() {
   const locale = useLocale()
@@ -22,6 +23,7 @@ export function Footer() {
           {OFFICE_PHONES.map((phone) => <a key={phone.href} className="footer-phone" dir="ltr" href={phone.href}>{phone.display}</a>)}
           <a className="footer-email" href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
           <address className="footer-address" dir="ltr">{COMPANY_ADDRESS}</address>
+          <SocialLinks />
         </div>
         <nav aria-label={copy.nav.home} className="grid grid-cols-2 gap-x-8 gap-y-2 sm:justify-self-end lg:col-span-6 lg:grid-cols-4 lg:justify-self-stretch">
           {footerNavigation.map((item) => <a key={item.page} className="flex min-h-11 items-center font-body text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]" href={routePath(locale, item.page)}>{item.label}</a>)}

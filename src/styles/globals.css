@@ -295,6 +295,9 @@ button:disabled { cursor: default; }
 .footer-email { max-width: 100%; color: var(--color-muted); font: 600 .62rem/1.5 var(--font-body); overflow-wrap: anywhere; transition: color .2s ease; }
 .footer-email:hover, .footer-email:focus-visible { color: var(--color-accent); }
 .footer-phone { color: var(--color-ink); font: 700 .68rem/1.4 var(--font-body); letter-spacing: .06em; }
+.footer-social { display: flex; gap: .6rem; }
+.footer-social a { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent); border-radius: var(--radius-control); color: var(--color-accent); transition: color .2s ease, background-color .2s ease; }
+.footer-social a:hover, .footer-social a:focus-visible { color: var(--color-accent-ink); background: var(--color-accent); }
 .floating-whatsapp-action { min-height: 3.35rem; min-width: 3.35rem; border: 1px solid #d5b452; padding: .78rem 1rem; color: #fff; background: rgb(23 33 24 / 92%); box-shadow: 0 8px 28px rgb(0 0 0 / 24%), inset 0 0 0 1px rgb(255 255 255 / 5%); font: 700 .6rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
 .floating-whatsapp-action:hover, .floating-whatsapp-action:focus-visible { color: var(--color-accent-ink); background: var(--color-accent); transform: translateY(-.125rem); }
 .floating-whatsapp-action .whatsapp-action__tooltip { inset-block: auto calc(100% + .65rem); }

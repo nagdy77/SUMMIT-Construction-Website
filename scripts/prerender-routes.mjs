@@ -194,7 +194,7 @@ try {
     const organizationId = `${siteUrl}/#organization`
     const websiteId = `${siteUrl}/#website`
     // Only confirmed company facts belong here (see src/content/site.tsx).
-    // Add `sameAs` (official social profile URLs) once the company supplies them.
+    // `sameAs` lists the official profiles; keep it in step with SOCIAL_LINKS in src/config/contact.ts.
     const graph = [{
       '@type': 'Organization', '@id': organizationId, name: 'SUMMIT Construction',
       alternateName: ['SUMMIT', 'سوميت للإنشاءات', 'سوميت'],
@@ -203,6 +203,11 @@ try {
       image: assetUrl(defaultImage),
       description: pageSeo.en.home.description,
       foundingDate: '2018',
+      sameAs: [
+        'https://www.facebook.com/people/Summit-Construction/61595298212601/',
+        'https://www.instagram.com/summit_construction_/',
+        'https://www.linkedin.com/company/summit-constructions-egypt/',
+      ],
       legalName: 'سوميت للإنشاءات',
       taxID: '731-363-787', vatID: '731-363-787',
       identifier: { '@type': 'PropertyValue', name: 'Egyptian Commercial Register No.', value: '122873' },
