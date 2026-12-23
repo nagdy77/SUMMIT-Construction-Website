@@ -407,7 +407,7 @@ export function ContactPage() {
         </div>
         <div className="contact-email-option">
           <span>{locale === 'en' ? 'Office' : 'المكتب'}</span>
-          <address className="contact-address" dir="ltr">{COMPANY_ADDRESS}</address>
+          <address className="contact-address">{COMPANY_ADDRESS[locale]}</address>
         </div>
       </section>
     </div>

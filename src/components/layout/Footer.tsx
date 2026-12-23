@@ -22,7 +22,7 @@ export function Footer() {
           <WhatsAppAction intent="general" compact className="footer-whatsapp-action">{locale === 'en' ? 'Contact Us on WhatsApp' : 'تواصل معنا عبر واتساب'}</WhatsAppAction>
           {OFFICE_PHONES.map((phone) => <a key={phone.href} className="footer-phone" dir="ltr" href={phone.href}>{phone.display}</a>)}
           <a className="footer-email" href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
-          <address className="footer-address" dir="ltr">{COMPANY_ADDRESS}</address>
+          <address className="footer-address">{COMPANY_ADDRESS[locale]}</address>
           <SocialLinks />
         </div>
         <nav aria-label={copy.nav.home} className="grid grid-cols-2 gap-x-8 gap-y-2 sm:justify-self-end lg:col-span-6 lg:grid-cols-4 lg:justify-self-stretch">
