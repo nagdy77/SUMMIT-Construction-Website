@@ -8,8 +8,8 @@ export const OFFICE_PHONES = [
   { display: '+20 10 0043 1271', href: 'tel:+201000431271' },
 ] as const
 export const COMPANY_ADDRESS = {
-  en: '13 Said Zakria, Safrat District, Cairo, Egypt',
-  ar: '13 شارع سعيد زكريا، حي السفارات، القاهرة، مصر',
+  en: '13B Said Zakria, Safrat District, Cairo, Egypt',
+  ar: '13ب شارع سعيد زكريا، حي السفارات، القاهرة، مصر',
 } as const
 /** From the commercial register extract of 10 December 2026 and the VAT registration certificate. */
 export const COMMERCIAL_REGISTER_NUMBER = '122873'
