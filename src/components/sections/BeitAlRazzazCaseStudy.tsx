@@ -53,9 +53,10 @@ const qaitbayAll = numberedGallery('qaitbay-main-hall', 17, 'Qaitbay’s Seat Ma
 const qaitbayComparisons: Pair[] = [
   {
     id: 'qaitbay-exterior-restoration',
-    // Client-edited copies of photographs 09 and 07 with the scaffolding digitally removed.
+    // Before: client-edited copy of photograph 09 with the scaffolding digitally removed.
+    // After: unedited photograph supplied by the owners in December 2026, cropped to the same framing.
     before: editorialPhoto('qaitbay-main-hall', '21', 'Qaitbay’s Seat exterior before restoration, scaffolding digitally removed', 'الواجهة الخارجية لمقعد قايتباي قبل الترميم، مع إزالة السقالات رقميًا'),
-    after: editorialPhoto('qaitbay-main-hall', '22', 'Qaitbay’s Seat exterior after restoration, scaffolding digitally removed', 'الواجهة الخارجية لمقعد قايتباي بعد الترميم، مع إزالة السقالات رقميًا'),
+    after: editorialPhoto('qaitbay-main-hall', '23', 'Qaitbay’s Seat exterior after restoration', 'الواجهة الخارجية لمقعد قايتباي بعد الترميم'),
   },
 ]
 // Full ceiling views supplied by the owners in December 2026. They are not before/after pairs.
@@ -63,7 +64,15 @@ const qaitbayCeilings: Photo[] = [
   editorialPhoto('qaitbay-main-hall', '19', 'Painted timber ceiling with a central floral panel and dark green borders in Qaitbay’s Seat Main Hall at Beit Al-Razzaz', 'سقف خشبي ملوّن تتوسطه لوحة بزخارف نباتية وتحيط به إطارات خضراء داكنة في القاعة الرئيسية بمقعد قايتباي في بيت الرزاز'),
   editorialPhoto('qaitbay-main-hall', '20', 'Painted timber ceiling with a large circular design beside coloured-glass windows in Qaitbay’s Seat Main Hall at Beit Al-Razzaz', 'سقف خشبي ملوّن يتوسطه تصميم دائري كبير بجوار نوافذ الزجاج الملوّن في القاعة الرئيسية بمقعد قايتباي في بيت الرزاز'),
 ]
+// Finished exterior photographs supplied by the owners in December 2026.
+const qaitbayExterior: Photo[] = [
+  editorialPhoto('qaitbay-main-hall', '24', 'Courtyard façade at Beit Al-Razzaz with a large timber mashrabiya above arched windows and striped stonework', 'واجهة الفناء في بيت الرزاز وتعلوها مشربية خشبية كبيرة فوق نوافذ معقودة وحجر مخطط'),
+  editorialPhoto('qaitbay-main-hall', '25', 'White restored façade beside timber mashrabiyas overlooking the courtyard palm at Beit Al-Razzaz', 'واجهة بيضاء مرممة بجوار مشربيات خشبية تطل على نخلة الفناء في بيت الرزاز'),
+  editorialPhoto('qaitbay-main-hall', '26', 'Close view of the restored white façade with timber lattice windows and a terrace railing at Beit Al-Razzaz', 'منظر قريب للواجهة البيضاء المرممة بنوافذ خشبية شبكية ودرابزين الشرفة في بيت الرزاز'),
+  editorialPhoto('qaitbay-main-hall', '27', 'Wider view of the courtyard façade at Beit Al-Razzaz with its mashrabiya, arched windows and timber doors', 'منظر أوسع لواجهة الفناء في بيت الرزاز بالمشربية والنوافذ المعقودة والأبواب الخشبية'),
+]
 const qaitbayGallery: Photo[] = [
+  ...qaitbayExterior,
   ...qaitbayCeilings,
   ...qaitbayAll.filter((_, index) => ![4, 6, 8, 11].includes(index)),
   {

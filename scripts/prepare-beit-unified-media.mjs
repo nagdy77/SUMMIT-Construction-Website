@@ -170,10 +170,16 @@ await optimizedCopies(path.join(portfolioRoot, 'DownTown 1', 'Sunlit Scaffold In
 // 19 and 20: full ceiling views supplied by the owners for the Main Hall in December 2026.
 await optimizedCopies(path.join(beitRoot, 'IMG_7840.JPG.jpeg'), qaitbayOutput, '19')
 await optimizedCopies(path.join(beitRoot, 'IMG_7829.JPG.jpeg'), qaitbayOutput, '20')
-// 21 and 22: client-edited copies of DSC_9053 (09) and DSC_5768 (07) with the scaffolding digitally removed.
+// 21: client-edited copy of DSC_9053 (09) with the scaffolding digitally removed.
 const scaffoldEditRoot = path.join(repositoryRoot, 'project-inbox', 'heritage-restoration', 'qaitbay-scaffold-edit')
 await optimizedCopies(path.join(scaffoldEditRoot, 'before-no scaffold.jpg'), qaitbayOutput, '21')
-await optimizedCopies(path.join(scaffoldEditRoot, 'after-no scafold.jpg'), qaitbayOutput, '22')
+// 23-27: unedited photographs of the finished exterior supplied by the owners in December 2026.
+// 23 is cropped to the framing of 21 so the before/after slider lines up. 22 (an edited "after") is retired.
+const realExteriorRoot = path.join(repositoryRoot, 'project-inbox', 'heritage-restoration', 'qaitbay-real-photos-2026-12-23')
+await optimizedCopies(await sharp(path.join(realExteriorRoot, 'IMG_8792.JPG.jpeg')).rotate().extract({ left: 1185, top: 288, width: 3480, height: 2320 }).toBuffer(), qaitbayOutput, '23')
+for (const [stem, file] of [['24', 'IMG_8790'], ['25', 'IMG_8795'], ['26', 'IMG_8793'], ['27', 'IMG_8791']]) {
+  await optimizedCopies(path.join(realExteriorRoot, `${file}.JPG.jpeg`), qaitbayOutput, stem)
+}
 
 const carpentryOutput = path.join(beitRoot, 'carpentry-workshop')
 const carpentryExisting = [
@@ -202,10 +208,10 @@ for (let index = 0; index < carpentryNew.length; index += 1) {
 console.log(JSON.stringify({
   generatedComparisonDerivativePairs: { northernSide: 4, westernWing: 3 },
   publicComparisonPairs: { phase1: 2, phase2: 14, phase3: 2 },
-  publicOrdinaryGalleryPhotos: { phase1: 7, phase2: 25, phase3: 6, archiveViews: 3 },
+  publicOrdinaryGalleryPhotos: { phase1: 7, phase2: 29, phase3: 6, archiveViews: 3 },
   westernWingSourcePhotos: 16,
   northernSideAdditions: northernAdditions.length + newlySuppliedNorthernGallery.length,
   archiveViews: 3,
-  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length + 3,
+  qaitbayMainHallPhotos: qaitbayExisting.length + qaitbayNew.length + 7,
   carpentryPhotos: carpentryExisting.length + carpentryNew.length,
 }, null, 2))
