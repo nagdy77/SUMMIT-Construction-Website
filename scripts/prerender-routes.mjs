@@ -214,7 +214,7 @@ try {
       founder: [{ '@type': 'Person', name: 'Ahmed Elesawy' }, { '@type': 'Person', name: 'Mohamed Haron' }],
       knowsAbout: ['Construction', 'Heritage restoration', 'Residential fit-out', 'Retail fit-out', 'Finishing works'],
       email: 'projects@summit-constructions.com', telephone: '+20 100 966 6337',
-      address: { '@type': 'PostalAddress', streetAddress: '13B Said Zakria, Safrat District', addressLocality: 'Cairo', addressCountry: 'EG' },
+      address: { '@type': 'PostalAddress', streetAddress: '13B Said Zakria, Safarat District, Nasr City', addressLocality: 'Cairo', addressCountry: 'EG' },
       areaServed: { '@type': 'Country', name: 'Egypt' },
       contactPoint: {
         '@type': 'ContactPoint', contactType: 'customer service',

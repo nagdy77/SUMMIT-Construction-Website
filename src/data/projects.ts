@@ -370,7 +370,7 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'نفذت سوميت للإنشاءات تجهيز سكاي أوفيسز في بارك ستريت عام 2024.\n\nوتولى فريقنا التشطيبات الكاملة والأعمال الكهروميكانيكية وتركيب الأثاث على مساحة 230 م² خلال ثمانية أسابيع، بالتعاون مع Sky Bond.',
     },
     specifications: {
-      client: null,
+      client: { en: 'Sky Bond', ar: 'Sky Bond' },
       bua: { en: '230 m²', ar: '230 م²' },
       location: { en: 'Park Street', ar: 'بارك ستريت' },
       scope: { en: 'Full finishing, MEP works and furniture', ar: 'التشطيبات الكاملة والأعمال الكهروميكانيكية والأثاث' },

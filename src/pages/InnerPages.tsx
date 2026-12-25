@@ -350,7 +350,7 @@ export function ServiceDetailPage({ slug }: { slug?: string }) {
 }
 
 /** Clients named on the project pages whose logos are not in the carousel. */
-const clientsWithoutLogo = ['beit-al-razzaz', 'bcbg', 'voda', 'down-town-1']
+const clientsWithoutLogo = ['beit-al-razzaz', 'bcbg', 'voda', 'sky-offices', 'down-town-1']
 
 export function ClientsPage() {
   const locale = useLocale()
