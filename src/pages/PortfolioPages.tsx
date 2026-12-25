@@ -5,7 +5,7 @@ import { Container } from '../components/ui/Container'
 import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 import { useCopy, useLocale } from '../content/site'
-import { publishedProjects, type ProjectCategory, type PortfolioProject } from '../data/portfolio'
+import { categoryLabels, publishedProjects, type ProjectCategory, type PortfolioProject } from '../data/portfolio'
 import { routePath, sitePath } from '../lib/routes'
 import { NotFoundPage as SharedNotFoundPage } from './NotFoundPage'
 import { BeitAlRazzazCaseStudy } from '../components/sections/BeitAlRazzazCaseStudy'
@@ -13,10 +13,6 @@ import { MediaCarousel, type CarouselMedia } from '../components/ui/MediaCarouse
 import { PortfolioDownload } from '../components/ui/PortfolioDownload'
 import { WhatsAppAction } from '../components/contact/WhatsAppAction'
 
-const categoryLabels: Record<'en' | 'ar', Record<ProjectCategory, string>> = {
-  en: { 'Heritage Restoration': 'Heritage Restoration', Construction: 'Construction', 'Residential Fit-Out': 'Residential Fit-Out', 'Retail Fit-Out': 'Retail Fit-Out' },
-  ar: { 'Heritage Restoration': 'ترميم التراث', Construction: 'الإنشاءات', 'Residential Fit-Out': 'التشطيبات السكنية', 'Retail Fit-Out': 'التشطيبات التجارية' },
-}
 gsap.registerPlugin(ScrollTrigger)
 
 type ProjectFilter = 'all' | ProjectCategory
@@ -46,8 +42,17 @@ function filterLabel(filter: ProjectFilter, locale: 'en' | 'ar', allLabel: strin
   return categoryLabels[locale][filter]
 }
 
+const inProgressLabel = { en: 'In progress', ar: 'قيد التنفيذ' }
+
+/** Arabic counts agree with their noun (4 مشروعات, 20 مشروعًا) and are not zero-padded. */
+function projectCount(count: number, locale: 'en' | 'ar') {
+  if (locale === 'en') return { number: String(count).padStart(2, '0'), noun: 'Projects' }
+  const lastTwo = count % 100
+  return { number: String(count), noun: lastTwo >= 3 && lastTwo <= 10 ? 'مشروعات' : lastTwo >= 11 ? 'مشروعًا' : 'مشروع' }
+}
+
 function projectStatusLabel(project: PortfolioProject, locale: 'en' | 'ar') {
-  const category = categoryLabels[locale][project.category]
+  const category = `${categoryLabels[locale][project.category]}${project.inProgress ? ` · ${inProgressLabel[locale]}` : ''}`
   if (project.categoryStatus !== 'tentative') return category
   return locale === 'en' ? `${category} · Tentative classification` : `${category} · تصنيف مبدئي`
 }
@@ -118,18 +123,18 @@ export function ProjectsPage() {
     return () => media.revert()
   }, [filter])
   return <PageFrame><section ref={pageRef} className="portfolio-page"><Container>
-    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={`${copy.pages.projects.intro} ${locale === 'en' ? `${publishedProjects.length} selected projects are shown here, out of more than 80 completed.` : `نعرض هنا ${publishedProjects.length} مشروعًا مختارًا من بين أكثر من 80 مشروعًا منجزًا.`}`}><PortfolioDownload /></EditorialHeader>
+    <EditorialHeader eyebrow={copy.pages.projects.eyebrow} title={copy.pages.projects.title} intro={`${copy.pages.projects.intro} ${locale === 'en' ? `${publishedProjects.length} selected projects are shown here. SUMMIT has completed more than 80.` : `نعرض هنا ${publishedProjects.length} مشروعًا مختارًا، وقد أنجزت سوميت أكثر من 80 مشروعًا.`}`}><PortfolioDownload /></EditorialHeader>
     <section className="portfolio-category-showcase" aria-labelledby="portfolio-category-heading">
       <div className="portfolio-category-intro"><p className="eyebrow">{locale === 'en' ? 'Explore by discipline' : 'استكشف حسب التخصص'}</p><h2 id="portfolio-category-heading">{locale === 'en' ? 'Four disciplines. One standard of execution.' : 'أربعة تخصصات. معيار واحد للتنفيذ.'}</h2></div>
       <div className="portfolio-category-grid">{categoryCards.map((card, index) => <button key={card.category} type="button" className="portfolio-category-card" aria-pressed={filter === card.category} aria-controls="project-grid" onClick={() => chooseFilter(card.category)}>
         <img src={sitePath(card.image)} srcSet={card.srcSet.split(', ').map((item) => `${sitePath(item.split(' ')[0])} ${item.split(' ')[1]}`).join(', ')} sizes="50vw" alt="" loading="lazy" fetchPriority="low" decoding="async" aria-hidden="true" />
         <span className="portfolio-category-shade" aria-hidden="true" />
         <span className="portfolio-category-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="portfolio-category-copy"><strong>{categoryLabels[locale][card.category]}</strong><span>{String(categoryCount(card.category)).padStart(2, '0')} {copy.labels.projects}</span></span>
+        <span className="portfolio-category-copy"><strong>{categoryLabels[locale][card.category]}</strong><span>{projectCount(categoryCount(card.category), locale).number} {projectCount(categoryCount(card.category), locale).noun}</span></span>
         <span className="portfolio-category-action" aria-hidden="true">↘</span>
       </button>)}</div>
     </section>
-    <div className="portfolio-toolbar"><p>{String(filtered.length).padStart(2, '0')} <span>{copy.labels.projects}</span></p><div role="group" aria-label={copy.actions.filter} className="portfolio-filters">{projectFilters.map((category) => <button data-magnetic key={category} type="button" aria-pressed={filter === category} aria-controls="project-grid" onClick={() => chooseFilter(category)}><span>{filterLabel(category, locale, copy.actions.all)}</span><b aria-hidden="true">{String(categoryCount(category)).padStart(2, '0')}</b></button>)}</div></div>
+    <div className="portfolio-toolbar"><p>{projectCount(filtered.length, locale).number} <span>{projectCount(filtered.length, locale).noun}</span></p><div role="group" aria-label={copy.actions.filter} className="portfolio-filters">{projectFilters.map((category) => <button data-magnetic key={category} type="button" aria-pressed={filter === category} aria-controls="project-grid" onClick={() => chooseFilter(category)}><span>{filterLabel(category, locale, copy.actions.all)}</span><b aria-hidden="true">{projectCount(categoryCount(category), locale).number}</b></button>)}</div></div>
     <div id="project-grid" ref={gridRef} className="portfolio-grid" aria-live="polite">{filtered.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
     <aside className="portfolio-contact"><p className="eyebrow">{copy.labels.contact}</p><h2>{locale === 'en' ? 'Every project begins with a clear brief.' : 'يبدأ كل مشروع بمتطلبات واضحة.'}</h2><WhatsAppAction intent="quote" className="text-link whatsapp-inline-action">{copy.actions.enquire}</WhatsAppAction></aside>
   </Container></section></PageFrame>
@@ -152,8 +157,8 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   const isBeit = project.slug === 'beit-al-razzaz'
   const overviewLabel = locale === 'en' ? 'Project Overview' : 'نظرة عامة على المشروع'
   const factLabels = locale === 'en'
-    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', executionDuration: 'Duration', bua: 'Built-up area', area: 'Area', year: 'Year' }
-    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', executionDuration: 'مدة التنفيذ', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة' }
+    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', executionDuration: 'Duration', bua: 'Built-up area', area: 'Area', year: 'Year', status: 'Status' }
+    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', executionDuration: 'مدة التنفيذ', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة', status: 'الحالة' }
   const facts = [
     project.client ? { label: factLabels.client, value: project.client[locale] } : null,
     project.partner ? { label: factLabels.partner, value: project.partner[locale] } : null,
@@ -162,6 +167,7 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     project.duration ? { label: project.slug === 'modern-business-innovator' ? factLabels.executionDuration : factLabels.duration, value: project.duration[locale] } : null,
     project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' || project.slug === 'modern-business-innovator' ? factLabels.area : factLabels.bua, value: project.bua[locale] } : null,
     project.year ? { label: factLabels.year, value: project.year } : null,
+    project.inProgress ? { label: factLabels.status, value: inProgressLabel[locale] } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>
     <Breadcrumbs items={[{ label: copy.nav.home, href: routePath(locale) }, { label: copy.nav.projects, href: routePath(locale, 'projects') }, { label: project.title[locale] }]} />
@@ -230,11 +236,11 @@ function ProjectGallery({ project, locale }: { project: PortfolioProject; locale
   return <>
     <button type="button" className="detail-cover gallery-trigger" onClick={() => setActive(0)} aria-label={`${copy.actions.explore}: ${project.title[locale]}`}>
       <img src={sitePath(project.cover.src)} srcSet={responsiveSrcSet(project.cover)} sizes="100vw" alt={project.cover.alt[locale]} width={project.cover.width ?? 1536} height={project.cover.height ?? 1024} fetchPriority="high" decoding="async" style={{ objectFit: project.cover.fit ?? 'cover', objectPosition: project.cover.position ?? 'center' }} />
-      {images.length > 1 ? <span className="gallery-count">{locale === 'en' ? 'View gallery' : 'عرض المعرض'} <b>{String(images.length).padStart(2, '0')}</b></span> : null}
+      {images.length > 1 ? <span className="gallery-count">{locale === 'en' ? 'View gallery' : 'عرض الصور'} <b>{String(images.length).padStart(2, '0')}</b></span> : null}
     </button>
-    {images.length > 1 ? <MediaCarousel images={carouselImages} locale={locale} label={locale === 'en' ? `${project.title.en} project gallery` : `معرض صور مشروع ${project.title.ar}`} className="detail-gallery-carousel" onSelect={(index) => setActive(index + 1)} /> : null}
+    {images.length > 1 ? <MediaCarousel images={carouselImages} locale={locale} label={locale === 'en' ? `${project.title.en} project gallery` : `معرض صور مشروع ${project.title.ar}`} className="detail-gallery-carousel" countOffset={1} onSelect={(index) => setActive(index + 1)} /> : null}
     <dialog ref={dialog} className="portfolio-lightbox" aria-label={copy.labels.projects} onClose={close} onClick={(event) => { if (event.target === dialog.current) close() }} onKeyDown={(event) => { if (event.key === 'ArrowRight') { event.preventDefault(); step(1) } if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1) } }}>
-      <div className="lightbox-toolbar"><span>{active === null ? '' : `${String(active + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`}</span><span className="lightbox-progress" aria-hidden="true"><i style={{ transform: `scaleX(${active === null ? 0 : (active + 1) / images.length})` }} /></span><button data-magnetic type="button" onClick={close} aria-label={locale === 'en' ? 'Close gallery' : 'إغلاق المعرض'}>×</button></div>
+      <div className="lightbox-toolbar"><span dir="ltr">{active === null ? '' : `${String(active + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`}</span><span className="lightbox-progress" aria-hidden="true"><i style={{ transform: `scaleX(${active === null ? 0 : (active + 1) / images.length})` }} /></span><button data-magnetic type="button" onClick={close} aria-label={locale === 'en' ? 'Close gallery' : 'إغلاق المعرض'}>×</button></div>
       {active !== null && images[active] ? <figure><img src={sitePath(images[active].src)} srcSet={responsiveSrcSet(images[active])} sizes={lightboxSizes(images[active])} alt={images[active].alt[locale]} decoding="async" /><figcaption>{images[active].alt[locale]}</figcaption></figure> : null}
       {images.length > 1 ? <div className="lightbox-controls"><button data-magnetic type="button" onClick={() => step(-1)} aria-label={locale === 'en' ? 'Previous image' : 'الصورة السابقة'}>←</button><button data-magnetic type="button" onClick={() => step(1)} aria-label={locale === 'en' ? 'Next image' : 'الصورة التالية'}>→</button></div> : null}
     </dialog>

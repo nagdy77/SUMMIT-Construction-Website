@@ -184,7 +184,7 @@ export function EntranceIntro({ locale, onRevealHero, onComplete }: EntranceIntr
 
         <span data-intro-horizon className="mt-5 h-px w-28 bg-summit-gold/80 sm:w-36" aria-hidden="true" />
         <p data-intro-label className="mt-5 text-center font-body text-[0.56rem] font-semibold uppercase tracking-[0.3em] text-summit-stone sm:text-[0.625rem]">
-          {locale === 'en' ? 'Construction · Restoration · Fit-out' : 'إنشاءات · ترميم · تشطيبات'}
+          {locale === 'en' ? 'Construction · Restoration · Fit-Out' : 'إنشاءات · ترميم · تشطيبات'}
         </p>
       </div>
 

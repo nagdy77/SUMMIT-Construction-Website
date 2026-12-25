@@ -522,7 +522,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
 
       gsap.set(openingImage, { scale: 1.065 })
       gsap.set(openingCopy, { autoAlpha: 0, y: 20 })
-      gsap.set(openingLines, { autoAlpha: 1, yPercent: 115 })
+      gsap.set(openingLines, { autoAlpha: 1, yPercent: 140 })
 
       if (!entranceReady) return
 
@@ -679,7 +679,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
                       </span>
                     ) : null}
                     {slide.lines.map((line, lineIndex) => (
-                      <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.08em]">
+                      <span key={line} aria-hidden="true" className="-mb-[0.22em] block overflow-hidden pb-[0.3em]">
                         <span
                           data-hero-line
                           className={`block ${lineIndex === slide.accentLine ? 'hero-headline__accent' : ''}`}
@@ -749,7 +749,7 @@ export function Hero({ entranceReady = true }: HeroProps) {
 
       <Container data-hero-navigation className="pointer-events-none absolute inset-x-0 bottom-0 z-30 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-8 [@media(max-height:640px)]:pb-3">
         <div className="grid grid-cols-[auto_minmax(1rem,1fr)_auto] items-end gap-3 border-t border-white/25 pt-5 sm:gap-8 [@media(max-height:640px)]:pt-3">
-          <div className="flex items-baseline gap-2 font-display tabular-nums">
+          <div dir="ltr" className="flex items-baseline gap-2 font-display tabular-nums">
             <span className="text-xl font-medium text-summit-gold sm:text-2xl">{formatSlideNumber(activeIndex)}</span>
             <span className="text-[0.625rem] tracking-[0.12em] text-summit-stone">/ {String(localizedSlides.length).padStart(2, '0')}</span>
           </div>

@@ -17,7 +17,7 @@ export const staticRoutePaths = [
   ]),
 ]
 
-const indexableBasePages = ['', 'about/', 'services/', 'projects/', 'clients/', 'contact/']
+const indexableBasePages = ['', 'about/', 'services/', 'projects/', 'clients/', 'contact/', 'privacy/']
 const indexableProjects = portfolioProjects.filter((project) => project.state === 'published')
 
 export const indexableRoutePaths = [

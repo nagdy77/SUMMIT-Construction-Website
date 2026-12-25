@@ -21,8 +21,8 @@ const structure: Record<Locale, StructureCopy> = {
     heading: 'Organisational Structure',
     leadership: 'Executive Leadership',
     founders: [
-      { name: 'Ahmed El Esawy', role: 'Founder' },
-      { name: 'Mohamed Abdel Moniem Haroun', role: 'Co-Founder' },
+      { name: 'Ahmed Elesawy', role: 'Founder' },
+      { name: 'Mohamed Abdel Moniem Haron', role: 'Co-Founder' },
     ],
     departments: [
       {

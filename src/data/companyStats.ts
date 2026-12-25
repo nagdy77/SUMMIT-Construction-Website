@@ -9,7 +9,7 @@ export const companyStatistics = [
     suffix: '+',
     unit: { en: '', ar: '' },
     label: { en: 'Years of combined founders’ experience', ar: 'عامًا من خبرة المؤسسين مجتمعةً' },
-    note: { en: 'Company established 2018', ar: 'تأسست الشركة عام ٢٠١٨' },
+    note: { en: 'Company established 2018', ar: 'تأسست الشركة عام 2018' },
   },
   {
     id: 'projects',
@@ -17,7 +17,7 @@ export const companyStatistics = [
     suffix: '+',
     unit: { en: '', ar: '' },
     label: { en: 'Completed Projects', ar: 'مشروعًا منجزًا' },
-    note: { en: `${projects.length} selected projects shown on this website`, ar: `${projects.length.toLocaleString('ar-EG')} مشروعًا مختارًا معروضًا في الموقع` },
+    note: { en: `${projects.length} selected projects shown on this website`, ar: `${projects.length} مشروعًا مختارًا معروضًا في الموقع` },
   },
   {
     id: 'area',

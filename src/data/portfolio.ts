@@ -2,6 +2,12 @@ import { projects, type LocalizedProjectValue, type ProjectCategory, type Projec
 
 export type Locale = 'en' | 'ar'
 export type { ProjectCategory }
+
+/** Public names of the four disciplines. The keys are internal and stay fixed. */
+export const categoryLabels: Record<Locale, Record<ProjectCategory, string>> = {
+  en: { 'Heritage Restoration': 'Heritage Restoration', Construction: 'Construction', 'Residential Fit-Out': 'Residential Fit-Out', 'Retail Fit-Out': 'Commercial & Retail Fit-Out' },
+  ar: { 'Heritage Restoration': 'ترميم التراث', Construction: 'الإنشاءات', 'Residential Fit-Out': 'التشطيبات السكنية', 'Retail Fit-Out': 'التشطيبات التجارية' },
+}
 export type ProjectState = 'published' | 'pending-media' | 'awaiting-client-correction'
 
 export type PortfolioImage = {
@@ -23,6 +29,7 @@ export type PortfolioProject = {
   state: ProjectState
   category: ProjectCategory
   categoryStatus: 'confirmed' | 'tentative'
+  inProgress: boolean
   location: Record<Locale, string> | null
   client: Record<Locale, string> | null
   partner: Record<Locale, string> | null
@@ -144,8 +151,8 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'الأسقف المعلقة في داون تاون 1 مول | سوميت للإنشاءات',
     },
     description: {
-      en: 'SUMMIT was awarded the suspended ceiling works at Downtown 1 Mall in the New Administrative Capital’s commercial district for El Mohandas Construction.',
-      ar: 'أُسندت إلى سوميت أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة لصالح المهندس للإنشاءات.',
+      en: 'SUMMIT completed the suspended ceiling works at Downtown 1 Mall in the New Administrative Capital’s commercial district for El Mohandas Construction.',
+      ar: 'أنجزت سوميت أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة لصالح المهندس للإنشاءات.',
     },
   },
   'soma-bay': {
@@ -253,6 +260,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     state: project.pendingMedia && !mediaOnly ? 'pending-media' : correctionPending ? 'awaiting-client-correction' : 'published',
     category: project.category,
     categoryStatus: project.categoryStatus ?? 'confirmed',
+    inProgress: project.inProgress ?? false,
     location: localizedValue(project.specifications.location),
     client: localizedValue(project.specifications.client),
     partner: localizedValue(project.specifications.partner ?? null),

@@ -164,7 +164,7 @@ export function Header() {
             decoding="async"
             className="header-logo h-[3.35rem] w-[3.75rem] object-contain"
           />
-          <span className="header-tagline hidden border-l border-[var(--color-border)] pl-4 text-[0.54rem] font-semibold uppercase leading-5 tracking-[0.22em] text-[var(--color-muted)] sm:block">{locale === 'en' ? <>Construction<br />Restoration · Fit-out</> : <>إنشاءات<br />ترميم · تشطيبات</>}</span>
+          <span className="header-tagline hidden border-l border-[var(--color-border)] pl-4 text-[0.54rem] font-semibold uppercase leading-5 tracking-[0.22em] text-[var(--color-muted)] sm:block">{locale === 'en' ? <>Construction<br />Restoration · Fit-Out</> : <>إنشاءات<br />ترميم · تشطيبات</>}</span>
         </a>
         <div className="header-actions flex items-center gap-2 lg:gap-4">
           <nav aria-label={locale === 'en' ? 'Main navigation' : 'التنقل الرئيسي'} className="hidden items-center gap-2 xl:flex xl:gap-3 2xl:gap-5">

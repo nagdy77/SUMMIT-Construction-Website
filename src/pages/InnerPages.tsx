@@ -219,9 +219,9 @@ export function AboutPage() {
       { label: 'Values', title: 'Quality through considered execution.', body: 'Sustainability · Innovation · Quality · Commitment · Collaboration · Excellence' },
     ]
     : [
-      { label: 'الرؤية', title: 'نبني المستقبل بروح التراث.', body: 'جذور مصرية. ورؤية للمستقبل.' },
+      { label: 'الرؤية', title: 'نبني المستقبل بروح التراث.', body: 'أن نُعرف بأعمال إنشائية مبتكرة ومستدامة وعالية الجودة.' },
       { label: 'المهمة', title: 'الإنشاء والترميم بقيمة تدوم.', body: 'تقديم خدمات إنشائية وترميم متميزة للقطاعات السكنية والتجارية والصناعية.' },
-      { label: 'القيم', title: 'الخامات. التنفيذ. الاستدامة.', body: 'الاهتمام بالخامات والتنفيذ والاستدامة.' },
+      { label: 'القيم', title: 'الجودة من خلال التنفيذ المدروس.', body: 'الاستدامة · الابتكار · الجودة · الالتزام · التعاون · التميز' },
     ]
   // Condensed from "Why choose us" in the company profile; no claims beyond it.
   const commitments = isEnglish
@@ -297,7 +297,7 @@ export function ServicesPage() {
       <div className="formal-disciplines-heading" data-reveal><p className="eyebrow">{locale === 'en' ? 'Main services' : 'الخدمات الرئيسية'}</p><h2 id="formal-disciplines-title">{locale === 'en' ? 'Four connected disciplines' : 'أربعة تخصصات مترابطة'}</h2></div>
       <div className="formal-disciplines-grid">{home.services.cards.map((discipline, index) => <article key={discipline.name} data-reveal><span>0{index + 1}</span><h3>{discipline.name}</h3><p>{discipline.description}</p></article>)}</div>
     </section>
-    <figure className="editorial-panorama" data-image-reveal><div data-parallax><EditorialImageView image={images.constructionWide} sizes="100vw" /></div><figcaption><span>01 / 04</span>{locale === 'en' ? 'Oriana Villas, Cairo Festival City: external finishing for 12 villas' : 'فلل أوريانا، كايرو فيستيفال سيتي: التشطيبات الخارجية لعدد 12 فيلا'}</figcaption></figure>
+    <figure className="editorial-panorama" data-image-reveal><div data-parallax><EditorialImageView image={images.constructionWide} sizes="100vw" /></div><figcaption><span dir="ltr">01 / 04</span>{locale === 'en' ? 'Oriana Villas, Cairo Festival City: external finishing for 12 villas' : 'فلل أوريانا، كايرو فيستيفال سيتي: التشطيبات الخارجية لعدد 12 فيلا'}</figcaption></figure>
     <div className="service-landing-label" data-reveal><p className="eyebrow">{locale === 'en' ? 'Our services in detail' : 'خدماتنا بالتفصيل'}</p><p>{locale === 'en' ? 'See the scope of each service and the projects we have delivered.' : 'تعرّف على نطاق كل خدمة والمشروعات التي نفذناها.'}</p></div>
     <div className="services-index-list">{copy.serviceDetails.map((service) => {
       const visual = serviceVisuals[service.slug]
@@ -349,6 +349,9 @@ export function ServiceDetailPage({ slug }: { slug?: string }) {
   </Container></article></PageFrame>
 }
 
+/** Clients named on the project pages whose logos are not in the carousel. */
+const clientsWithoutLogo = ['beit-al-razzaz', 'bcbg', 'voda', 'down-town-1']
+
 export function ClientsPage() {
   const locale = useLocale()
   const copy = useCopy()
@@ -368,6 +371,7 @@ export function ClientsPage() {
           label={locale === 'en' ? 'SUMMIT client logos' : 'شعارات عملاء سوميت'}
           variant="clients"
         />
+        <p className="client-names"><span>{locale === 'en' ? 'Also' : 'ومن عملائنا أيضًا'}</span>{clientsWithoutLogo.map((slug) => portfolioProjects.find((project) => project.slug === slug)?.client?.[locale]).filter(Boolean).map((name) => <bdi key={name}>{name}</bdi>)}</p>
       </section>
       <section className="client-logo-group" aria-labelledby="partners-category-heading" data-reveal>
         <header className="client-logo-group-heading">

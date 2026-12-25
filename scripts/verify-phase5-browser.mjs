@@ -173,8 +173,8 @@ try {
 
   await navigate('/en/services/')
   assert.deepEqual(await evaluate(`(() => ({ disciplines: [...document.querySelectorAll('.formal-disciplines-grid h3')].map((node) => node.textContent), pages: [...document.querySelectorAll('.service-index-row h2')].map((node) => node.textContent) }))()`), {
-    disciplines: ['Restoration', 'Residential Fit-Out', 'Retail Fit-Out', 'Construction'],
-    pages: ['Restoration', 'Residential Fit-Out', 'Retail Fit-Out', 'Construction'],
+    disciplines: ['Restoration', 'Residential Fit-Out', 'Commercial & Retail Fit-Out', 'Construction'],
+    pages: ['Restoration', 'Residential Fit-Out', 'Commercial & Retail Fit-Out', 'Construction'],
   })
 
   await navigate('/en/projects/')

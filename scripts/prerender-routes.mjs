@@ -61,7 +61,7 @@ try {
       },
       privacy: {
         title: 'Privacy Policy | SUMMIT Construction',
-        description: 'Read the SUMMIT Construction website privacy policy covering enquiries, local preferences, analytics and third-party services.',
+        description: 'Read the SUMMIT Construction website privacy policy covering enquiries, local preferences and third-party services.',
       },
     },
     ar: {
@@ -91,7 +91,7 @@ try {
       },
       privacy: {
         title: 'سياسة الخصوصية | سوميت للإنشاءات',
-        description: 'اقرأ سياسة خصوصية موقع سوميت للإنشاءات المتعلقة بالاستفسارات والتفضيلات المحلية والتحليلات وخدمات الجهات الخارجية.',
+        description: 'اقرأ سياسة خصوصية موقع سوميت للإنشاءات المتعلقة بالاستفسارات والتفضيلات المحلية وخدمات الجهات الخارجية.',
       },
     },
   }
@@ -111,8 +111,8 @@ try {
         description: 'SUMMIT delivers residential finishing and turnkey fit-out services in Egypt, with coordinated execution and attention to detail.',
       },
       'retail-fit-out': {
-        title: 'Retail Fit-Out in Egypt | SUMMIT Construction',
-        description: 'SUMMIT delivers retail fit-out in Egypt, including finishing works and coordinated MEP scope for stores and commercial interiors.',
+        title: 'Commercial & Retail Fit-Out in Egypt | SUMMIT',
+        description: 'SUMMIT delivers commercial and retail fit-out in Egypt, including finishing works and coordinated MEP scope for offices, stores and commercial interiors.',
       },
     },
     ar: {
@@ -287,7 +287,9 @@ try {
       .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, `$1${escapeHtml(title)}$2`)
       .replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/?>)/, `$1${escapeHtml(description)}$2`)
       .replace('</head>', `    ${seoTags(route, details)}\n  </head>`)
-      .replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/, `<div id="root" data-prerendered="true">${markup}</div>\n  </body>`)
+      // The email_off comments stop Cloudflare from masking the public email address as "[email protected]",
+      // which hides it without JavaScript and makes the page differ from what React expects.
+      .replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/, () => `<!--email_off--><div id="root" data-prerendered="true">${markup}</div><!--/email_off-->\n  </body>`)
     await mkdir(path.dirname(filePath), { recursive: true })
     await writeFile(filePath, html)
   }

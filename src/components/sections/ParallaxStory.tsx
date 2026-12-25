@@ -152,7 +152,7 @@ export function ParallaxStory() {
             {copy.title[0]} <span className="editorial-accent text-summit-gold">{copy.title[1]}</span>
           </h2>
           <p data-story-copy className="mt-7 max-w-[34rem] font-body text-sm leading-7 text-summit-stone sm:mt-9 sm:text-base sm:leading-8">
-            Projects are shaped through proportion, material, and light — from the language of heritage to the precision of contemporary construction.
+            {copy.body}
           </p>
         </div>
 

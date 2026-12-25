@@ -15,7 +15,7 @@ export function PortfolioDownload({ className = '' }: { className?: string }) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
         <span>{isEnglish ? 'Download our portfolio' : 'حمّل ملف أعمالنا'}</span>
       </a>
-      <span className="portfolio-download__meta">{isEnglish ? 'PDF · 24 MB' : 'ملف PDF بالإنجليزية · 24 ميجابايت'}</span>
+      <span className="portfolio-download__meta">{isEnglish ? 'PDF · 5.6 MB' : 'ملف PDF بالإنجليزية · 5.6 ميجابايت'}</span>
     </p>
   )
 }

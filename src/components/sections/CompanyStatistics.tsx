@@ -46,7 +46,8 @@ export function CompanyStatistics() {
     }
   }, [])
 
-  const numberFormatter = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'ar-EG')
+  // Both languages use the same digits (0-9), as everywhere else on the site.
+  const numberFormatter = new Intl.NumberFormat('en-US')
 
   return <section
     ref={sectionRef}

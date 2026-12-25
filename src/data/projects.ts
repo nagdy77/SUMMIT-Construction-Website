@@ -36,6 +36,8 @@ export type ProjectRecord = {
   title: { en: string; ar: string | null }
   category: ProjectCategory
   categoryStatus?: ProjectCategoryStatus
+  /** Still being built. Projects without this are completed. */
+  inProgress?: boolean
   inboxFolder: string
   historicalBackground: LocalizedProjectValue | null
   sourceOverview: string
@@ -57,7 +59,7 @@ export const projects: readonly ProjectRecord[] = [
     id: 'mohamed-ali-palace', slug: 'mohamed-ali-palace', title: { en: 'Mohamed Ali Palace', ar: 'قصر محمد علي' }, category: 'Heritage Restoration',
     inboxFolder: 'project-inbox/heritage-restoration/mohamed-ali-palace/',
     historicalBackground: {
-      en: 'Qasr Al-Fusqiya in Shubra is a significant historical landmark built in 1808. It symbolizes the era of Muhammad Ali Pasha and represents a key chapter in modern Egyptian history.',
+      en: 'Qasr Al-Fusqiya in Shubra is a significant historical landmark built in 1808. It symbolizes the era of Mohamed Ali Pasha and represents a key chapter in modern Egyptian history.',
       ar: 'يُعد قصر الفسقية في شبرا معلمًا تاريخيًا بارزًا شُيّد عام 1808. ويرمز إلى عصر محمد علي باشا، ويمثل فصلًا محوريًا في تاريخ مصر الحديث.',
     },
     sourceOverview: 'Summit Construction, together with its distinguished partner The Stone Shop, was assigned to restore all marble works in Al-Fusqiya Palace in Shubra. The project covered a total area of approximately 4,000 m² of Italian Carrara marble and was delivered on schedule and to the highest standards of quality and craftsmanship.',
@@ -66,14 +68,14 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'أسندت شركة رواد الهندسة الحديثة، بصفتها العميل، إلى سوميت للإنشاءات ترميم جميع أعمال الرخام في قصر الفسقية بقصر محمد علي في شبرا، بالتعاون مع The Stone Shop شريكًا في التنفيذ. وشمل المشروع مساحة إجمالية تُقدّر بنحو 4,000 م² من رخام كرارا الإيطالي، وقد جرى تسليمه وفق البرنامج الزمني المحدد وبأعلى معايير الجودة والحرفية.',
     },
     shortOverview: {
-      en: 'Restoration of all marble works at Al-Fasqiya Palace in Shubra El-Kheima: about 4,000 m² of Italian Carrara marble. Carried out with our partner The Stone Shop and delivered on schedule to a high standard of craftsmanship.',
-      ar: 'ترميم كامل لأعمال الرخام في قصر الفسقية بشبرا الخيمة، بمساحة نحو 4000 م² من رخام كرارا الإيطالي. نُفّذ المشروع بالشراكة مع شركة The Stone Shop، وسُلّم في موعده المحدد بأعلى مستوى من الجودة.',
+      en: 'Restoration of all marble works at Al-Fusqiya Palace in Shubra El-Kheima: about 4,000 m² of Italian Carrara marble. Carried out with our partner The Stone Shop and delivered on schedule to a high standard of craftsmanship.',
+      ar: 'ترميم كامل لأعمال الرخام في قصر الفسقية بشبرا الخيمة، بمساحة نحو 4,000 م² من رخام كرارا الإيطالي. نُفّذ المشروع بالشراكة مع شركة The Stone Shop، وسُلّم في موعده المحدد بأعلى مستوى من الجودة.',
     },
     specifications: {
       client: { en: 'Rowad Modern Engineering', ar: 'رواد الهندسة الحديثة' },
       partner: 'The Stone Shop',
       scope: { en: 'Renovation of all marble works in Al-Fusqiya Palace', ar: 'ترميم جميع أعمال الرخام في قصر الفسقية' },
-      location: { en: 'Muhammad Ali Palace, Shubra', ar: 'قصر الفسقية بقصر محمد علي، شبرا' },
+      location: { en: 'Mohamed Ali Palace, Shubra', ar: 'قصر الفسقية بقصر محمد علي، شبرا' },
       projectDuration: { en: '12 months', ar: '12 شهرًا' },
       bua: '4,000 m²',
     },
@@ -94,7 +96,7 @@ export const projects: readonly ProjectRecord[] = [
     specifications: {
       client: { en: 'Ministry of Tourism and Antiquities', ar: 'وزارة السياحة والآثار' },
       scope: { en: 'Restoration and rehabilitation of the house at the northeastern corner', ar: 'ترميم وتأهيل المنزل الواقع بالركن الشمالي الشرقي' },
-      location: { en: 'Al Darb Al Ahmar, Cairo', ar: 'الدرب الأحمر، القاهرة' },
+      location: { en: 'Darb Al-Ahmar, Cairo', ar: 'الدرب الأحمر، القاهرة' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['beit-al-razzaz'],
@@ -201,8 +203,8 @@ export const projects: readonly ProjectRecord[] = [
     inboxFolder: 'public/assets/projects/portfolio/DownTown 1/', historicalBackground: null,
     sourceOverview: 'SUMMIT Construction has been awarded the suspended ceiling works for the Downtown Mall in the New Administrative Capital’s commercial district, in recognition of its proven expertise in commercial finishing.',
     publicOverview: {
-      en: 'SUMMIT Construction has been awarded the suspended ceiling works for Downtown 1 Mall in the commercial district of the New Administrative Capital, in recognition of its proven expertise in commercial finishing.',
-      ar: 'أُسندت إلى سوميت للإنشاءات أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة، تقديرًا لخبرتها المشهود لها في مجال التشطيبات التجارية.',
+      en: 'SUMMIT Construction completed the suspended ceiling works for Downtown 1 Mall in the commercial district of the New Administrative Capital, which were awarded to it in recognition of its proven expertise in commercial finishing.',
+      ar: 'أنجزت سوميت للإنشاءات أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة، وقد أُسندت إليها تقديرًا لخبرتها المشهود لها في مجال التشطيبات التجارية.',
     },
     specifications: {
       // Arabic company name is a provisional translation pending official confirmation.
@@ -214,12 +216,12 @@ export const projects: readonly ProjectRecord[] = [
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['down-town-1'],
   },
   {
-    id: 'soma-bay', slug: 'soma-bay', title: { en: 'Soma Bay', ar: 'سوما باي' }, category: 'Construction',
+    id: 'soma-bay', slug: 'soma-bay', title: { en: 'Soma Bay', ar: 'سوما باي' }, category: 'Construction', inProgress: true,
     inboxFolder: 'public/assets/projects/portfolio/Somabay/Somabay/', historicalBackground: null,
     sourceOverview: 'SUMMIT Construction has been selected to execute a comprehensive scope of works, encompassing concrete works, building construction, plastering, and painting.',
     publicOverview: {
-      en: 'SUMMIT Construction has been selected to execute a comprehensive scope of works, encompassing concrete works, building construction, plastering and painting.',
-      ar: 'وقع الاختيار على سوميت للإنشاءات لتنفيذ نطاق متكامل من الأعمال، يشمل الأعمال الخرسانية وأعمال البناء والمحارة والدهانات.',
+      en: 'SUMMIT Construction was selected to execute a comprehensive scope of works, encompassing concrete works, building construction, plastering and painting.\n\nThe works are currently in progress.',
+      ar: 'وقع الاختيار على سوميت للإنشاءات لتنفيذ نطاق متكامل من الأعمال، يشمل الأعمال الخرسانية وأعمال البناء والمحارة والدهانات.\n\nوالأعمال قيد التنفيذ حاليًا.',
     },
     specifications: {
       // Arabic company name is a provisional translation pending official confirmation.

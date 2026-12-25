@@ -12,7 +12,7 @@ const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, mil
 
 const expected = {
   en: {
-    heading: 'Meet The Founders',
+    heading: 'Meet the Founders',
     alt: 'Black-and-white portrait of SUMMIT founders Ahmed Elesawy on the left and Mohamed Haron on the right',
     translationStatus: '',
     founders: [

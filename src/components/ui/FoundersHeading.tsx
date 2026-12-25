@@ -7,7 +7,7 @@ type FoundersHeadingProps = {
 }
 
 const foundersHeadingCopy = {
-  en: { lead: 'Meet The', emphasis: 'Founders', full: 'Meet The Founders' },
+  en: { lead: 'Meet the', emphasis: 'Founders', full: 'Meet the Founders' },
   ar: { lead: 'تعرّف إلى', emphasis: 'المؤسسين', full: 'تعرّف إلى المؤسسين' },
 } as const
 

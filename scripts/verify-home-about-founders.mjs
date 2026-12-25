@@ -184,7 +184,7 @@ try {
         assert.ok(metrics.imageAlt.includes(locale === 'en' ? 'Ahmed Elesawy' : 'أحمد العيسوي'))
         assert.equal(metrics.objectFit, 'contain')
         assert.ok(Math.abs(metrics.frameRatio - (4 / 3)) < 0.015, 'Executive frame must preserve the portrait ratio')
-        assert.equal(metrics.foundersHeading, locale === 'en' ? 'Meet The Founders' : 'تعرّف إلى المؤسسين')
+        assert.equal(metrics.foundersHeading, locale === 'en' ? 'Meet the Founders' : 'تعرّف إلى المؤسسين')
         assert.equal(metrics.foundersHeadingParts, 2)
         assert.equal(metrics.foundersHeadingTextAlign, 'center')
         assert.equal(metrics.foundersHeadingAboveImage, true)

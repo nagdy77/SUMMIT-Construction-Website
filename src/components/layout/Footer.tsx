@@ -25,8 +25,8 @@ export function Footer() {
           <address className="footer-address">{COMPANY_ADDRESS[locale]}</address>
           <SocialLinks />
         </div>
-        <nav aria-label={copy.nav.home} className="grid grid-cols-2 gap-x-8 gap-y-2 sm:justify-self-end lg:col-span-6 lg:grid-cols-4 lg:justify-self-stretch">
-          {footerNavigation.map((item) => <a key={item.page} className="flex min-h-11 items-center font-body text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]" href={routePath(locale, item.page)}>{item.label}</a>)}
+        <nav aria-label={copy.nav.home} className="grid grid-cols-[repeat(2,auto)] justify-start gap-x-8 gap-y-2 sm:justify-self-end lg:col-span-6 lg:grid-cols-[repeat(3,auto)] lg:justify-self-center xl:grid-cols-[repeat(4,auto)]">
+          {footerNavigation.map((item) => <a key={item.page} className="flex min-h-11 items-center whitespace-nowrap font-body text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]" href={routePath(locale, item.page)}>{item.label}</a>)}
         </nav>
         <p className="font-body text-[0.6875rem] leading-5 text-[var(--color-muted)] sm:col-span-2 lg:col-span-3 lg:text-right rtl:lg:text-left">© {new Date().getFullYear()} SUMMIT Construction.<br />{locale === 'en' ? 'Egyptian joint stock company, established 2018.' : 'شركة مساهمة مصرية، تأسست عام 2018.'}<br />{locale === 'en' ? 'Commercial Register No.' : 'سجل تجاري رقم'} <bdi dir="ltr" className="whitespace-nowrap">{COMMERCIAL_REGISTER_NUMBER}</bdi><br />{locale === 'en' ? 'Tax / VAT Registration No.' : 'رقم التسجيل الضريبي'} <bdi dir="ltr" className="whitespace-nowrap">{TAX_REGISTRATION_NUMBER}</bdi><br />{locale === 'en' ? 'All rights reserved.' : 'جميع الحقوق محفوظة.'}</p>
       </Container>

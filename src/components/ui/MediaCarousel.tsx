@@ -19,6 +19,8 @@ type MediaCarouselProps = {
   locale: 'en' | 'ar'
   label: string
   className?: string
+  /** Photographs of the same gallery shown before this carousel (the page cover), so the counter matches the full gallery. */
+  countOffset?: number
   onSelect?: (index: number) => void
 }
 
@@ -26,7 +28,7 @@ type CarouselCopy = { image: CarouselMedia; logicalIndex: number; copy: 'prefix'
 
 const mod = (value: number, length: number) => ((value % length) + length) % length
 
-export function MediaCarousel({ images, locale, label, className = '', onSelect }: MediaCarouselProps) {
+export function MediaCarousel({ images, locale, label, className = '', countOffset = 0, onSelect }: MediaCarouselProps) {
   const rootRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const stepRef = useRef(0)
@@ -255,7 +257,7 @@ export function MediaCarousel({ images, locale, label, className = '', onSelect 
 
   return <section ref={rootRef} className={`media-carousel ${className}`.trim()} dir={rtl ? 'rtl' : 'ltr'} role="region" aria-roledescription="carousel" aria-label={label} data-carousel-current={current + 1} data-carousel-autoplay={status} data-carousel-visible={visible ? 'true' : 'false'}>
     <div className="media-carousel__toolbar">
-      <p className="media-carousel__counter" aria-live={interactionPaused ? 'polite' : 'off'}><span>{String(current + 1).padStart(2, '0')}</span><i aria-hidden="true">/</i><b>{String(images.length).padStart(2, '0')}</b></p>
+      <p className="media-carousel__counter" dir="ltr" aria-live={interactionPaused ? 'polite' : 'off'}><span>{String(current + 1 + countOffset).padStart(2, '0')}</span><i aria-hidden="true">/</i><b>{String(images.length + countOffset).padStart(2, '0')}</b></p>
       {images.length > 1 ? <div className="media-carousel__controls">
         <button type="button" onClick={() => { interruptBriefly(); move(-1) }} aria-label={previousLabel}>{rtl ? '→' : '←'}</button>
         <button type="button" onClick={() => { interruptBriefly(); move(1) }} aria-label={nextLabel}>{rtl ? '←' : '→'}</button>

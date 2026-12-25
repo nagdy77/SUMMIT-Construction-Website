@@ -23,7 +23,7 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
     title: 'Privacy Policy',
     introduction: 'This policy explains how the SUMMIT Construction website handles information when you browse the site or contact us.',
     updatedLabel: 'Last updated',
-    updated: '22 December 2026',
+    updated: '25 December 2026',
     contentsLabel: 'Contents',
     emailPrompt: 'Privacy questions and requests may be sent to:',
     sections: [
@@ -54,18 +54,18 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
         ],
       },
       {
-        id: 'cookies-and-analytics',
-        title: 'Cookies and Analytics',
+        id: 'cookies-and-local-storage',
+        title: 'Cookies and Local Storage',
         paragraphs: [
-          'The website stores the selected appearance and any analytics-consent choice in local browser storage. These preferences are not used for advertising.',
-          'Analytics cookies are not set by default. Google Analytics can load only when the analytics service is enabled and consent has been recorded. If activated, Google may process website usage information under its own privacy terms.',
+          'The website stores the selected appearance, and whether you have already seen the opening animation, in local browser storage. These preferences are not used for advertising.',
+          'The website does not set analytics or advertising cookies.',
         ],
       },
       {
         id: 'third-party-services',
         title: 'Third-Party Services',
         paragraphs: [
-          'The website may rely on hosting, WhatsApp, email, and analytics providers. A provider receives information only when its service is used or enabled and processes that information under its own terms and privacy policy.',
+          'The website may rely on hosting, WhatsApp, and email providers. A provider receives information only when its service is used or enabled and processes that information under its own terms and privacy policy.',
           'SUMMIT does not control the independent privacy practices of third-party services. You should review the relevant provider terms when using those services.',
         ],
       },
@@ -99,7 +99,7 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
     title: 'سياسة الخصوصية',
     introduction: 'توضح هذه السياسة كيفية تعامل موقع سوميت للإنشاءات مع المعلومات عند تصفح الموقع أو التواصل معنا.',
     updatedLabel: 'آخر تحديث',
-    updated: '22 ديسمبر 2026',
+    updated: '25 ديسمبر 2026',
     contentsLabel: 'المحتويات',
     emailPrompt: 'يمكن إرسال أسئلة وطلبات الخصوصية إلى:',
     sections: [
@@ -130,18 +130,18 @@ export const privacyPolicyContent: Record<Locale, PrivacyPolicyContent> = {
         ],
       },
       {
-        id: 'cookies-and-analytics',
-        title: 'ملفات الارتباط والتحليلات',
+        id: 'cookies-and-local-storage',
+        title: 'ملفات الارتباط والتخزين المحلي',
         paragraphs: [
-          'يحفظ الموقع المظهر المختار وأي اختيار يتعلق بالموافقة على التحليلات في مساحة التخزين المحلية للمتصفح. ولا تُستخدم هذه التفضيلات لأغراض إعلانية.',
-          'لا تُفعّل ملفات ارتباط التحليلات افتراضيًا. ولا تعمل Google Analytics إلا عند تفعيل خدمة التحليلات وتسجيل الموافقة. وإذا فُعّلت، فقد تعالج Google معلومات استخدام الموقع وفق شروط الخصوصية الخاصة بها.',
+          'يحفظ الموقع المظهر المختار، وما إذا كنت قد شاهدت المقدمة المتحركة، في مساحة التخزين المحلية للمتصفح. ولا تُستخدم هذه التفضيلات لأغراض إعلانية.',
+          'لا يستخدم الموقع ملفات ارتباط للتحليلات أو للإعلانات.',
         ],
       },
       {
         id: 'third-party-services',
         title: 'خدمات الجهات الخارجية',
         paragraphs: [
-          'قد يعتمد الموقع على مزودي خدمات الاستضافة وواتساب والبريد الإلكتروني والتحليلات. ولا يتلقى المزود المعلومات إلا عند استخدام خدمته أو تفعيلها، ويعالجها وفق شروطه وسياسة الخصوصية الخاصة به.',
+          'قد يعتمد الموقع على مزودي خدمات الاستضافة وواتساب والبريد الإلكتروني. ولا يتلقى المزود المعلومات إلا عند استخدام خدمته أو تفعيلها، ويعالجها وفق شروطه وسياسة الخصوصية الخاصة به.',
           'لا تتحكم سوميت في ممارسات الخصوصية المستقلة للجهات الخارجية. ويُنصح بمراجعة شروط المزود المعني عند استخدام تلك الخدمات.',
         ],
       },

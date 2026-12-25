@@ -171,7 +171,7 @@ try {
 
     await evaluate("document.querySelector('.company-statistics').scrollIntoView({ block: 'center' }); true")
     await waitFor("document.querySelector('.company-statistics').dataset.entered === 'true'")
-    const expectedValues = locale === 'en' ? ['20', '80', '110,000'] : ['٢٠', '٨٠', '١١٠٬٠٠٠']
+    const expectedValues = ['20', '80', '110,000']
     await waitFor(`${JSON.stringify(expectedValues)}.every((value, index) => document.querySelectorAll('.company-statistic__value strong')[index].textContent === value)`, 6000)
     const labels = await evaluate("[...document.querySelectorAll('.company-statistic__label')].map((node) => node.textContent.trim())")
     assert.deepEqual(labels, locale === 'en'

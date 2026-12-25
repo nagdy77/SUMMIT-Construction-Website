@@ -8,7 +8,7 @@ import { Container } from '../ui/Container'
 import { Icon } from '../ui/Icon'
 import { SectionHeading } from '../ui/SectionHeading'
 import { useHomeCopy, useLocale } from '../../content/site'
-import { publishedProjects as allPortfolioProjects } from '../../data/portfolio'
+import { categoryLabels, publishedProjects as allPortfolioProjects } from '../../data/portfolio'
 import { routePath } from '../../lib/routes'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,13 +16,6 @@ gsap.registerPlugin(ScrollTrigger)
 const featuredProjectIds = ['mohamed-ali-palace', 'oriana-cairo-festival-city', 'marvel', 'desigual']
 const projects = featuredProjectIds.map((id) => allProjects.find((project) => project.id === id)).filter((project): project is (typeof allProjects)[number] => Boolean(project))
 const publishedProjects = projects.map((project) => allPortfolioProjects.find((item) => item.id === project.id)).filter((project): project is (typeof allPortfolioProjects)[number] => Boolean(project))
-const featuredCategoryLabels = {
-  'Heritage Restoration': 'ترميم التراث',
-  Construction: 'الإنشاءات',
-  'Residential Fit-Out': 'التشطيبات السكنية',
-  'Retail Fit-Out': 'التشطيبات التجارية',
-} as const
-
 type Selection = {
   projectIndex: number
   imageIndex: number
@@ -260,7 +253,7 @@ export function FeaturedProjects() {
         gsap.set(incoming, { opacity: 0, visibility: 'hidden', zIndex: 0 })
         setIsLoading(false)
         setGallery((previous) => ({ ...previous, pending: null }))
-        setLoadMessage('This photograph could not be displayed. Your current view has been kept.')
+        setLoadMessage(locale === 'en' ? 'This photograph could not be displayed. Your current view has been kept.' : 'تعذّر عرض هذه الصورة، فبقيت الصورة الحالية ظاهرة.')
         return
       }
 
@@ -483,7 +476,7 @@ export function FeaturedProjects() {
                     </span>
                     <span>
                       <span className="featured-project-navigation__category block font-body text-[0.5625rem] font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">
-                        {locale === 'ar' ? featuredCategoryLabels[project.category] : project.category}
+                        {categoryLabels[locale][project.category]}
                       </span>
                       <span className="featured-project-navigation__title mt-2 block font-display text-[clamp(1.35rem,2.2vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.045em]">
                         {publishedProjects[projectIndex].title[locale]}
@@ -547,7 +540,7 @@ export function FeaturedProjects() {
                 >
                   <Icon name="arrow-right" size={15} />
                 </button>
-                <p className="font-display text-sm tabular-nums sm:text-base" aria-hidden="true">
+                <p className="font-display text-sm tabular-nums sm:text-base" dir="ltr" aria-hidden="true">
                   <span className="text-summit-gold">{formatNumber(activeImageIndex)}</span>
                   <span className="mx-2 text-white/50">/</span>
                   {formatNumber(activeProject.images.length - 1)}
@@ -559,7 +552,7 @@ export function FeaturedProjects() {
               <div className="min-w-0">
                 <p data-project-active-copy className="flex items-center gap-2 font-body text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">
                   <Icon name={activeProjectIndex === 0 ? 'restoration' : activeProjectIndex === 1 ? 'construction' : 'renovation'} size={16} />
-                  {locale === 'ar' ? featuredCategoryLabels[activeProject.category] : activeProject.category}
+                  {categoryLabels[locale][activeProject.category]}
                 </p>
                 <h3 data-project-active-copy className="featured-project-summary__title project-title mt-2 max-w-3xl font-display text-[clamp(1.65rem,3vw,2.8rem)] font-medium leading-[1.02] tracking-[-0.045em] text-[var(--color-ink)]">
                   {activePortfolioProject.title[locale]}
@@ -605,10 +598,12 @@ export function FeaturedProjects() {
       </Container>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {activeProject.title.en}, photograph {activeImageIndex + 1} of {activeProject.images.length}.
+        {locale === 'en'
+          ? `${activePortfolioProject.title.en}, photograph ${activeImageIndex + 1} of ${activeProject.images.length}.`
+          : `${activePortfolioProject.title.ar}، الصورة ${activeImageIndex + 1} من ${activeProject.images.length}.`}
       </p>
       <p role="status" aria-live="polite" className={loadMessage ? 'mx-auto mt-5 max-w-xl px-5 text-center font-body text-sm text-[var(--color-muted)]' : 'sr-only'}>
-        {loadMessage || (isLoading ? 'Preparing photograph. Your current view remains visible.' : '')}
+        {loadMessage || (isLoading ? (locale === 'en' ? 'Preparing photograph. Your current view remains visible.' : 'جارٍ تجهيز الصورة، وتبقى الصورة الحالية ظاهرة.') : '')}
       </p>
     </section>
   )
