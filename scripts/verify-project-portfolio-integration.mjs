@@ -394,7 +394,7 @@ try {
   client.events.length = 0
 
   const suppliedDetailProjects = [
-    ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandas Construction', 'المهندس للإنشاءات', 4],
+    ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandes Construction', 'المهندس للإنشاءات', 4],
     ['soma-bay', 'Soma Bay', 'سوما باي', 'CSCEC International', 'CSCEC الدولية', 5],
     ['la-vista-villa', 'La Vista Villa', null, 'Private Owner', 'مالك خاص', 4],
   ]

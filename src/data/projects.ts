@@ -216,7 +216,7 @@ export const projects: readonly ProjectRecord[] = [
     },
     specifications: {
       // Arabic company name is a provisional translation pending official confirmation.
-      client: { en: 'El Mohandas Construction', ar: 'المهندس للإنشاءات' },
+      client: { en: 'El Mohandes Construction', ar: 'المهندس للإنشاءات' },
       scope: { en: 'False ceiling', ar: 'الأسقف المعلقة' },
       location: { en: 'Commercial District, New Administrative Capital', ar: 'الحي التجاري، العاصمة الإدارية الجديدة' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
@@ -318,6 +318,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Turnkey finishing, including design and execution', ar: 'أعمال التشطيبات بنظام تسليم المفتاح، بما يشمل التصميم والتنفيذ' },
       location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
       projectDuration: { en: '5 months', ar: '5 أشهر' },
+      year: '2021',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['marvel'],
   },

@@ -151,7 +151,7 @@ const projectSeoOverrides: Partial<Record<string, {
       ar: 'الأسقف المعلقة في داون تاون 1 مول | سوميت للإنشاءات',
     },
     description: {
-      en: 'SUMMIT completed the suspended ceiling works at Downtown 1 Mall in the New Administrative Capital’s commercial district for El Mohandas Construction.',
+      en: 'SUMMIT completed the suspended ceiling works at Downtown 1 Mall in the New Administrative Capital’s commercial district for El Mohandes Construction.',
       ar: 'أنجزت سوميت أعمال الأسقف المعلقة في داون تاون 1 مول بالحي التجاري في العاصمة الإدارية الجديدة لصالح المهندس للإنشاءات.',
     },
   },
