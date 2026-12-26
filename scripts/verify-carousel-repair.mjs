@@ -335,7 +335,8 @@ async function runViewport(viewport) {
       if (selection.project === 'marvel' && selection.image > 0) assert.equal((await client.evaluate(galleryStateExpression)).fit, 'contain', 'Marvel portrait composition must remain uncropped')
     }
     await client.evaluate(`(async () => { for (let count = 0; count < 7; count++) { document.querySelector('[aria-label="Show next photograph of Mohamed Ali Palace"]').click(); await new Promise(resolve => setTimeout(resolve, 30)); } })()`)
-    await waitGallery(client, 'mohamed-ali-palace', 7 % 5)
+    const photoCount = await client.evaluate(`document.querySelectorAll('.featured-project-thumbnails button').length`)
+    await waitGallery(client, 'mohamed-ali-palace', 7 % photoCount)
     result.rapidGalleryNextClicks = 7
     await client.evaluate(`document.querySelector('[data-projects-navigation] button:nth-child(2)').click(); document.querySelector('[data-projects-navigation] button:nth-child(3)').click(); document.querySelector('[data-projects-navigation] button:nth-child(1)').click()`)
     await waitGallery(client, 'mohamed-ali-palace', 0)

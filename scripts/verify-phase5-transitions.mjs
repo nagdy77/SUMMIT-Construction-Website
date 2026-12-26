@@ -245,17 +245,20 @@ async function gallerySequence(client, result) {
       result.galleryPhotographs.push({ project: projectId, image: image + 1, fit: state.fit })
     }
   }
+  const photoCount = await client.evaluate(`document.querySelectorAll('.featured-project-thumbnails button').length`)
+  await click(client, `.featured-project-thumbnails button:nth-child(${photoCount})`)
+  await waitGallery(client, 'marvel', photoCount - 1)
   await click(client, '[aria-label="Show next photograph of Marvel"]')
   await waitGallery(client, 'marvel', 0)
   await click(client, '[aria-label="Show previous photograph of Marvel"]')
-  await waitGallery(client, 'marvel', 2)
+  await waitGallery(client, 'marvel', photoCount - 1)
   await client.evaluate(`(async () => { for (let count = 0; count < 7; count++) { document.querySelector('[aria-label="Show next photograph of Marvel"]').click(); await new Promise(resolve => setTimeout(resolve, 26)); } })()`)
-  await waitGallery(client, 'marvel', 0)
+  await waitGallery(client, 'marvel', (photoCount + 6) % photoCount)
   result.galleryRapidClicks = 7
   await client.evaluate(`document.querySelector('[data-projects-gallery]').focus()`)
   await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
   await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
-  await waitGallery(client, 'marvel', 1)
+  await waitGallery(client, 'marvel', (photoCount + 7) % photoCount)
   result.galleryKeyboardNavigation = true
   await click(client, '[data-projects-navigation] button:nth-child(1)')
   await client.evaluate(`document.querySelector('[data-projects-navigation] button:nth-child(2)').click(); document.querySelector('[data-projects-navigation] button:nth-child(3)').click()`)

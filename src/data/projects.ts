@@ -27,6 +27,7 @@ export type ProjectSpecifications = {
   location: LocalizedProjectValue | null
   projectDuration: LocalizedProjectValue | null
   bua?: LocalizedProjectValue | null
+  /** A year or a range such as 2020–2021. For a project in progress, the year it started. */
   year?: string | null
 }
 
@@ -78,6 +79,7 @@ export const projects: readonly ProjectRecord[] = [
       location: { en: 'Mohamed Ali Palace, Shubra', ar: 'قصر الفسقية بقصر محمد علي، شبرا' },
       projectDuration: { en: '12 months', ar: '12 شهرًا' },
       bua: '4,000 m²',
+      year: '2018',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['mohamed-ali-palace'],
   },
@@ -118,6 +120,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Dewatering system', ar: 'أعمال خفض منسوب المياه الجوفية' },
       location: { en: 'Al-Rukbiyya Street, off Al-Saliba Street, Cairo', ar: 'شارع الركبية المتفرع من شارع الصليبة، القاهرة' },
       projectDuration: { en: '5 months', ar: '5 أشهر' },
+      year: '2023–2024',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['safi-al-din-gowhar'],
   },
@@ -134,6 +137,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Structural restoration and reinforcement of the main hall floor', ar: 'الترميم والتدعيم الإنشائي لأرضية القاعة الرئيسية' },
       location: { en: 'Emad Al-Din Street, Cairo', ar: 'شارع عماد الدين، القاهرة' },
       projectDuration: { en: '3 months', ar: '3 أشهر' },
+      year: '2016',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['st-andrews-church'],
   },
@@ -150,6 +154,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Mechanical marble installation works for the Ministry of Transportation’s elevations and facades', ar: 'أعمال تركيب الرخام الميكانيكي بواجهات وزارة النقل' },
       location: { en: 'Ministries District, New Administrative Capital', ar: 'حي الوزارات، العاصمة الإدارية الجديدة' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
+      year: '2019',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['new-capital-administrations-district'],
   },
@@ -165,6 +170,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Complete interior finishing of one building', ar: 'أعمال التشطيبات الداخلية الكاملة لمبنى واحد' },
       location: { en: 'Cairo Festival City', ar: 'كايرو فيستيفال سيتي' },
       projectDuration: { en: '2 years', ar: 'سنتان' },
+      year: '2020–2021',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['stream-3'],
   },
@@ -180,6 +186,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'External finishing for 12 villas: blockwork, plastering, painting and marble', ar: 'التشطيبات الخارجية لعدد 12 فيلا: أعمال المباني والمحارة والدهانات والرخام' },
       location: { en: 'Cairo Festival City', ar: 'كايرو فيستيفال سيتي' },
       projectDuration: { en: '15 months', ar: '15 شهرًا' },
+      year: '2020–2021',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['oriana-cairo-festival-city'],
   },
@@ -195,6 +202,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'External finishing, including painting and marble works', ar: 'أعمال التشطيبات الخارجية، بما يشمل الدهانات وأعمال الرخام' },
       location: { en: 'Uptown Cairo', ar: 'أب تاون كايرو' },
       projectDuration: { en: '15 months', ar: '15 شهرًا' },
+      year: '2016',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['alto'],
   },
@@ -212,6 +220,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'False ceiling', ar: 'الأسقف المعلقة' },
       location: { en: 'Commercial District, New Administrative Capital', ar: 'الحي التجاري، العاصمة الإدارية الجديدة' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
+      year: '2025',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['down-town-1'],
   },
@@ -229,6 +238,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Concrete works, building works, plastering and painting', ar: 'الأعمال الخرسانية وأعمال البناء والمحارة والدهانات' },
       location: { en: 'Soma Bay – Red Sea', ar: 'سوما باي – البحر الأحمر' },
       projectDuration: { en: '12 months', ar: '12 شهرًا' },
+      year: '2026',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['soma-bay'],
   },
@@ -277,6 +287,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Full finishing', ar: 'تشطيب كامل' },
       location: { en: 'La Vista', ar: 'لا فيستا' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
+      year: '2026',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['la-vista-villa'],
   },
@@ -288,12 +299,12 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'أُسند إلى سوميت للإنشاءات تنفيذ أعمال التشطيبات لمشروع سكني متميز في ليك فيو ريزيدنس، يتسم بالفخامة الهادئة والبساطة الراقية.\n\nويعكس المشروع التزام سوميت للإنشاءات بجودة التشطيبات الداخلية، والعناية الدقيقة بالتفاصيل، والحرفية الرفيعة، بما أسهم في إنشاء بيئة سكنية أنيقة.',
     },
     specifications: {
-      client: null,
+      client: { en: 'Private Owner', ar: 'مالك خاص' },
       scope: { en: 'Turnkey finishing', ar: 'أعمال التشطيبات بنظام تسليم المفتاح' },
       location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
       projectDuration: { en: '6 months', ar: '6 أشهر' },
     },
-    contentStatus: 'source-supplied', reviewNotes: ['Client is not specified in the supplied source.'], pendingMedia: false, images: projectMedia['lakeview-residence'],
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['lakeview-residence'],
   },
   {
     id: 'marvel', slug: 'marvel', title: { en: 'Marvel', ar: 'مارفل' }, category: 'Residential Fit-Out', inboxFolder: 'project-inbox/residential-fit-out/marvel/', historicalBackground: null,
@@ -303,12 +314,12 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'كُلّفت سوميت للإنشاءات بتصميم وتنفيذ أعمال التشطيبات الداخلية لمشروع سكني في كمبوند مارفل، يتسم بأناقة هادئة.\n\nيجمع المشروع بين الرقي والبساطة، ويضم عناصر فاخرة ملائمة لأسلوب الحياة المعاصر.\n\nوتولت الشركة أعمال التصميم والتنفيذ معًا، فاستغلت المساحات المتاحة بكفاءة لتلبية احتياجات العميل، وقدمت بيئة سكنية راقية تتوافق مع رؤية العميل للفخامة الحديثة.',
     },
     specifications: {
-      client: null,
+      client: { en: 'Private Owner', ar: 'مالك خاص' },
       scope: { en: 'Turnkey finishing, including design and execution', ar: 'أعمال التشطيبات بنظام تسليم المفتاح، بما يشمل التصميم والتنفيذ' },
       location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
       projectDuration: { en: '5 months', ar: '5 أشهر' },
     },
-    contentStatus: 'source-supplied', reviewNotes: ['Client is not specified in the supplied source.'], pendingMedia: false, images: projectMedia['marvel'],
+    contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['marvel'],
   },
   {
     id: 'bsb', slug: 'bsb', title: { en: 'BSB', ar: 'بي إس بي' }, category: 'Retail Fit-Out', inboxFolder: 'project-inbox/retail-fit-out/bsb/', historicalBackground: null,

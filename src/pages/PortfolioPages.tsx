@@ -157,8 +157,8 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
   const isBeit = project.slug === 'beit-al-razzaz'
   const overviewLabel = locale === 'en' ? 'Project Overview' : 'نظرة عامة على المشروع'
   const factLabels = locale === 'en'
-    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', executionDuration: 'Duration', bua: 'Built-up area', area: 'Area', year: 'Year', status: 'Status' }
-    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', executionDuration: 'مدة التنفيذ', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة', status: 'الحالة' }
+    ? { client: 'Client', partner: 'Partner', location: 'Location', funding: 'Funding Entity', duration: 'Project duration', executionDuration: 'Duration', bua: 'Built-up area', area: 'Area', year: 'Year', startYear: 'Start year', status: 'Status' }
+    : { client: 'العميل', partner: 'الشريك', location: 'الموقع', funding: 'جهة التمويل', duration: 'مدة المشروع', executionDuration: 'مدة التنفيذ', bua: 'المساحة المبنية', area: 'المساحة', year: 'السنة', startYear: 'سنة البدء', status: 'الحالة' }
   const facts = [
     project.client ? { label: factLabels.client, value: project.client[locale] } : null,
     project.partner ? { label: factLabels.partner, value: project.partner[locale] } : null,
@@ -166,7 +166,7 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy · Phase 3 (Carpentry Workshop): Romanian Embassy' : 'السفارة البريطانية · المرحلة الثالثة (ورشة النجارة): السفارة الرومانية' } : null,
     project.duration ? { label: project.slug === 'modern-business-innovator' ? factLabels.executionDuration : factLabels.duration, value: project.duration[locale] } : null,
     project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' || project.slug === 'modern-business-innovator' ? factLabels.area : factLabels.bua, value: project.bua[locale] } : null,
-    project.year ? { label: factLabels.year, value: project.year } : null,
+    project.year ? { label: project.inProgress ? factLabels.startYear : factLabels.year, value: project.year } : null,
     project.inProgress ? { label: factLabels.status, value: inProgressLabel[locale] } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>
@@ -175,7 +175,7 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     {isBeit ? <BeitAlRazzazCaseStudy locale={locale} /> : <ProjectGallery project={project} locale={locale} />}
     {project.detailsNote ? <section className="detail-project-note brand-pattern-field brand-pattern-field--metadata" aria-labelledby={`project-details-${project.id}`}><p id={`project-details-${project.id}`} className="eyebrow">{locale === 'en' ? 'Project details' : 'تفاصيل المشروع'}</p><p>{project.detailsNote[locale]}</p></section> : null}
     {project.historicalBackground && !isBeit ? <section className="detail-story"><p className="eyebrow">{locale === 'en' ? 'Historical background' : 'الخلفية التاريخية'}</p><div>{project.historicalBackground[locale].split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section> : null}
-    {facts.length ? <dl className="project-facts">{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl> : null}
+    {facts.length ? <dl className="project-facts">{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value === project.year ? <bdi dir="ltr">{fact.value}</bdi> : fact.value}</dd></div>)}</dl> : null}
     {project.scope?.[locale]?.length ? <section className="detail-scope brand-pattern-field brand-pattern-field--metadata"><p className="eyebrow">{copy.labels.scope}</p><ul>{project.scope[locale].map((item) => <li key={item}>{item}</li>)}</ul></section> : null}
     <div className="detail-cta">
       {service ? <a className="text-link" href={routePath(locale, 'service-detail', serviceSlug)}>{locale === 'en' ? `Explore ${service.title}` : `استكشف ${service.title}`}</a> : null}

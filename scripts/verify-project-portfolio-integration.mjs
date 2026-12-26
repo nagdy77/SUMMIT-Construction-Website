@@ -394,11 +394,11 @@ try {
   client.events.length = 0
 
   const suppliedDetailProjects = [
-    ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandas Construction', 'المهندس للإنشاءات'],
-    ['soma-bay', 'Soma Bay', 'سوما باي', 'CSCEC International', 'CSCEC الدولية'],
-    ['la-vista-villa', 'La Vista Villa', null, 'Private Owner', 'مالك خاص'],
+    ['down-town-1', 'Downtown 1 Mall', 'داون تاون 1 مول', 'El Mohandas Construction', 'المهندس للإنشاءات', 4],
+    ['soma-bay', 'Soma Bay', 'سوما باي', 'CSCEC International', 'CSCEC الدولية', 5],
+    ['la-vista-villa', 'La Vista Villa', null, 'Private Owner', 'مالك خاص', 4],
   ]
-  for (const [slug, titleEn, titleAr, clientEn, clientAr] of suppliedDetailProjects) {
+  for (const [slug, titleEn, titleAr, clientEn, clientAr, factCount] of suppliedDetailProjects) {
     for (const locale of ['en', 'ar']) {
       await navigate(`${base}/${locale}/projects/${slug}/`)
       await waitFor("Boolean(document.querySelector('.detail-overview'))")
@@ -424,7 +424,7 @@ try {
       }
       if (expectedTitle) assert.equal(details.title, expectedTitle, `${slug} must keep its ${locale} title`)
       assert.equal(details.note, false, `${slug} must no longer show pending-details copy`)
-      assert.equal(details.facts.length, 3, `${slug} must show client, location and duration`)
+      assert.equal(details.facts.length, factCount, `${slug} must show client, location, duration and year, plus its status while in progress`)
       assert.ok(details.facts.some((fact) => fact.includes(locale === 'en' ? clientEn : clientAr)), `${slug} must name its ${locale} client`)
       assert.equal(details.scope, true, `${slug} must show its scope`)
       assert.equal(details.reviewWarning, false, `${slug} must not show a review warning`)

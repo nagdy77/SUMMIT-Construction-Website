@@ -69,13 +69,13 @@ async function connect(port) {
 const expected = {
   en: {
     title: 'Privacy Policy',
-    updated: '22 December 2026',
-    headings: ['Information We Collect', 'How We Use Information', 'Contact Enquiries', 'Cookies and Analytics', 'Third-Party Services', 'Data Retention and Security', 'Your Privacy Rights', 'Contact Information'],
+    updated: '25 December 2026',
+    headings: ['Information We Collect', 'How We Use Information', 'Contact Enquiries', 'Cookies and Local Storage', 'Third-Party Services', 'Data Retention and Security', 'Your Privacy Rights', 'Contact Information'],
   },
   ar: {
     title: 'سياسة الخصوصية',
-    updated: '22 ديسمبر 2026',
-    headings: ['المعلومات التي نجمعها', 'كيفية استخدام المعلومات', 'استفسارات التواصل', 'ملفات الارتباط والتحليلات', 'خدمات الجهات الخارجية', 'الاحتفاظ بالبيانات وأمنها', 'حقوقك المتعلقة بالخصوصية', 'بيانات التواصل'],
+    updated: '25 ديسمبر 2026',
+    headings: ['المعلومات التي نجمعها', 'كيفية استخدام المعلومات', 'استفسارات التواصل', 'ملفات الارتباط والتخزين المحلي', 'خدمات الجهات الخارجية', 'الاحتفاظ بالبيانات وأمنها', 'حقوقك المتعلقة بالخصوصية', 'بيانات التواصل'],
   },
 }
 
