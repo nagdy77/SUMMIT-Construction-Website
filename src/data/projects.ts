@@ -129,7 +129,12 @@ export const projects: readonly ProjectRecord[] = [
   },
   {
     id: 'st-andrews-church', slug: 'st-andrews-church', title: { en: 'St. Andrew’s Church', ar: 'كنيسة سانت أندروز' }, category: 'Heritage Restoration',
-    inboxFolder: 'project-inbox/heritage-restoration/st-andrews-church/', historicalBackground: null,
+    inboxFolder: 'project-inbox/heritage-restoration/st-andrews-church/',
+    // Sources, read 28 Dec 2026: standrewschurchcairo.com/history (dates), its opening plaque of January 1909, and pcusa.org, 18 Apr 2018 (Church of Scotland).
+    historicalBackground: {
+      en: 'St. Andrew’s was built in downtown Cairo by the Church of Scotland in the early twentieth century.\n\nThe congregation first met in February 1899, in a classroom on today’s Emad Al-Din Street, and the present church was dedicated on 3 January 1909.\n\nServices continued through both World Wars for English-speaking troops based in Cairo. Today the church is home to an international congregation and several refugee-led ones.',
+      ar: 'شيّدت كنيسة اسكتلندا كنيسة سانت أندروز في وسط القاهرة مطلع القرن العشرين.\n\nأقامت الكنيسة صلواتها الأولى في فبراير 1899 داخل فصل دراسي في شارع عماد الدين حاليًا، ثم دُشّن مبناها القائم اليوم في 3 يناير 1909.\n\nواستمرت الصلوات خلال الحربين العالميتين لخدمة العسكريين الناطقين بالإنجليزية في القاهرة. وتضم الكنيسة اليوم جماعة دولية وعدة جماعات يقودها لاجئون.',
+    },
     sourceOverview: 'SUMMIT Construction was selected as a specialized heritage restoration contractor to carry out structural restoration and reinforcement works for the floor of the church’s main prayer hall.',
     publicOverview: {
       en: 'SUMMIT Construction was selected as a specialized heritage restoration contractor to carry out structural restoration and reinforcement works for the floor of the church’s main prayer hall.',
@@ -255,13 +260,14 @@ export const projects: readonly ProjectRecord[] = [
     specifications: {
       client: { en: 'Binladin Group', ar: 'مجموعة بن لادن' },
       scope: { en: 'Interior fit-out', ar: 'التشطيبات الداخلية' },
-      location: null,
+      // From SUMMIT's own photo of the building (IMG_2874): the office is above Abdo Kofta's Nasr City branch, Hafez Ramadan Street.
+      location: { en: 'Nasr City, Cairo', ar: 'مدينة نصر، القاهرة' },
       projectDuration: { en: '6 weeks', ar: '6 أسابيع' },
       bua: { en: '350 m²', ar: '350 م²' },
       year: '2026',
     },
     contentStatus: 'awaiting-project-details',
-    reviewNotes: ['Description, scope and location require client confirmation.'],
+    reviewNotes: ['Description and scope require client confirmation.'],
     sourceNamingReferences: [
       'cover.jpeg',
       'IMG_2881.JPG.jpeg',
