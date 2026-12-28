@@ -253,15 +253,15 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'نفذت سوميت للإنشاءات أعمال التشطيبات الداخلية لمقر مودرن بيزنس إنوفيتور.\n\nوأُنجز المشروع، بمساحة 350 م²، خلال ستة أسابيع.',
     },
     specifications: {
-      client: null,
+      client: { en: 'Binladin Group', ar: 'مجموعة بن لادن' },
       scope: { en: 'Interior fit-out', ar: 'التشطيبات الداخلية' },
       location: null,
       projectDuration: { en: '6 weeks', ar: '6 أسابيع' },
       bua: { en: '350 m²', ar: '350 م²' },
-      year: null,
+      year: '2026',
     },
     contentStatus: 'awaiting-project-details',
-    reviewNotes: ['Description, client, scope, location and dates require client confirmation.'],
+    reviewNotes: ['Description, scope and location require client confirmation.'],
     sourceNamingReferences: [
       'cover.jpeg',
       'IMG_2881.JPG.jpeg',
@@ -334,7 +334,7 @@ export const projects: readonly ProjectRecord[] = [
       ar: 'نفذت سوميت للإنشاءات تجهيز متجر بي إس بي في سيتي ستارز بالقاهرة.\n\nوشمل المشروع، بمساحة 140 م²، التشطيبات الكاملة والأعمال الكهروميكانيكية والأثاث، وأُنجز خلال سبعة أسابيع في عام 2020.',
     },
     specifications: {
-      client: null,
+      client: { en: 'Fashion International Group', ar: 'Fashion International Group' },
       bua: { en: '140 m²', ar: '140 م²' },
       location: { en: 'City Stars, Cairo', ar: 'سيتي ستارز، القاهرة' },
       scope: { en: 'Full finishing, MEP works and furniture', ar: 'التشطيبات الكاملة والأعمال الكهروميكانيكية والأثاث' },
