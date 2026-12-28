@@ -27,8 +27,10 @@ export type ProjectSpecifications = {
   location: LocalizedProjectValue | null
   projectDuration: LocalizedProjectValue | null
   bua?: LocalizedProjectValue | null
-  /** A year or a range such as 2020–2021. For a project in progress, the year it started. */
+  /** A year or a range such as 2020–2021. */
   year?: string | null
+  /** Used instead of `year` when only the starting year is known, as for work still in progress. */
+  startYear?: string | null
 }
 
 export type ProjectRecord = {
@@ -100,6 +102,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Restoration and rehabilitation of the house at the northeastern corner', ar: 'ترميم وتأهيل المنزل الواقع بالركن الشمالي الشرقي' },
       location: { en: 'Darb Al-Ahmar, Cairo', ar: 'الدرب الأحمر، القاهرة' },
       projectDuration: { en: '10 months', ar: '10 أشهر' },
+      startYear: '2022',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['beit-al-razzaz'],
   },
@@ -238,7 +241,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Concrete works, building works, plastering and painting', ar: 'الأعمال الخرسانية وأعمال البناء والمحارة والدهانات' },
       location: { en: 'Soma Bay – Red Sea', ar: 'سوما باي – البحر الأحمر' },
       projectDuration: { en: '12 months', ar: '12 شهرًا' },
-      year: '2026',
+      startYear: '2026',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['soma-bay'],
   },
@@ -303,6 +306,7 @@ export const projects: readonly ProjectRecord[] = [
       scope: { en: 'Turnkey finishing', ar: 'أعمال التشطيبات بنظام تسليم المفتاح' },
       location: { en: 'Fifth Settlement, New Cairo', ar: 'التجمع الخامس، القاهرة الجديدة' },
       projectDuration: { en: '6 months', ar: '6 أشهر' },
+      year: '2021',
     },
     contentStatus: 'source-supplied', reviewNotes: [], pendingMedia: false, images: projectMedia['lakeview-residence'],
   },

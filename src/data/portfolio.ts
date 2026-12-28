@@ -41,6 +41,7 @@ export type PortfolioProject = {
   duration: Record<Locale, string> | null
   bua: Record<Locale, string> | null
   year: string | null
+  startYear: string | null
   cover: PortfolioImage | null
   gallery: PortfolioImage[]
   pendingMedia: boolean
@@ -275,6 +276,7 @@ function recordToPortfolioProject(project: ProjectRecord): PortfolioProject {
     duration: disputedSpecifications ? null : localizedValue(project.specifications.projectDuration),
     bua: disputedSpecifications ? null : localizedValue(project.specifications.bua ?? null),
     year: disputedSpecifications ? null : project.specifications.year ?? null,
+    startYear: disputedSpecifications ? null : project.specifications.startYear ?? null,
     cover: gallery[0] ?? null,
     gallery,
     pendingMedia: project.pendingMedia,

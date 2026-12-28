@@ -148,7 +148,7 @@ export function ParallaxStory() {
             <span className="h-px w-8 bg-summit-gold sm:w-12" aria-hidden="true" />
             {copy.eyebrow}
           </p>
-          <h2 data-story-copy className="mt-6 max-w-[13ch] font-display text-[clamp(2.8rem,6.2vw,6rem)] font-medium leading-[0.98] tracking-[-0.055em]">
+          <h2 data-story-copy className="display-heading mt-6 max-w-[13ch] font-display text-[clamp(2.8rem,6.2vw,6rem)] font-medium leading-[0.98] tracking-[-0.055em]">
             {copy.title[0]} <span className="editorial-accent text-summit-gold">{copy.title[1]}</span>
           </h2>
           <p data-story-copy className="mt-7 max-w-[34rem] font-body text-sm leading-7 text-summit-stone sm:mt-9 sm:text-base sm:leading-8">

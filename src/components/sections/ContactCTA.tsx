@@ -86,7 +86,7 @@ export function ContactCTA() {
             <span className="h-px w-8 bg-summit-gold sm:w-12" aria-hidden="true" />
             {copy.eyebrow}
           </p>
-          <h2 data-contact-copy className="mt-7 max-w-[12ch] font-display text-[clamp(2.85rem,8vw,7.5rem)] font-medium leading-[0.91] tracking-[-0.06em] sm:mt-9">{copy.title[0]} <span className="editorial-accent text-summit-gold">{copy.title[1]}</span></h2>
+          <h2 data-contact-copy className="display-heading mt-7 max-w-[12ch] font-display text-[clamp(2.85rem,8vw,7.5rem)] font-medium leading-[0.91] tracking-[-0.06em] sm:mt-9">{copy.title[0]} <span className="editorial-accent text-summit-gold">{copy.title[1]}</span></h2>
           <p data-contact-copy className="mt-7 max-w-[37rem] font-body text-sm leading-7 text-summit-stone sm:mt-9 sm:text-base sm:leading-8">
             {copy.body}
           </p>

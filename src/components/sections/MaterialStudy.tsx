@@ -37,7 +37,7 @@ export function MaterialStudy() {
       <Container className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
         <div className="relative lg:col-span-5">
           <p className="mb-5 text-[0.625rem] font-semibold uppercase tracking-[0.23em] text-[var(--color-accent)]">{copy.label}</p>
-          <h2 className="max-w-[11ch] text-[clamp(2.8rem,4.8vw,5rem)] font-medium leading-[0.98] tracking-[-0.05em]">{copy.title[0]} <span className="editorial-accent text-[var(--color-accent)]">{copy.title[1]}</span></h2>
+          <h2 className="display-heading max-w-[11ch] text-[clamp(2.8rem,4.8vw,5rem)] font-medium leading-[0.98] tracking-[-0.05em]">{copy.title[0]} <span className="editorial-accent text-[var(--color-accent)]">{copy.title[1]}</span></h2>
           <p className="mt-6 max-w-sm text-sm leading-7 text-[var(--color-muted)]">{copy.body}</p>
         </div>
         <figure data-material-frame className="relative h-[17rem] overflow-hidden bg-summit-charcoal [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] sm:h-[24rem] lg:col-span-7 lg:h-[26rem]">

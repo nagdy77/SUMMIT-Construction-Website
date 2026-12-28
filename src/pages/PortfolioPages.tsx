@@ -166,7 +166,8 @@ export function ProjectDetailPage({ slug }: { slug?: string }) {
     isBeit ? { label: factLabels.funding, value: locale === 'en' ? 'British Embassy · Phase 3 (Carpentry Workshop): Romanian Embassy' : 'السفارة البريطانية · المرحلة الثالثة (ورشة النجارة): السفارة الرومانية' } : null,
     project.duration ? { label: project.slug === 'modern-business-innovator' ? factLabels.executionDuration : factLabels.duration, value: project.duration[locale] } : null,
     project.bua ? { label: isBeit ? factLabels.bua : project.slug === 'mohamed-ali-palace' || project.slug === 'modern-business-innovator' ? factLabels.area : factLabels.bua, value: project.bua[locale] } : null,
-    project.year ? { label: project.inProgress ? factLabels.startYear : factLabels.year, value: project.year } : null,
+    project.year ? { label: factLabels.year, value: project.year } : null,
+    project.startYear ? { label: factLabels.startYear, value: project.startYear } : null,
     project.inProgress ? { label: factLabels.status, value: inProgressLabel[locale] } : null,
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact))
   return <PageFrame><article className="detail-page"><Container>

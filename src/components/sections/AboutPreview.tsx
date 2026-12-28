@@ -97,7 +97,7 @@ export function AboutPreview() {
 
           <h2
             data-about-copy
-            className="max-w-[13ch] font-display text-[clamp(2.6rem,6.8vw,6.9rem)] font-medium leading-[0.98] tracking-[-0.055em] text-[var(--color-ink)] lg:col-span-9"
+            className="display-heading max-w-[13ch] font-display text-[clamp(2.6rem,6.8vw,6.9rem)] font-medium leading-[0.98] tracking-[-0.055em] text-[var(--color-ink)] lg:col-span-9"
           >
             {copy.title[0]}
             <span className="editorial-accent block text-[var(--color-accent)]">{copy.title[1]}</span>
